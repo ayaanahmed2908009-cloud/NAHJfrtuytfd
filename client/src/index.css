@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* LIGHT MODE - Nahj Theme: White + Cyan-Blue + Muted Gold */
+/* LIGHT MODE - Nahj Theme: White + Light Blue + Gold */
 :root {
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
@@ -12,48 +12,48 @@
   
   /* Nahj Brand Colors */
   --color-bg: #FFFFFF;
-  --color-primary: #2BB9D6;
-  --color-primary-weak: #E6F8FB;
-  --color-accent: #C8A24A;
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #475569;
+  --color-primary: #5BA4D9;
+  --color-primary-weak: #EBF5FB;
+  --color-accent: #D4A847;
+  --color-text-primary: #1E293B;
+  --color-text-secondary: #64748B;
   --color-border: #E2E8F0;
   
   /* Shadcn Tokens */
   --background: 0 0% 100%;
-  --foreground: 222 47% 11%;
+  --foreground: 215 25% 17%;
   --border: 214 32% 91%;
   --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
+  --card-foreground: 215 25% 17%;
   --card-border: 214 20% 94%;
-  --sidebar: 210 20% 96%;
-  --sidebar-foreground: 222 47% 11%;
-  --sidebar-border: 214 20% 92%;
-  --sidebar-primary: 191 73% 50%;
+  --sidebar: 206 45% 97%;
+  --sidebar-foreground: 215 25% 17%;
+  --sidebar-border: 206 30% 92%;
+  --sidebar-primary: 206 60% 60%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 210 25% 90%;
-  --sidebar-accent-foreground: 222 47% 11%;
-  --sidebar-ring: 191 73% 50%;
+  --sidebar-accent: 206 40% 92%;
+  --sidebar-accent-foreground: 215 25% 17%;
+  --sidebar-ring: 206 60% 60%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
+  --popover-foreground: 215 25% 17%;
   --popover-border: 214 20% 90%;
-  --primary: 191 73% 50%;
+  --primary: 206 60% 60%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 210 25% 96%;
-  --secondary-foreground: 222 47% 11%;
-  --muted: 210 20% 96%;
+  --secondary: 206 40% 95%;
+  --secondary-foreground: 215 25% 17%;
+  --muted: 206 30% 96%;
   --muted-foreground: 215 16% 47%;
-  --accent: 43 50% 54%;
+  --accent: 43 70% 55%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 42%;
   --destructive-foreground: 0 0% 100%;
   --input: 214 32% 75%;
-  --ring: 191 73% 50%;
-  --chart-1: 191 73% 50%;
-  --chart-2: 43 50% 54%;
+  --ring: 206 60% 60%;
+  --chart-1: 206 60% 60%;
+  --chart-2: 43 70% 55%;
   --chart-3: 215 45% 30%;
-  --chart-4: 191 60% 40%;
-  --chart-5: 43 55% 45%;
+  --chart-4: 206 50% 50%;
+  --chart-5: 43 65% 50%;
   --font-sans: "Inter", "Open Sans", sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
@@ -95,9 +95,9 @@
   
   /* Nahj Brand Colors - Dark Mode */
   --color-bg: #0F172A;
-  --color-primary: #2BB9D6;
-  --color-primary-weak: #0F2A30;
-  --color-accent: #C8A24A;
+  --color-primary: #7AB8E0;
+  --color-primary-weak: #1A2F40;
+  --color-accent: #E5BC5A;
   --color-text-primary: #F8FAFC;
   --color-text-secondary: #94A3B8;
   --color-border: #1E293B;
@@ -111,31 +111,31 @@
   --sidebar: 222 40% 12%;
   --sidebar-foreground: 210 20% 98%;
   --sidebar-border: 215 30% 16%;
-  --sidebar-primary: 191 73% 50%;
+  --sidebar-primary: 206 55% 65%;
   --sidebar-primary-foreground: 0 0% 100%;
   --sidebar-accent: 215 35% 18%;
   --sidebar-accent-foreground: 210 20% 98%;
-  --sidebar-ring: 191 73% 50%;
+  --sidebar-ring: 206 55% 65%;
   --popover: 222 40% 14%;
   --popover-foreground: 210 20% 98%;
   --popover-border: 215 30% 18%;
-  --primary: 191 73% 50%;
+  --primary: 206 55% 65%;
   --primary-foreground: 0 0% 100%;
   --secondary: 215 30% 20%;
   --secondary-foreground: 210 20% 98%;
   --muted: 215 25% 18%;
   --muted-foreground: 215 16% 65%;
-  --accent: 43 50% 54%;
+  --accent: 43 70% 58%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 45%;
   --destructive-foreground: 0 0% 100%;
   --input: 215 30% 30%;
-  --ring: 191 73% 50%;
-  --chart-1: 191 73% 60%;
-  --chart-2: 43 55% 65%;
+  --ring: 206 55% 65%;
+  --chart-1: 206 55% 65%;
+  --chart-2: 43 70% 60%;
   --chart-3: 215 45% 70%;
-  --chart-4: 191 60% 55%;
-  --chart-5: 43 60% 60%;
+  --chart-4: 206 50% 55%;
+  --chart-5: 43 65% 55%;
   --shadow-2xs: 0px 2px 0px 0px hsl(215 30% 8% / 0.10);
   --shadow-xs: 0px 2px 0px 0px hsl(215 30% 8% / 0.15);
   --shadow-sm: 0px 2px 0px 0px hsl(215 30% 8% / 0.10), 0px 1px 2px -1px hsl(215 30% 8% / 0.20);

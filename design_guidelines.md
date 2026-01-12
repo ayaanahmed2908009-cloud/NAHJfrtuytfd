@@ -7,20 +7,20 @@ You have provided comprehensive frontend guidelines. Here they are organized for
 
 ## Color System (Mandatory)
 ```
---color-bg: #FFFFFF (primary background)
---color-primary: #2BB9D6 (light cyan-blue for UI elements, buttons, links, icons)
---color-primary-weak: #E6F8FB (very light cyan tint for subtle backgrounds/pills)
---color-accent: #C8A24A (muted gold - sparingly for dividers, indicators, underlines)
---color-text-primary: #0F172A (near-navy for body text)
---color-text-secondary: #475569 (slate)
+--color-bg: #FFFFFF (white - primary background)
+--color-primary: #5BA4D9 (light blue for UI elements, buttons, links, icons)
+--color-primary-weak: #EBF5FB (very light blue tint for subtle backgrounds/pills)
+--color-accent: #D4A847 (gold - sparingly for dividers, indicators, underlines)
+--color-text-primary: #1E293B (dark slate for body text)
+--color-text-secondary: #64748B (slate)
 --color-border: #E2E8F0
 ```
 
 **Color Rules:**
-- White is the canvas
-- Cyan-blue for interactive elements and brand moments
-- Muted gold only as small accents (never large backgrounds)
-- Near-navy for body text (NOT cyan-blue)
+- White is the main canvas
+- Light blue for interactive elements and brand moments
+- Gold as accent only for small highlights (never large backgrounds)
+- Dark slate for body text (NOT light blue)
 - No gradients, no flashy effects
 
 ## Layout System
@@ -47,13 +47,13 @@ You have provided comprehensive frontend guidelines. Here they are organized for
 White background, subtle bottom border, optional thin gold accent line. Logo left. Nav: Tracks, Framework, Impact, Principles, Get Involved. Active link: muted gold underline. Scroll behavior: subtle blur/shadow.
 
 ### 2. Hero
-Headline + subtext + two CTAs ("Explore the Tracks", "Partner with Nahj"). Include minimal SVG illustration showing three tracks branching from Nahj (cyan-blue strokes, small muted-gold nodes).
+Headline + subtext + two CTAs ("Explore the Tracks", "Partner with Nahj"). Include minimal SVG illustration showing three tracks branching from Nahj (light blue strokes, small gold nodes).
 
 ### 3. Metrics (Glance)
-Grid with animated counters (trigger on scroll): Youth served, Sessions delivered, Volunteer hours, Internship matches. Numbers in near-navy, small muted-gold underlines, cyan-blue icons.
+Grid with animated counters (trigger on scroll): Youth served, Sessions delivered, Volunteer hours, Internship matches. Numbers in dark slate, small gold underlines, light blue icons.
 
 ### 4. Framework Flow
-3 clickable steps with cyan-blue icons, muted-gold connectors:
+3 clickable steps with light blue icons, gold connectors:
 1. Inspire (Resala)
 2. Engage (Badir)  
 3. Enable (Nomakkin)
@@ -61,7 +61,7 @@ Grid with animated counters (trigger on scroll): Youth served, Sessions delivere
 Clicking scrolls to Track Navigator and auto-selects track. Active step: gold underline.
 
 ### 5. Track Navigator (Core Interactive)
-Segmented control/tabs for three tracks. Active state: cyan-blue text with muted-gold indicator. Transition: fade/translate <200ms. Updates URL hash. 
+Segmented control/tabs for three tracks. Active state: light blue text with gold indicator. Transition: fade/translate <200ms. Updates URL hash. 
 
 Each track panel includes: What it is, How it works (3 steps with icons), Outcomes (3 bullets), Sample cards (2-3), Track-specific CTA button.
 
@@ -72,7 +72,7 @@ Form with 3 dropdowns (Interests, Availability, Location). "Find Opportunities" 
 Metrics grid + paragraph. Optional toggle: "Since founding" / "Last year" swapping displayed numbers.
 
 ### 8. Principles (Accordion)
-Four expandable cards: Structured development, Opportunity with purpose, Youth-centered design, Community responsibility. Muted-gold dividers, cyan-blue icons.
+Four expandable cards: Structured development, Opportunity with purpose, Youth-centered design, Community responsibility. Gold dividers, light blue icons.
 
 ### 9. Founder's Message
 Portrait placeholder, quote block, name + title. Optional "Read more" expands 2-line paragraph. Restrained and institutional.
@@ -96,4 +96,4 @@ Minimal: quick links, contact placeholders, copyright.
 Institutional, concise. No hype, no exclamation marks. Favor structured bullets over long paragraphs.
 
 ## Images
-No large hero background image. Use minimal SVG illustration in hero showing track branching structure (cyan-blue + muted gold).
+No large hero background image. Use minimal SVG illustration in hero showing track branching structure (light blue + gold).
