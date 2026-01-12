@@ -28,7 +28,7 @@ Preferred communication style: Simple, everyday language.
 - **ORM**: Drizzle ORM with PostgreSQL dialect
 - **Schema Location**: `shared/schema.ts` contains all database tables
 - **Current Tables**: Users (authentication) and Contacts (form submissions)
-- **Fallback**: MemStorage class provides in-memory storage when database unavailable
+- **Storage**: DatabaseStorage class uses PostgreSQL for persistent data storage
 
 ### Project Structure
 ```
