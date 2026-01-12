@@ -1,0 +1,235 @@
+Paste the following into Replit exactly as written. This is the fully updated prompt, including the white + light cyan-blue + muted gold theme and all required UI/UX functionality.
+
+---
+
+## Replit Prompt (Updated — Copy/Paste)
+
+Build a premium, Misk-inspired landing page for a youth nonprofit called “Nahj”. The site must feel institutional, calm, and modern with high readability, strong typographic hierarchy, generous whitespace, and subtle motion. Do NOT copy Misk visuals; replicate the interaction philosophy and layout restraint.
+
+### Color Theme (Mandatory)
+
+Implement a **white + light cyan-blue + muted gold** system across the entire landing page:
+
+* **White** is the primary background and spacing canvas.
+* **Light cyan-blue** is the primary brand color for UI elements (buttons, links, icons, active states).
+* **Muted gold** is used sparingly as an accent (dividers, active indicators, metric underlines, subtle highlights).
+* Use near-navy/charcoal for body text for readability; do not set body text in cyan-blue.
+* Avoid gradients and flashy effects; keep everything calm, minimal, and institutional.
+
+Define and use CSS variables globally in `globals.css`:
+
+* `--color-bg: #FFFFFF`
+* `--color-primary: #2BB9D6` (light cyan-blue baseline; adjust slightly if needed)
+* `--color-primary-weak: #E6F8FB` (very light cyan tint for subtle section backgrounds/pills)
+* `--color-accent: #C8A24A` (muted gold)
+* `--color-text-primary: #0F172A` (near-navy)
+* `--color-text-secondary: #475569` (slate)
+* `--color-border: #E2E8F0`
+
+Gold must never be used as a large background area—only small accents.
+
+### Tech Requirements
+
+* Use Next.js (App Router) + TypeScript.
+* Use TailwindCSS.
+* Use shadcn/ui components where suitable (Button, Card, Tabs/Segmented Control, Accordion, Dialog, Badge).
+* Use Framer Motion for subtle animations: fade + slight translate on scroll; smooth tab transitions under 200ms; no bounce effects.
+* Responsive design (mobile-first) with a clean grid system.
+* Accessibility: keyboard navigation, focus states, semantic HTML, aria labels for tabs/forms.
+* Performance: optimize images with Next/Image; avoid heavy libraries.
+
+### Core UX Principles (Must Implement)
+
+* One dominant idea per viewport height; do not cram sections.
+* Typography drives structure: large declarative headings, short paragraphs, structured bullets.
+* Motion explains and guides; no decorative animations.
+* CTAs are quiet confidence: “Explore the tracks”, “Get involved”, “Partner with Nahj”.
+* Cards feel document-like: flat, subtle borders/shadows, structured metadata.
+
+### Page Layout System (Must Implement)
+
+* Use a 12-column grid on desktop with a consistent max width (e.g., `max-w-6xl` or `max-w-7xl`).
+* Generous section padding: ~80–120px desktop, ~48–72px mobile.
+* Consistent spacing tokens across sections (do not mix random spacing values).
+
+---
+
+## Information Architecture (Single Landing Page)
+
+### 1) Header (Sticky)
+
+* White background, subtle bottom border in `--color-border`, optionally a thin gold accent line.
+* Logo left: “Nahj”.
+* Nav links: Tracks, Framework, Impact, Principles, Get Involved.
+* Active link indicator uses a muted gold underline.
+* On scroll: subtle blur or slightly stronger shadow/border for separation.
+* Must be keyboard accessible.
+
+### 2) Hero — “The Nahj Model”
+
+* Headline: “Structured tracks empowering youth toward leadership, service, and opportunity.”
+* Subtext: “Nahj is a non-profit providing diverse youth programs, fostering leadership and providing necessary resources through structured pathways.”
+* Primary CTA: “Explore the Tracks” (smooth scroll to Track Navigator).
+* Secondary CTA: “Partner with Nahj” (scroll to Get Involved section).
+* Include a minimal SVG/illustration showing three tracks branching from Nahj. Use cyan-blue strokes with small muted-gold nodes.
+
+### 3) Nahj at a Glance (Credibility)
+
+* Metrics grid with animated counters that trigger once when scrolled into view:
+
+  * Youth served (placeholder)
+  * Sessions delivered (placeholder)
+  * Volunteer hours (placeholder)
+  * Internship matches (placeholder)
+* Numbers in near-navy; small muted-gold underline or accent rule; icons in cyan-blue.
+* Tooltips or muted helper text under each metric.
+
+### 4) Framework — How It Works
+
+* 3-step flow (with cyan-blue icons and muted-gold connectors):
+
+  1. Inspire (Resala: exposure / talks)
+  2. Engage (Badir: service / volunteering)
+  3. Enable (Nomakkin: opportunity / internships)
+* Each step is clickable:
+
+  * Clicking a step scrolls to Track Navigator and auto-selects the relevant track tab.
+* Subtle interaction: active step gets a gold underline.
+
+### 5) Track Navigator (Core Interactive Component)
+
+* Implement a segmented control / tabs with:
+
+  * Resala (talks with career professionals)
+  * Badir (volunteering)
+  * Nomakkin (internship matching)
+* Switching tabs must:
+
+  * Fade/translate transition (subtle, <200ms)
+  * Update URL hash (#resala, #badir, #nomakkin)
+  * Update a full content panel below (not just tiny text)
+* Active state: cyan-blue text with muted-gold indicator line; inactive: slate.
+* Must support keyboard navigation and proper aria attributes.
+
+Each track panel must include:
+
+* “What it is” (1 sentence)
+* “How it works” (3 short steps with icons)
+* “Outcomes” (3 concise bullets)
+* “Sample cards” (2–3 cards)
+
+  * Resala: sample sessions (speaker role, topic, format)
+  * Badir: sample volunteer roles (role, commitment, impact)
+  * Nomakkin: sample opportunities (role, duration, location)
+* Track-specific CTA button:
+
+  * Resala: “Attend a Resala Session”
+  * Badir: “Volunteer with Badir”
+  * Nomakkin: “Apply for Nomakkin”
+
+### 6) Nomakkin Matching Simulation (High-Impact Demo Feature)
+
+* A simple demo form with three dropdowns:
+
+  * Interests
+  * Availability
+  * Location
+* Button: “Find Opportunities”
+* On submit:
+
+  * Show a “Results” panel with 2–3 static example internship cards (no backend).
+  * Add a small disclaimer: “Sample opportunities shown for demonstration.”
+* Visual style: clean, report-like. No flashy UI.
+
+### 7) Impact & Achievements
+
+* Clean metrics grid + short paragraph linking numbers to outcomes.
+* Optional client-side toggle: “Since founding” / “Last year” that swaps displayed numbers.
+
+### 8) Principles & Values
+
+* Four principle cards that expand (accordion or expandable cards):
+
+  * Structured development
+  * Opportunity with purpose
+  * Youth-centered design
+  * Community responsibility
+* Each expands to a one-sentence explanation.
+* Use muted-gold accents sparingly (dividers/underline), icons in cyan-blue.
+
+### 9) Founder’s Message
+
+* Founder portrait placeholder (neutral silhouette or local placeholder image).
+* Quote block (placeholder quote).
+* Name + title.
+* Optional “Read more” expands a short paragraph (max 2 lines).
+* Keep this section restrained and institutional.
+
+### 10) Find Your Path (Audience Routing)
+
+* Three cards:
+
+  * Youth → scroll to Track Navigator
+  * Volunteer → auto-select Badir tab + scroll
+  * Partner → scroll to Get Involved
+* Each card: one line promise + one CTA.
+* Subtle hover: border emphasis or slight elevation.
+
+### 11) Get Involved (Final CTA + Modal Form)
+
+* Closing headline and one primary CTA: “Get involved with Nahj”.
+* Clicking opens a Dialog modal form (demo):
+
+  * Name (required)
+  * Email (required)
+  * I am a: Youth / Volunteer / Partner (required)
+  * Message (optional)
+* Client-side validation, accessible labels, clear success state (e.g., “Thank you — we will contact you.”).
+
+### 12) Footer
+
+* Minimal footer with quick links, contact placeholders, and copyright.
+
+---
+
+## Content & Data Requirements
+
+* Use concise institutional tone. No hype language, no exclamation marks.
+* Avoid long paragraphs; favor structured bullets.
+* Put all content into a single `content.ts` file:
+
+  * Track data (descriptions, steps, outcomes, sample cards, CTAs)
+  * Metrics (two sets if toggle implemented)
+  * Principles
+  * Founder quote and name/title
+* Make it easy to swap placeholder values later.
+
+## Component Requirements
+
+Create reusable components:
+
+* `SectionHeader`
+* `MetricCard`
+* `FrameworkFlow`
+* `TrackNavigator`
+* `TrackPanel`
+* `OpportunityMatcher`
+* `PrinciplesAccordion`
+* `FounderQuote`
+* `PathCards`
+* `GetInvolvedModal`
+
+Add Framer Motion entrance animations that trigger once per section in view.
+
+## Deliverables
+
+* Provide all code inside the Replit project.
+* Ensure it runs with `npm run dev`.
+* Include brief comments explaining where to change:
+
+  * Colors (CSS variables)
+  * Track content (content.ts)
+  * Metrics
+  * Founder quote and image
+
+Start by scaffolding the project, then implement the landing page and components cleanly.
