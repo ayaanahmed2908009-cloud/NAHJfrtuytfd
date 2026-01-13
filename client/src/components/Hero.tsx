@@ -18,19 +18,6 @@ interface HeroProps {
   onPartnerClick: () => void;
 }
 
-const collageImages = [
-  heroImg1,
-  heroImg5,
-  heroImg2,
-  heroImg8,
-  heroImg3,
-  heroImg6,
-  heroImg7,
-  heroImg4,
-  heroImg9,
-  heroImg10,
-];
-
 export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
   const { hero } = siteContent;
 
@@ -40,23 +27,54 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
       data-testid="hero-section"
     >
       <div className="absolute inset-0">
-        <div className="grid grid-cols-2 md:grid-cols-5 grid-rows-2 h-full w-full">
-          {collageImages.map((img, index) => (
-            <div 
-              key={index} 
-              className="relative overflow-hidden"
-            >
-              <img 
-                src={img} 
-                alt="" 
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-              />
-            </div>
-          ))}
+        <div className="grid grid-cols-4 md:grid-cols-6 grid-rows-4 h-full w-full gap-1">
+          <div className="col-span-2 row-span-2 relative overflow-hidden">
+            <img src={heroImg7} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-1 row-span-1 relative overflow-hidden">
+            <img src={heroImg1} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-1 row-span-2 relative overflow-hidden">
+            <img src={heroImg5} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-2 row-span-1 relative overflow-hidden hidden md:block">
+            <img src={heroImg8} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-1 row-span-1 relative overflow-hidden">
+            <img src={heroImg3} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-1 row-span-2 relative overflow-hidden hidden md:block">
+            <img src={heroImg6} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-1 row-span-1 relative overflow-hidden hidden md:block">
+            <img src={heroImg10} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-2 row-span-2 relative overflow-hidden">
+            <img src={heroImg4} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-1 row-span-1 relative overflow-hidden">
+            <img src={heroImg9} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-1 row-span-1 relative overflow-hidden">
+            <img src={heroImg2} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-2 row-span-1 relative overflow-hidden hidden md:block">
+            <img src={heroImg1} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
         </div>
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1a5a7a]/90 via-[#2a7aa8]/85 to-[#3a9ac8]/80" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#1a5a7a]/90 via-[#2a7aa8]/80 to-[#1a5a7a]/85" />
 
       <div className="relative z-10 max-w-6xl mx-auto text-center px-4 sm:px-6 lg:px-8 pt-24 pb-16">
         <h1
