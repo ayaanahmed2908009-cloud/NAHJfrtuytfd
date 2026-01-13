@@ -68,11 +68,7 @@ export function Header({ activeSection }: HeaderProps) {
                 <button
                   key={link.label}
                   onClick={() => handleNavClick(link.href)}
-                  className={`px-4 py-2 text-base font-medium transition-colors relative rounded-md ${
-                    isActive 
-                      ? "text-[#D4A847]" 
-                      : "text-white/80 hover:text-white"
-                  }`}
+                  className="px-4 py-2 font-medium transition-colors relative rounded-md text-white/80 hover:text-white text-[23px]"
                   data-testid={`nav-link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
                   {link.label}
@@ -89,7 +85,7 @@ export function Header({ activeSection }: HeaderProps) {
               variant="outline"
               size="sm"
               onClick={toggleLanguage}
-              className="rounded-md text-white border-white/40 bg-transparent hover:bg-white/10 hover:text-white font-medium"
+              className="rounded-md text-white border-white/40 bg-transparent hover:bg-white/10 hover:text-white font-medium text-[23px]"
               data-testid="button-lang-toggle"
             >
               {header.langToggle}
@@ -109,7 +105,6 @@ export function Header({ activeSection }: HeaderProps) {
           </div>
         </div>
       </div>
-
       {isMobileMenuOpen && (
         <div 
           className="md:hidden bg-[#0a2a3a]/95 backdrop-blur-sm"
