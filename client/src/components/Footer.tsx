@@ -9,10 +9,10 @@ export function Footer() {
 
   return (
     <footer 
-      className="py-16 bg-[#0a2a3a]"
+      className="py-12 sm:py-16 bg-[#0a2a3a]"
       data-testid="footer"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

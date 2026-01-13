@@ -10,12 +10,12 @@ export function AboutSection() {
   return (
     <section 
       id="about" 
-      className="relative py-32 md:py-44 bg-white overflow-hidden"
+      className="relative py-20 sm:py-28 md:py-36 lg:py-44 bg-white overflow-hidden"
       data-testid="about-section"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         
-        <div className={`grid lg:grid-cols-12 gap-16 lg:gap-20 ${isRTL ? '' : ''}`}>
+        <div className={`grid lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-20 ${isRTL ? '' : ''}`}>
           
           <div className={`lg:col-span-6 ${isRTL ? 'lg:order-2' : 'lg:order-1'}`}>
             <motion.div
@@ -35,7 +35,7 @@ export function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-              className={`text-3xl sm:text-4xl md:text-[2.75rem] lg:text-5xl font-bold text-[#0a2a3a] leading-[1.15] mb-10 ${isRTL ? 'text-right' : 'text-left'}`}
+              className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#0a2a3a] leading-[1.2] mb-6 sm:mb-8 md:mb-10 ${isRTL ? 'text-right' : 'text-left'}`}
             >
               {about.title}
             </motion.h2>
@@ -45,7 +45,7 @@ export function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-              className={`text-lg text-gray-600 leading-[1.8] mb-6 ${isRTL ? 'text-right' : 'text-left'}`}
+              className={`text-base sm:text-lg text-gray-600 leading-[1.75] mb-4 sm:mb-6 ${isRTL ? 'text-right' : 'text-left'}`}
             >
               {about.mission}
             </motion.p>
@@ -55,7 +55,7 @@ export function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-              className={`text-lg text-gray-500 leading-[1.8] mb-12 ${isRTL ? 'text-right' : 'text-left'}`}
+              className={`text-base sm:text-lg text-gray-500 leading-[1.75] mb-8 sm:mb-10 md:mb-12 ${isRTL ? 'text-right' : 'text-left'}`}
             >
               {about.vision}
             </motion.p>
@@ -65,15 +65,15 @@ export function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
-              className={`flex gap-12 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}
+              className={`flex flex-wrap gap-6 sm:gap-8 md:gap-12 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}
               data-testid="about-stats-container"
             >
               {about.stats?.map((stat, idx) => (
                 <div key={idx} className={`${isRTL ? 'text-right' : 'text-left'}`} data-testid={`about-stat-${idx}`}>
-                  <div className="text-3xl md:text-4xl font-bold text-[#0a2a3a] mb-1" data-testid={`stat-value-${idx}`}>
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0a2a3a] mb-1" data-testid={`stat-value-${idx}`}>
                     {stat.value}
                   </div>
-                  <div className="text-sm text-gray-500 font-medium" data-testid={`stat-label-${idx}`}>
+                  <div className="text-xs sm:text-sm text-gray-500 font-medium" data-testid={`stat-label-${idx}`}>
                     {stat.label}
                   </div>
                 </div>
@@ -95,7 +95,7 @@ export function AboutSection() {
                 <img 
                   src={aboutImage} 
                   alt={about.imageCaption}
-                  className="w-full h-[480px] md:h-[560px] object-cover opacity-90"
+                  className="w-full h-[320px] sm:h-[400px] md:h-[480px] lg:h-[560px] object-cover opacity-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a] via-transparent to-transparent opacity-60" />
                 
@@ -117,16 +117,16 @@ export function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-          className="mt-24 md:mt-32"
+          className="mt-16 sm:mt-20 md:mt-28 lg:mt-32"
         >
           <div className={`max-w-3xl ${isRTL ? 'mr-0 ml-auto text-right' : 'ml-0 mr-auto text-left'}`}>
-            <div className={`flex items-start gap-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <div className={`flex items-start gap-4 sm:gap-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
               <div className="w-1 bg-[#D4A847] rounded-full flex-shrink-0 self-stretch" />
               <div>
-                <p className="text-2xl md:text-3xl text-[#0a2a3a] font-light leading-relaxed italic mb-4" data-testid="about-quote-text">
+                <p className="text-xl sm:text-2xl md:text-3xl text-[#0a2a3a] font-light leading-relaxed italic mb-3 sm:mb-4" data-testid="about-quote-text">
                   "{about.quote?.text}"
                 </p>
-                <p className="text-sm text-gray-500 font-medium tracking-wide" data-testid="about-quote-attribution">
+                <p className="text-xs sm:text-sm text-gray-500 font-medium tracking-wide" data-testid="about-quote-attribution">
                   — {about.quote?.attribution}
                 </p>
               </div>

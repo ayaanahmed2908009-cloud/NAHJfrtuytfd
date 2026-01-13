@@ -17,17 +17,17 @@ export function TracksSection() {
   return (
     <section 
       id="tracks" 
-      className="py-20 md:py-32 bg-[#f8fafc]"
+      className="py-16 sm:py-20 md:py-32 bg-[#f8fafc]"
       data-testid="tracks-section"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className={`mb-16 ${isRTL ? 'text-right' : 'text-left'}`}>
           <motion.h2 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0a2a3a] mb-4"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#0a2a3a] mb-3 sm:mb-4"
           >
             {tracks.title}
           </motion.h2>

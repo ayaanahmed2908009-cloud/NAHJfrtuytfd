@@ -24,11 +24,11 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
 
   return (
     <section 
-      className="relative min-h-screen flex items-end overflow-hidden"
+      className="relative min-h-screen flex items-end overflow-hidden bg-[#0a2a3a]"
       data-testid="hero-section"
     >
-      <div className="absolute inset-0">
-        <div className="grid grid-cols-4 md:grid-cols-5 grid-rows-3 h-full w-full">
+      <div className="absolute inset-0 flex justify-center">
+        <div className="grid grid-cols-4 md:grid-cols-5 grid-rows-3 h-full w-full max-w-[1920px]">
           <motion.div 
             initial={{ opacity: 0, scale: 1.1 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -124,12 +124,12 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
       <div className="absolute inset-0 bg-[#0d3d4a]/70 mix-blend-multiply" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a]/60 via-transparent to-[#0a2a3a]/30" />
 
-      <div className={`relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-20 md:pb-32 ${isRTL ? 'text-right' : 'text-left'}`}>
+      <div className={`relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-16 sm:pb-20 md:pb-32 ${isRTL ? 'text-right' : 'text-left'}`}>
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#D4A847] mb-6 max-w-3xl leading-tight"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-[#D4A847] mb-4 sm:mb-6 max-w-3xl leading-tight"
           data-testid="hero-headline"
         >
           {hero.headline}
@@ -139,7 +139,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
-          className="text-base sm:text-lg md:text-xl text-white/80 max-w-2xl mb-10 leading-relaxed"
+          className="text-sm sm:text-base md:text-lg lg:text-xl text-white/80 max-w-2xl mb-8 sm:mb-10 leading-relaxed"
           data-testid="hero-subtext"
         >
           {hero.subtext}
@@ -149,12 +149,12 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1, ease: "easeOut" }}
-          className={`flex flex-col sm:flex-row gap-4 ${isRTL ? 'sm:flex-row-reverse sm:justify-end' : 'items-start'}`}
+          className={`flex flex-col sm:flex-row gap-3 sm:gap-4 ${isRTL ? 'sm:flex-row-reverse sm:justify-end' : 'items-start'}`}
         >
           <Button
             size="lg"
             onClick={onExploreClick}
-            className="px-8 py-6 text-base font-semibold bg-[#D4A847] text-[#0a2a3a] hover:bg-[#c49a3d] border-0 rounded-md"
+            className="px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base font-semibold bg-[#D4A847] text-[#0a2a3a] hover:bg-[#c49a3d] border-0 rounded-md w-full sm:w-auto"
             data-testid="button-explore-tracks"
           >
             {hero.primaryCta.label}
@@ -163,7 +163,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             size="lg"
             variant="outline"
             onClick={onPartnerClick}
-            className="px-8 py-6 text-base font-semibold bg-transparent text-white border-white/60 hover:bg-white/10 rounded-md"
+            className="px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base font-semibold bg-transparent text-white border-white/60 hover:bg-white/10 rounded-md w-full sm:w-auto"
             data-testid="button-partner"
           >
             {hero.secondaryCta.label}
