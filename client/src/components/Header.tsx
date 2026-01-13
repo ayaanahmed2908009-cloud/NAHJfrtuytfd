@@ -35,12 +35,11 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? "bg-background/95 backdrop-blur-sm shadow-sm border-b border-border" 
-          : "bg-background border-b border-transparent"
+          ? "bg-[#0a2a3a]/95 backdrop-blur-sm shadow-lg" 
+          : "bg-transparent"
       }`}
       data-testid="header"
     >
-      <div className="h-0.5 bg-[var(--color-accent)] opacity-50" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-24">
           <a
@@ -66,16 +65,16 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
                 <button
                   key={link.label}
                   onClick={() => handleNavClick(link.href)}
-                  className={`px-4 py-2 text-sm font-medium transition-colors relative hover-elevate rounded-md ${
+                  className={`px-4 py-2 text-sm font-medium transition-colors relative rounded-md ${
                     isActive 
-                      ? "text-primary" 
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "text-[#D4A847]" 
+                      : "text-white/80 hover:text-white"
                   }`}
                   data-testid={`nav-link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[var(--color-accent)]" />
+                    <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#D4A847]" />
                   )}
                 </button>
               );
@@ -87,7 +86,7 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
               variant="ghost"
               size="icon"
               onClick={onToggleTheme}
-              className="rounded-md"
+              className="rounded-md text-white/80 hover:text-white hover:bg-white/10"
               data-testid="button-theme-toggle"
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
@@ -97,7 +96,7 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden rounded-md"
+              className="md:hidden rounded-md text-white/80 hover:text-white hover:bg-white/10"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               data-testid="button-mobile-menu"
               aria-label="Toggle mobile menu"
@@ -111,7 +110,7 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
 
       {isMobileMenuOpen && (
         <div 
-          className="md:hidden bg-background border-t border-border"
+          className="md:hidden bg-[#0a2a3a]/95 backdrop-blur-sm"
           data-testid="nav-mobile"
         >
           <nav className="flex flex-col p-4 gap-1">
@@ -121,10 +120,10 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
                 <button
                   key={link.label}
                   onClick={() => handleNavClick(link.href)}
-                  className={`px-4 py-3 text-left text-base font-medium rounded-md transition-colors hover-elevate ${
+                  className={`px-4 py-3 text-left text-base font-medium rounded-md transition-colors ${
                     isActive 
-                      ? "text-primary bg-primary/5" 
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "text-[#D4A847] bg-white/5" 
+                      : "text-white/80 hover:text-white hover:bg-white/5"
                   }`}
                   data-testid={`nav-link-mobile-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >

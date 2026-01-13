@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { siteContent } from "@/lib/content";
-import { ArrowRight } from "lucide-react";
 
 import heroImg1 from "@assets/7b4af8d9-1011-4056-92b3-26abc4241f13_1768297014529.jpg";
 import heroImg3 from "@assets/IMG_0954_1768297026944.JPG";
@@ -23,7 +22,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
 
   return (
     <section 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-end overflow-hidden"
       data-testid="hero-section"
     >
       <div className="absolute inset-0">
@@ -70,57 +69,41 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
         </div>
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-br from-[#1a5a7a]/85 via-[#2a7aa8]/75 to-[#1a5a7a]/80" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0a2a3a]/95 via-[#0d3347]/90 to-[#0a2a3a]/85" />
 
-      <div className="relative z-10 max-w-6xl mx-auto text-center px-4 sm:px-6 lg:px-8 pt-24 pb-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-20 md:pb-32">
         <h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6 max-w-4xl mx-auto leading-tight drop-shadow-lg"
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#D4A847] mb-6 max-w-3xl leading-tight"
           data-testid="hero-headline"
         >
           {hero.headline}
         </h1>
 
         <p
-          className="text-lg sm:text-xl md:text-2xl text-white/90 max-w-2xl mx-auto mb-10 drop-shadow-md"
+          className="text-base sm:text-lg md:text-xl text-white/80 max-w-2xl mb-10 leading-relaxed"
           data-testid="hero-subtext"
         >
           {hero.subtext}
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="flex flex-col sm:flex-row items-start gap-4">
           <Button
             size="lg"
             onClick={onExploreClick}
-            className="min-w-[200px] group bg-white text-[#2a7aa8] hover:bg-white/90 border-0"
+            className="px-8 py-6 text-base font-semibold bg-[#D4A847] text-[#0a2a3a] hover:bg-[#c49a3d] border-0 rounded-md"
             data-testid="button-explore-tracks"
           >
             {hero.primaryCta.label}
-            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Button>
           <Button
             size="lg"
             variant="outline"
             onClick={onPartnerClick}
-            className="min-w-[200px] bg-transparent text-white border-white hover:bg-white/10"
+            className="px-8 py-6 text-base font-semibold bg-transparent text-white border-white/60 hover:bg-white/10 rounded-md"
             data-testid="button-partner"
           >
             {hero.secondaryCta.label}
           </Button>
-        </div>
-
-        <div className="mt-16">
-          <button
-            onClick={onExploreClick}
-            className="text-white/70 hover:text-white transition-colors"
-            aria-label="Scroll down"
-            data-testid="button-scroll-down"
-          >
-            <div className="animate-bounce">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 5v14M5 12l7 7 7-7" />
-              </svg>
-            </div>
-          </button>
         </div>
       </div>
     </section>
