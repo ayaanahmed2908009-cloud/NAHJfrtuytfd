@@ -24,7 +24,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
 
   return (
     <section 
-      className="relative min-h-screen flex items-end overflow-hidden bg-[#0a2a3a]"
+      className="relative min-h-screen flex items-center overflow-hidden bg-[#0a2a3a]"
       data-testid="hero-section"
     >
       <div className="absolute inset-0 flex justify-center">
@@ -124,7 +124,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
       <div className="absolute inset-0 bg-[#0d3d4a]/70 mix-blend-multiply" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a]/60 via-transparent to-[#0a2a3a]/30" />
 
-      <div className={`relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-16 sm:pb-20 md:pb-32 ${isRTL ? 'text-right' : 'text-left'}`}>
+      <div className={`relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 ${isRTL ? 'text-right' : 'text-left'}`}>
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
