@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { siteContent } from "@/lib/content";
+import { useLanguage } from "@/lib/language-context";
 
 import heroImg1 from "@assets/7b4af8d9-1011-4056-92b3-26abc4241f13_1768297014529.jpg";
 import heroImg3 from "@assets/IMG_0954_1768297026944.JPG";
@@ -18,7 +18,8 @@ interface HeroProps {
 }
 
 export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
-  const { hero } = siteContent;
+  const { content, isRTL } = useLanguage();
+  const { hero } = content;
 
   return (
     <section 
@@ -72,7 +73,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
       <div className="absolute inset-0 bg-[#0d3d4a]/70 mix-blend-multiply" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a]/60 via-transparent to-[#0a2a3a]/30" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-20 md:pb-32">
+      <div className={`relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-20 md:pb-32 ${isRTL ? 'text-right' : 'text-left'}`}>
         <h1
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#D4A847] mb-6 max-w-3xl leading-tight"
           data-testid="hero-headline"
@@ -87,7 +88,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
           {hero.subtext}
         </p>
 
-        <div className="flex flex-col sm:flex-row items-start gap-4">
+        <div className={`flex flex-col sm:flex-row gap-4 ${isRTL ? 'sm:flex-row-reverse sm:justify-end' : 'items-start'}`}>
           <Button
             size="lg"
             onClick={onExploreClick}

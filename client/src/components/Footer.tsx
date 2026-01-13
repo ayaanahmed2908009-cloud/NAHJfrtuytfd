@@ -1,36 +1,42 @@
-import { siteContent } from "@/lib/content";
+import { useLanguage } from "@/lib/language-context";
 import nahjLogo from "@assets/nahj-نهج_1768294965304.png";
 
 export function Footer() {
-  const { footer } = siteContent;
+  const { content, isRTL } = useLanguage();
+  const { footer } = content;
   const currentYear = new Date().getFullYear();
 
   return (
     <footer 
-      className="py-12 px-4 sm:px-6 lg:px-8 border-t border-border bg-muted/30"
+      className="py-16 bg-[#0a2a3a]"
       data-testid="footer"
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className={`grid md:grid-cols-3 gap-12 mb-12 ${isRTL ? 'text-right' : 'text-left'}`}>
           <div>
             <img 
               src={nahjLogo} 
               alt={footer.logo} 
-              className="h-20 w-auto mb-2"
+              className="h-20 w-auto mb-4"
             />
-            <p className="text-sm text-muted-foreground">
+            <p className="text-white/70 mb-4">
               {footer.tagline}
             </p>
+            <span className="inline-block px-3 py-1 bg-[#D4A847]/20 text-[#D4A847] text-sm rounded-full">
+              {footer.miskBadge}
+            </span>
           </div>
 
           <div>
-            <h4 className="font-semibold text-foreground mb-4">Quick Links</h4>
-            <ul className="space-y-2">
+            <h4 className="font-semibold text-white mb-4">
+              {isRTL ? 'روابط سريعة' : 'Quick Links'}
+            </h4>
+            <ul className="space-y-3">
               {footer.links.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                    className="text-white/70 hover:text-[#D4A847] transition-colors"
                     data-testid={`footer-link-${link.label.toLowerCase()}`}
                   >
                     {link.label}
@@ -41,32 +47,21 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-foreground mb-4">Contact</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>
-                <a 
-                  href={`mailto:${footer.contact.email}`}
-                  className="hover:text-primary transition-colors"
-                  data-testid="footer-email"
-                >
-                  {footer.contact.email}
-                </a>
-              </li>
-              <li>
-                <a 
-                  href={`tel:${footer.contact.phone.replace(/\D/g, "")}`}
-                  className="hover:text-primary transition-colors"
-                  data-testid="footer-phone"
-                >
-                  {footer.contact.phone}
-                </a>
-              </li>
-            </ul>
+            <h4 className="font-semibold text-white mb-4">
+              {isRTL ? 'تواصل معنا' : 'Contact'}
+            </h4>
+            <a 
+              href={`mailto:${footer.contact.email}`}
+              className="text-white/70 hover:text-[#D4A847] transition-colors"
+              data-testid="footer-email"
+            >
+              {footer.contact.email}
+            </a>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border">
-          <p className="text-center text-sm text-muted-foreground">
+        <div className="pt-8 border-t border-white/10">
+          <p className={`text-sm text-white/50 ${isRTL ? 'text-right' : 'text-left'}`}>
             &copy; {currentYear} {footer.copyright}
           </p>
         </div>

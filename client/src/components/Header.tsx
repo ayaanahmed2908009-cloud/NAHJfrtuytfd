@@ -1,19 +1,18 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Moon, Sun } from "lucide-react";
-import { siteContent } from "@/lib/content";
+import { Menu, X } from "lucide-react";
+import { useLanguage } from "@/lib/language-context";
 import nahjLogo from "@assets/nahj-نهج_1768294965304.png";
 
 interface HeaderProps {
   activeSection?: string;
-  onToggleTheme: () => void;
-  isDark: boolean;
 }
 
-export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
+export function Header({ activeSection }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { header } = siteContent;
+  const { language, setLanguage, content } = useLanguage();
+  const { header } = content;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,6 +28,10 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
+  };
+
+  const toggleLanguage = () => {
+    setLanguage(language === "ar" ? "en" : "ar");
   };
 
   return (
@@ -83,14 +86,13 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
 
           <div className="flex items-center gap-2">
             <Button
-              variant="ghost"
-              size="icon"
-              onClick={onToggleTheme}
-              className="rounded-md text-white/80 hover:text-white hover:bg-white/10"
-              data-testid="button-theme-toggle"
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              variant="outline"
+              size="sm"
+              onClick={toggleLanguage}
+              className="rounded-md text-white border-white/40 bg-transparent hover:bg-white/10 hover:text-white font-medium"
+              data-testid="button-lang-toggle"
             >
-              {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              {header.langToggle}
             </Button>
 
             <Button
@@ -120,11 +122,11 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
                 <button
                   key={link.label}
                   onClick={() => handleNavClick(link.href)}
-                  className={`px-4 py-3 text-left text-base font-medium rounded-md transition-colors ${
+                  className={`px-4 py-3 text-base font-medium rounded-md transition-colors ${
                     isActive 
                       ? "text-[#D4A847] bg-white/5" 
                       : "text-white/80 hover:text-white hover:bg-white/5"
-                  }`}
+                  } ${language === "ar" ? "text-right" : "text-left"}`}
                   data-testid={`nav-link-mobile-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
                   {link.label}

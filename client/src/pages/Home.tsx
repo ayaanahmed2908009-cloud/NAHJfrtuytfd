@@ -1,43 +1,19 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { MetricsSection } from "@/components/MetricsSection";
-import { FrameworkFlow } from "@/components/FrameworkFlow";
-import { TrackNavigator } from "@/components/TrackNavigator";
-import { OpportunityMatcher } from "@/components/OpportunityMatcher";
+import { AboutSection } from "@/components/AboutSection";
+import { TracksSection } from "@/components/TracksSection";
 import { ImpactSection } from "@/components/ImpactSection";
-import { PrinciplesSection } from "@/components/PrinciplesSection";
-import { FounderSection } from "@/components/FounderSection";
-import { PathCards } from "@/components/PathCards";
 import { GetInvolvedSection } from "@/components/GetInvolvedSection";
 import { Footer } from "@/components/Footer";
+import { useLanguage } from "@/lib/language-context";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<string>("");
-  const [activeTrack, setActiveTrack] = useState("resala");
-  const [isDark, setIsDark] = useState(false);
-  const tracksSectionRef = useRef<HTMLDivElement>(null);
+  const { isRTL } = useLanguage();
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const shouldBeDark = savedTheme === "dark" || (!savedTheme && prefersDark);
-    
-    setIsDark(shouldBeDark);
-    document.documentElement.classList.toggle("dark", shouldBeDark);
-  }, []);
-
-  const toggleTheme = useCallback(() => {
-    setIsDark((prev) => {
-      const newValue = !prev;
-      localStorage.setItem("theme", newValue ? "dark" : "light");
-      document.documentElement.classList.toggle("dark", newValue);
-      return newValue;
-    });
-  }, []);
-
-  useEffect(() => {
-    const sections = ["tracks", "framework", "impact", "principles", "get-involved"];
+    const sections = ["about", "tracks", "impact", "get-involved"];
     
     const observer = new IntersectionObserver(
       (entries) => {
@@ -58,75 +34,35 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  const scrollToTracks = useCallback((trackId?: string) => {
-    if (trackId) {
-      setActiveTrack(trackId);
-    }
+  const scrollToTracks = useCallback(() => {
     const tracksElement = document.getElementById("tracks");
     if (tracksElement) {
       tracksElement.scrollIntoView({ behavior: "smooth" });
     }
   }, []);
 
-  const scrollToGetInvolved = useCallback(() => {
-    const element = document.getElementById("get-involved");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  }, []);
-
-  const handleFrameworkStepClick = useCallback((trackId: string) => {
-    setActiveTrack(trackId);
-    scrollToTracks();
-  }, [scrollToTracks]);
-
-  const handlePathCardClick = useCallback((href: string, tab?: string) => {
-    if (tab) {
-      setActiveTrack(tab);
-    }
-    const element = document.querySelector(href);
+  const scrollToAbout = useCallback(() => {
+    const element = document.getElementById("about");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
   }, []);
 
   return (
-    <div className="min-h-screen bg-background" data-testid="home-page">
-      <Header 
-        activeSection={activeSection} 
-        onToggleTheme={toggleTheme}
-        isDark={isDark}
-      />
+    <div className={`min-h-screen bg-background ${isRTL ? 'font-arabic' : ''}`} data-testid="home-page">
+      <Header activeSection={activeSection} />
       
       <main>
         <Hero 
-          onExploreClick={() => scrollToTracks()} 
-          onPartnerClick={scrollToGetInvolved}
+          onExploreClick={scrollToTracks} 
+          onPartnerClick={scrollToAbout}
         />
         
-        <MetricsSection />
+        <AboutSection />
         
-        <FrameworkFlow 
-          onStepClick={handleFrameworkStepClick}
-          activeTrack={activeTrack}
-        />
-        
-        <div ref={tracksSectionRef}>
-          <TrackNavigator 
-            activeTrack={activeTrack}
-            onTrackChange={setActiveTrack}
-          />
-        </div>
-        
-        <OpportunityMatcher />
+        <TracksSection />
         
         <ImpactSection />
-        
-        <PrinciplesSection />
-        
-        <FounderSection />
-        
-        <PathCards onCardClick={handlePathCardClick} />
         
         <GetInvolvedSection />
       </main>

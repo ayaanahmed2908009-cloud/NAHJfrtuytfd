@@ -1,78 +1,42 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { siteContent } from "@/lib/content";
-import { SectionHeader } from "./SectionHeader";
+import { useLanguage } from "@/lib/language-context";
 
 export function ImpactSection() {
-  const { impact } = siteContent;
-  const [showAllTime, setShowAllTime] = useState(true);
-  const metrics = showAllTime ? impact.metricsSinceFoundation : impact.metricsLastYear;
+  const { content, isRTL } = useLanguage();
+  const { impact } = content;
 
   return (
     <section 
       id="impact" 
-      className="py-20 md:py-28 px-4 sm:px-6 lg:px-8"
+      className="py-20 md:py-32 bg-[#0a2a3a]"
       data-testid="impact-section"
     >
-      <div className="max-w-6xl mx-auto">
-        <SectionHeader title={impact.title} subtitle={impact.subtitle} />
-
-        <div className="max-w-3xl mx-auto text-center mb-10">
-          <p className="text-lg text-muted-foreground">
-            {impact.description}
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className={`mb-16 ${isRTL ? 'text-right' : 'text-left'}`}>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+            {impact.title}
+          </h2>
+          <p className="text-lg text-white/70">
+            {impact.subtitle}
           </p>
         </div>
 
-        <div className="flex justify-center mb-10">
-          <div className="inline-flex bg-muted rounded-lg p-1">
-            <Button
-              variant={showAllTime ? "default" : "ghost"}
-              size="sm"
-              onClick={() => setShowAllTime(true)}
-              className={!showAllTime ? "text-muted-foreground" : ""}
-              data-testid="button-since-founding"
+        <div className="grid md:grid-cols-3 gap-8">
+          {impact.items.map((item, idx) => (
+            <div 
+              key={idx} 
+              className={`p-8 rounded-2xl bg-white/5 backdrop-blur border border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}
+              data-testid={`impact-item-${idx}`}
             >
-              Since Founding
-            </Button>
-            <Button
-              variant={!showAllTime ? "default" : "ghost"}
-              size="sm"
-              onClick={() => setShowAllTime(false)}
-              className={showAllTime ? "text-muted-foreground" : ""}
-              data-testid="button-last-year"
-            >
-              Last Year
-            </Button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {metrics.map((metric, index) => (
-            <motion.div
-              key={`${metric.label}-${showAllTime}`}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3, delay: index * 0.05 }}
-              className="text-center"
-              data-testid={`impact-metric-${index}`}
-            >
-              <div className="relative inline-block">
-                <span 
-                  className="text-4xl md:text-5xl font-bold text-foreground"
-                  data-testid={`impact-metric-value-${index}`}
-                >
-                  {metric.value.toLocaleString()}
-                </span>
-                <span className="absolute -bottom-2 left-0 right-0 h-0.5 bg-[var(--color-accent)]" />
+              <div className="text-5xl md:text-6xl font-bold text-[#D4A847] mb-4">
+                {item.value}
               </div>
-              <p 
-                className="mt-4 text-sm text-muted-foreground font-medium"
-                data-testid={`impact-metric-label-${index}`}
-              >
-                {metric.label}
+              <div className="text-xl font-semibold text-white mb-2">
+                {item.label}
+              </div>
+              <p className="text-white/60">
+                {item.description}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
