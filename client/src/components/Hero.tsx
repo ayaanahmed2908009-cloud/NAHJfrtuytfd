@@ -69,7 +69,8 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
         </div>
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0a2a3a]/75 via-[#0d3347]/65 to-[#0a2a3a]/70" />
+      <div className="absolute inset-0 bg-[#0d3d4a]/70 mix-blend-multiply" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a]/60 via-transparent to-[#0a2a3a]/30" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-20 md:pb-32">
         <h1
