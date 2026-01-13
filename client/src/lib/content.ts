@@ -22,6 +22,11 @@ export const siteContent = {
       title: "ما هي نهج؟",
       description: "نهج جمعية غير ربحية أُطلقت بدعم من مؤسسة الأمير محمد بن سلمان (مسك)، وتهدف إلى تمكين طلاب وطالبات المملكة من استكشاف مساراتهم المهنية المختلفة من عمر مبكر، وبناء وعيهم بأنفسهم وبالفرص من حولهم.",
       miskBadge: "بدعم من مؤسسة مسك",
+      pillars: [
+        { icon: "compass", title: "استكشاف", description: "نفتح آفاقًا جديدة أمام الشباب" },
+        { icon: "lightbulb", title: "وعي", description: "نبني فهمًا عميقًا للذات والفرص" },
+        { icon: "rocket", title: "تمكين", description: "نجهّز الشباب لمستقبلهم المهني" },
+      ],
     },
 
     tracks: {
@@ -120,6 +125,11 @@ export const siteContent = {
       title: "What is Nahj?",
       description: "Nahj is a non-profit organization launched with the support of the Mohammed bin Salman Foundation (Misk), aiming to empower students in Saudi Arabia to explore their various career paths from an early age, building self-awareness and understanding of the opportunities around them.",
       miskBadge: "Supported by Misk Foundation",
+      pillars: [
+        { icon: "compass", title: "Explore", description: "Opening new horizons for youth" },
+        { icon: "lightbulb", title: "Awareness", description: "Building deep understanding of self and opportunities" },
+        { icon: "rocket", title: "Empower", description: "Preparing youth for their career future" },
+      ],
     },
 
     tracks: {
