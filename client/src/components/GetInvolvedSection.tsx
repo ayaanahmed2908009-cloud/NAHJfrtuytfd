@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -72,130 +73,154 @@ export function GetInvolvedSection() {
     >
       <div className="max-w-3xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className={`mb-12 ${isRTL ? 'text-right' : 'text-left'}`}>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0a2a3a] mb-4">
+          <motion.h2 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0a2a3a] mb-4"
+          >
             {getInvolved.title}
-          </h2>
-          <p className="text-lg text-gray-600">
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
+            className="text-lg text-gray-600"
+          >
             {getInvolved.subtitle}
-          </p>
+          </motion.p>
         </div>
 
         {isSubmitted ? (
-          <div className="py-12 text-center">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="py-12 text-center"
+          >
             <CheckCircle className="w-16 h-16 mx-auto text-[#D4A847] mb-4" />
             <p className="text-lg font-medium text-[#0a2a3a]">
               {getInvolved.successMessage}
             </p>
-          </div>
+          </motion.div>
         ) : (
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem className={isRTL ? 'text-right' : 'text-left'}>
-                    <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.name.label}</FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder={getInvolved.formFields.name.placeholder} 
-                        className={`border-gray-300 ${isRTL ? 'text-right' : 'text-left'}`}
-                        {...field} 
-                        data-testid="input-name"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem className={isRTL ? 'text-right' : 'text-left'}>
-                    <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.email.label}</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="email"
-                        placeholder={getInvolved.formFields.email.placeholder} 
-                        className={`border-gray-300 ${isRTL ? 'text-right' : 'text-left'}`}
-                        dir="ltr"
-                        {...field}
-                        data-testid="input-email"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="role"
-                render={({ field }) => (
-                  <FormItem className={isRTL ? 'text-right' : 'text-left'}>
-                    <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.role.label}</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+          >
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem className={isRTL ? 'text-right' : 'text-left'}>
+                      <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.name.label}</FormLabel>
                       <FormControl>
-                        <SelectTrigger className="border-gray-300" data-testid="select-role">
-                          <SelectValue placeholder={language === 'ar' ? 'اختر' : 'Select'} />
-                        </SelectTrigger>
+                        <Input 
+                          placeholder={getInvolved.formFields.name.placeholder} 
+                          className={`border-gray-300 ${isRTL ? 'text-right' : 'text-left'}`}
+                          {...field} 
+                          data-testid="input-name"
+                        />
                       </FormControl>
-                      <SelectContent>
-                        {getInvolved.formFields.role.options.map((option) => (
-                          <SelectItem key={option} value={option}>
-                            {option}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-              <FormField
-                control={form.control}
-                name="message"
-                render={({ field }) => (
-                  <FormItem className={isRTL ? 'text-right' : 'text-left'}>
-                    <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.message.label}</FormLabel>
-                    <FormControl>
-                      <Textarea 
-                        placeholder={getInvolved.formFields.message.placeholder}
-                        className={`resize-none border-gray-300 ${isRTL ? 'text-right' : 'text-left'}`}
-                        rows={4}
-                        {...field}
-                        data-testid="input-message"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem className={isRTL ? 'text-right' : 'text-left'}>
+                      <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.email.label}</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="email"
+                          placeholder={getInvolved.formFields.email.placeholder} 
+                          className={`border-gray-300 ${isRTL ? 'text-right' : 'text-left'}`}
+                          dir="ltr"
+                          {...field}
+                          data-testid="input-email"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-              <Button 
-                type="submit" 
-                size="lg"
-                className="w-full bg-[#D4A847] text-[#0a2a3a] hover:bg-[#c49a3d] font-semibold group"
-                disabled={isSubmitting}
-                data-testid="button-submit"
-              >
-                {isSubmitting ? (
-                  <span className="flex items-center gap-2">
-                    <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                    {language === 'ar' ? 'جاري الإرسال...' : 'Submitting...'}
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-2">
-                    {getInvolved.cta}
-                    <ArrowIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                )}
-              </Button>
-            </form>
-          </Form>
+                <FormField
+                  control={form.control}
+                  name="role"
+                  render={({ field }) => (
+                    <FormItem className={isRTL ? 'text-right' : 'text-left'}>
+                      <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.role.label}</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="border-gray-300" data-testid="select-role">
+                            <SelectValue placeholder={language === 'ar' ? 'اختر' : 'Select'} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {getInvolved.formFields.role.options.map((option) => (
+                            <SelectItem key={option} value={option}>
+                              {option}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field }) => (
+                    <FormItem className={isRTL ? 'text-right' : 'text-left'}>
+                      <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.message.label}</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder={getInvolved.formFields.message.placeholder}
+                          className={`resize-none border-gray-300 ${isRTL ? 'text-right' : 'text-left'}`}
+                          rows={4}
+                          {...field}
+                          data-testid="input-message"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <Button 
+                  type="submit" 
+                  size="lg"
+                  className="w-full bg-[#D4A847] text-[#0a2a3a] hover:bg-[#c49a3d] font-semibold group"
+                  disabled={isSubmitting}
+                  data-testid="button-submit"
+                >
+                  {isSubmitting ? (
+                    <span className="flex items-center gap-2">
+                      <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                      {language === 'ar' ? 'جاري الإرسال...' : 'Submitting...'}
+                    </span>
+                  ) : (
+                    <span className="flex items-center gap-2">
+                      {getInvolved.cta}
+                      <ArrowIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  )}
+                </Button>
+              </form>
+            </Form>
+          </motion.div>
         )}
       </div>
     </section>

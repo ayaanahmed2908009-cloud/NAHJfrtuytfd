@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/language-context";
 
@@ -28,45 +29,95 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
     >
       <div className="absolute inset-0">
         <div className="grid grid-cols-4 md:grid-cols-5 grid-rows-3 h-full w-full">
-          <div className="col-span-2 row-span-2 relative overflow-hidden">
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0 }}
+            className="col-span-2 row-span-2 relative overflow-hidden"
+          >
             <img src={heroImg7} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
+          </motion.div>
           
-          <div className="col-span-1 row-span-1 relative overflow-hidden">
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.1 }}
+            className="col-span-1 row-span-1 relative overflow-hidden"
+          >
             <img src={heroImg1} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
+          </motion.div>
           
-          <div className="col-span-1 row-span-2 relative overflow-hidden">
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.2 }}
+            className="col-span-1 row-span-2 relative overflow-hidden"
+          >
             <img src={heroImg13} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
+          </motion.div>
           
-          <div className="col-span-1 row-span-1 relative overflow-hidden hidden md:block">
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.3 }}
+            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+          >
             <img src={heroImg11} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
+          </motion.div>
           
-          <div className="col-span-1 row-span-1 relative overflow-hidden">
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.15 }}
+            className="col-span-1 row-span-1 relative overflow-hidden"
+          >
             <img src={heroImg3} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
+          </motion.div>
           
-          <div className="col-span-1 row-span-1 relative overflow-hidden hidden md:block">
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.25 }}
+            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+          >
             <img src={heroImg5} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
+          </motion.div>
           
-          <div className="col-span-1 row-span-1 relative overflow-hidden hidden md:block">
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.35 }}
+            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+          >
             <img src={heroImg10} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
+          </motion.div>
           
-          <div className="col-span-2 md:col-span-3 row-span-1 relative overflow-hidden">
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.4 }}
+            className="col-span-2 md:col-span-3 row-span-1 relative overflow-hidden"
+          >
             <img src={heroImg12} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
+          </motion.div>
           
-          <div className="col-span-1 row-span-1 relative overflow-hidden">
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.45 }}
+            className="col-span-1 row-span-1 relative overflow-hidden"
+          >
             <img src={heroImg6} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
+          </motion.div>
           
-          <div className="col-span-1 row-span-1 relative overflow-hidden hidden md:block">
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.5 }}
+            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+          >
             <img src={heroImg8} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
+          </motion.div>
         </div>
       </div>
 
@@ -74,21 +125,32 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a]/60 via-transparent to-[#0a2a3a]/30" />
 
       <div className={`relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-20 md:pb-32 ${isRTL ? 'text-right' : 'text-left'}`}>
-        <h1
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#D4A847] mb-6 max-w-3xl leading-tight"
           data-testid="hero-headline"
         >
           {hero.headline}
-        </h1>
+        </motion.h1>
 
-        <p
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
           className="text-base sm:text-lg md:text-xl text-white/80 max-w-2xl mb-10 leading-relaxed"
           data-testid="hero-subtext"
         >
           {hero.subtext}
-        </p>
+        </motion.p>
 
-        <div className={`flex flex-col sm:flex-row gap-4 ${isRTL ? 'sm:flex-row-reverse sm:justify-end' : 'items-start'}`}>
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1, ease: "easeOut" }}
+          className={`flex flex-col sm:flex-row gap-4 ${isRTL ? 'sm:flex-row-reverse sm:justify-end' : 'items-start'}`}
+        >
           <Button
             size="lg"
             onClick={onExploreClick}
@@ -106,7 +168,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
           >
             {hero.secondaryCta.label}
           </Button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
