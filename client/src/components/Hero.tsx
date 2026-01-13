@@ -1,101 +1,15 @@
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { siteContent } from "@/lib/content";
 import { ArrowRight } from "lucide-react";
 
+import heroImg1 from "@assets/7b4af8d9-1011-4056-92b3-26abc4241f13_1768297014529.jpg";
+import heroImg2 from "@assets/IMG_1007_1768297021446.jpg";
+import heroImg3 from "@assets/IMG_0954_1768297026944.JPG";
+import heroImg4 from "@assets/PHOTO-2024-07-14-22-27-03_1768297048210.jpg";
+
 interface HeroProps {
   onExploreClick: () => void;
   onPartnerClick: () => void;
-}
-
-function TrackIllustration() {
-  return (
-    <svg
-      viewBox="0 0 400 200"
-      className="w-full max-w-md mx-auto"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.3" />
-          <stop offset="50%" stopColor="var(--color-primary)" stopOpacity="1" />
-          <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0.3" />
-        </linearGradient>
-      </defs>
-      
-      <circle cx="200" cy="100" r="24" fill="var(--color-primary)" opacity="0.15" />
-      <circle cx="200" cy="100" r="16" fill="var(--color-primary)" opacity="0.3" />
-      <circle cx="200" cy="100" r="8" fill="var(--color-primary)" />
-      
-      <motion.path
-        d="M 200 100 Q 140 60 80 40"
-        stroke="url(#lineGradient)"
-        strokeWidth="2"
-        fill="none"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 1, delay: 0.3 }}
-      />
-      <motion.path
-        d="M 200 100 Q 200 80 200 30"
-        stroke="url(#lineGradient)"
-        strokeWidth="2"
-        fill="none"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 1, delay: 0.5 }}
-      />
-      <motion.path
-        d="M 200 100 Q 260 60 320 40"
-        stroke="url(#lineGradient)"
-        strokeWidth="2"
-        fill="none"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 1, delay: 0.7 }}
-      />
-      
-      <motion.g
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3, delay: 1 }}
-      >
-        <circle cx="80" cy="40" r="10" fill="var(--color-accent)" opacity="0.2" />
-        <circle cx="80" cy="40" r="6" fill="var(--color-accent)" />
-        <text x="80" y="65" textAnchor="middle" fill="var(--color-text-secondary)" fontSize="10" fontWeight="500">
-          Resala
-        </text>
-      </motion.g>
-      
-      <motion.g
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3, delay: 1.2 }}
-      >
-        <circle cx="200" cy="30" r="10" fill="var(--color-accent)" opacity="0.2" />
-        <circle cx="200" cy="30" r="6" fill="var(--color-accent)" />
-        <text x="200" y="55" textAnchor="middle" fill="var(--color-text-secondary)" fontSize="10" fontWeight="500">
-          Badir
-        </text>
-      </motion.g>
-      
-      <motion.g
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3, delay: 1.4 }}
-      >
-        <circle cx="320" cy="40" r="10" fill="var(--color-accent)" opacity="0.2" />
-        <circle cx="320" cy="40" r="6" fill="var(--color-accent)" />
-        <text x="320" y="65" textAnchor="middle" fill="var(--color-text-secondary)" fontSize="10" fontWeight="500">
-          Nomakkin
-        </text>
-      </motion.g>
-      
-      <text x="200" y="140" textAnchor="middle" fill="var(--color-primary)" fontSize="12" fontWeight="600">
-        Nahj
-      </text>
-    </svg>
-  );
 }
 
 export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
@@ -103,49 +17,62 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
 
   return (
     <section 
-      className="min-h-screen flex items-center justify-center pt-20 pb-16 px-4 sm:px-6 lg:px-8"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
       data-testid="hero-section"
     >
-      <div className="max-w-6xl mx-auto text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-8"
-        >
-          <TrackIllustration />
-        </motion.div>
+      <div className="absolute inset-0 grid grid-cols-2 md:grid-cols-4 gap-0">
+        <div className="relative h-full">
+          <img 
+            src={heroImg1} 
+            alt="" 
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </div>
+        <div className="relative h-full">
+          <img 
+            src={heroImg2} 
+            alt="" 
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </div>
+        <div className="relative h-full hidden md:block">
+          <img 
+            src={heroImg3} 
+            alt="" 
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </div>
+        <div className="relative h-full hidden md:block">
+          <img 
+            src={heroImg4} 
+            alt="" 
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </div>
+      </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground mb-6 max-w-4xl mx-auto leading-tight"
+      <div className="absolute inset-0 bg-gradient-to-b from-[#1a5a7a]/85 via-[#2a7aa8]/80 to-[#3a9ac8]/75" />
+
+      <div className="relative z-10 max-w-6xl mx-auto text-center px-4 sm:px-6 lg:px-8 pt-24 pb-16">
+        <h1
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6 max-w-4xl mx-auto leading-tight drop-shadow-lg"
           data-testid="hero-headline"
         >
           {hero.headline}
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
+        <p
+          className="text-lg sm:text-xl md:text-2xl text-white/90 max-w-2xl mx-auto mb-10 drop-shadow-md"
           data-testid="hero-subtext"
         >
           {hero.subtext}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button
             size="lg"
             onClick={onExploreClick}
-            className="min-w-[200px] group"
+            className="min-w-[200px] group bg-white text-[#2a7aa8] hover:bg-white/90 border-0"
             data-testid="button-explore-tracks"
           >
             {hero.primaryCta.label}
@@ -155,35 +82,27 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             size="lg"
             variant="outline"
             onClick={onPartnerClick}
-            className="min-w-[200px]"
+            className="min-w-[200px] bg-transparent text-white border-white hover:bg-white/10"
             data-testid="button-partner"
           >
             {hero.secondaryCta.label}
           </Button>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1 }}
-          className="mt-16"
-        >
+        <div className="mt-16">
           <button
             onClick={onExploreClick}
-            className="text-muted-foreground hover:text-primary transition-colors"
+            className="text-white/70 hover:text-white transition-colors"
             aria-label="Scroll down"
             data-testid="button-scroll-down"
           >
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            >
+            <div className="animate-bounce">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M12 5v14M5 12l7 7 7-7" />
               </svg>
-            </motion.div>
+            </div>
           </button>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
