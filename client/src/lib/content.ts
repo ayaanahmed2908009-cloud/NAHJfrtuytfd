@@ -19,14 +19,20 @@ export const siteContent = {
     },
 
     about: {
-      title: "ما هي نهج؟",
-      description: "نهج جمعية غير ربحية أُطلقت بدعم من مؤسسة الأمير محمد بن سلمان (مسك)، وتهدف إلى تمكين طلاب وطالبات المملكة من استكشاف مساراتهم المهنية المختلفة من عمر مبكر، وبناء وعيهم بأنفسهم وبالفرص من حولهم.",
-      miskBadge: "بدعم من مؤسسة مسك",
-      pillars: [
-        { icon: "compass", title: "استكشاف", description: "نفتح آفاقًا جديدة أمام الشباب" },
-        { icon: "lightbulb", title: "وعي", description: "نبني فهمًا عميقًا للذات والفرص" },
-        { icon: "rocket", title: "تمكين", description: "نجهّز الشباب لمستقبلهم المهني" },
+      kicker: "بدعم من مؤسسة مسك",
+      title: "نؤمن بأن كل شاب يستحق أن يعرف طريقه",
+      mission: "نهج جمعية غير ربحية سعودية تأسست لسد الفجوة بين التعليم وسوق العمل. نمكّن طلاب وطالبات المملكة من استكشاف مساراتهم المهنية من عمر مبكر، ونبني وعيهم بأنفسهم وبالفرص من حولهم.",
+      vision: "نسعى لبناء جيل واعٍ بذاته، قادر على اتخاذ قرارات مهنية مدروسة تُسهم في بناء مستقبل المملكة.",
+      imageCaption: "شباب نهج خلال برنامج استكشاف المسار المهني",
+      stats: [
+        { value: "10,000+", label: "مستفيد" },
+        { value: "2+", label: "سنوات من العطاء" },
+        { value: "25+", label: "مسار مهني" },
       ],
+      quote: {
+        text: "نحن لا نخبر الشباب ماذا يختارون، بل نمنحهم الأدوات ليكتشفوا بأنفسهم.",
+        attribution: "فريق نهج",
+      },
     },
 
     tracks: {
@@ -122,14 +128,20 @@ export const siteContent = {
     },
 
     about: {
-      title: "What is Nahj?",
-      description: "Nahj is a non-profit organization launched with the support of the Mohammed bin Salman Foundation (Misk), aiming to empower students in Saudi Arabia to explore their various career paths from an early age, building self-awareness and understanding of the opportunities around them.",
-      miskBadge: "Supported by Misk Foundation",
-      pillars: [
-        { icon: "compass", title: "Explore", description: "Opening new horizons for youth" },
-        { icon: "lightbulb", title: "Awareness", description: "Building deep understanding of self and opportunities" },
-        { icon: "rocket", title: "Empower", description: "Preparing youth for their career future" },
+      kicker: "Supported by Misk Foundation",
+      title: "We believe every young person deserves to know their path",
+      mission: "Nahj is a Saudi non-profit organization founded to bridge the gap between education and the job market. We empower students across the Kingdom to explore their career paths from an early age, building self-awareness and understanding of the opportunities around them.",
+      vision: "We strive to build a generation that is self-aware, capable of making informed career decisions that contribute to building the Kingdom's future.",
+      imageCaption: "Nahj youth during a career exploration program",
+      stats: [
+        { value: "10,000+", label: "Beneficiaries" },
+        { value: "2+", label: "Years of Impact" },
+        { value: "25+", label: "Career Paths" },
       ],
+      quote: {
+        text: "We don't tell youth what to choose — we give them the tools to discover it themselves.",
+        attribution: "Nahj Team",
+      },
     },
 
     tracks: {
