@@ -16,7 +16,7 @@ export function Footer() {
             <img 
               src={nahjLogo} 
               alt={footer.logo} 
-              className="h-14 w-auto mb-2"
+              className="h-20 w-auto mb-2"
             />
             <p className="text-sm text-muted-foreground">
               {footer.tagline}

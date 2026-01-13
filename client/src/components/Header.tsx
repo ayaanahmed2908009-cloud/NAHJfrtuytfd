@@ -42,7 +42,7 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
     >
       <div className="h-0.5 bg-[var(--color-accent)] opacity-50" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-24">
           <a
             href="#"
             className="flex items-center"
@@ -55,7 +55,7 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
             <img 
               src={nahjLogo} 
               alt={header.logo} 
-              className="h-14 w-auto"
+              className="h-20 w-auto"
             />
           </a>
 
