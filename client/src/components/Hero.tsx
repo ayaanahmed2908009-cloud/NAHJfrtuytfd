@@ -27,7 +27,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
       data-testid="hero-section"
     >
       <div className="absolute inset-0">
-        <div className="grid grid-cols-4 md:grid-cols-6 grid-rows-4 h-full w-full gap-1">
+        <div className="grid grid-cols-4 md:grid-cols-5 grid-rows-3 h-full w-full gap-0.5">
           <div className="col-span-2 row-span-2 relative overflow-hidden">
             <img src={heroImg7} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </div>
@@ -37,18 +37,14 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
           </div>
           
           <div className="col-span-1 row-span-2 relative overflow-hidden">
-            <img src={heroImg5} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
-          
-          <div className="col-span-2 row-span-1 relative overflow-hidden hidden md:block">
-            <img src={heroImg8} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
-          
-          <div className="col-span-1 row-span-1 relative overflow-hidden">
             <img src={heroImg3} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </div>
           
-          <div className="col-span-1 row-span-2 relative overflow-hidden hidden md:block">
+          <div className="col-span-1 row-span-1 relative overflow-hidden hidden md:block">
+            <img src={heroImg5} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-1 row-span-1 relative overflow-hidden">
             <img src={heroImg6} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </div>
           
@@ -56,20 +52,20 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             <img src={heroImg10} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </div>
           
-          <div className="col-span-2 row-span-2 relative overflow-hidden">
-            <img src={heroImg4} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
-          
           <div className="col-span-1 row-span-1 relative overflow-hidden">
-            <img src={heroImg9} alt="" className="absolute inset-0 w-full h-full object-cover" />
+            <img src={heroImg8} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </div>
           
           <div className="col-span-1 row-span-1 relative overflow-hidden">
             <img src={heroImg2} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </div>
           
-          <div className="col-span-2 row-span-1 relative overflow-hidden hidden md:block">
-            <img src={heroImg1} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="col-span-2 md:col-span-2 row-span-1 relative overflow-hidden">
+            <img src={heroImg4} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          
+          <div className="col-span-1 row-span-1 relative overflow-hidden hidden md:block">
+            <img src={heroImg9} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </div>
         </div>
       </div>
