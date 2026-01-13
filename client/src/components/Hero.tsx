@@ -3,7 +3,6 @@ import { siteContent } from "@/lib/content";
 import { ArrowRight } from "lucide-react";
 
 import heroImg1 from "@assets/7b4af8d9-1011-4056-92b3-26abc4241f13_1768297014529.jpg";
-import heroImg2 from "@assets/IMG_1007_1768297021446.jpg";
 import heroImg3 from "@assets/IMG_0954_1768297026944.JPG";
 import heroImg4 from "@assets/PHOTO-2024-07-14-22-27-03_1768297048210.jpg";
 import heroImg5 from "@assets/IMG_5762_1768311225208.JPG";
@@ -75,12 +74,8 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             <img src={heroImg4} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </div>
           
-          <div className="col-span-1 row-span-1 relative overflow-hidden">
+          <div className="col-span-2 row-span-1 relative overflow-hidden">
             <img src={heroImg8} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
-          
-          <div className="col-span-1 row-span-1 relative overflow-hidden">
-            <img src={heroImg2} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </div>
         </div>
       </div>
