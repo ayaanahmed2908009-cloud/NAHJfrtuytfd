@@ -1,4 +1,5 @@
 import { siteContent } from "@/lib/content";
+import nahjLogo from "@assets/nahj-نهج_1768294965304.png";
 
 export function Footer() {
   const { footer } = siteContent;
@@ -12,9 +13,11 @@ export function Footer() {
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
-            <div className="text-2xl font-bold text-primary mb-2">
-              {footer.logo}
-            </div>
+            <img 
+              src={nahjLogo} 
+              alt={footer.logo} 
+              className="h-10 w-auto mb-2"
+            />
             <p className="text-sm text-muted-foreground">
               {footer.tagline}
             </p>

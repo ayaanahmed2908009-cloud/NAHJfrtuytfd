@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { siteContent } from "@/lib/content";
+import nahjLogo from "@assets/nahj-نهج_1768294965304.png";
 
 interface HeaderProps {
   activeSection?: string;
@@ -44,14 +45,18 @@ export function Header({ activeSection, onToggleTheme, isDark }: HeaderProps) {
         <div className="flex items-center justify-between h-16">
           <a
             href="#"
-            className="text-2xl font-bold text-primary tracking-tight"
+            className="flex items-center"
             data-testid="logo"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
-            {header.logo}
+            <img 
+              src={nahjLogo} 
+              alt={header.logo} 
+              className="h-10 w-auto"
+            />
           </a>
 
           <nav className="hidden md:flex items-center gap-1" data-testid="nav-desktop">
