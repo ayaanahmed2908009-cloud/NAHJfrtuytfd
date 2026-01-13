@@ -6,11 +6,30 @@ import heroImg1 from "@assets/7b4af8d9-1011-4056-92b3-26abc4241f13_1768297014529
 import heroImg2 from "@assets/IMG_1007_1768297021446.jpg";
 import heroImg3 from "@assets/IMG_0954_1768297026944.JPG";
 import heroImg4 from "@assets/PHOTO-2024-07-14-22-27-03_1768297048210.jpg";
+import heroImg5 from "@assets/IMG_5762_1768311225208.JPG";
+import heroImg6 from "@assets/PHOTO-2024-07-16-20-34-01_1768311229203.jpg";
+import heroImg7 from "@assets/IMG_1007_1768311260426.jpg";
+import heroImg8 from "@assets/PHOTO-2024-07-14-22-26-30_1768311274256.jpg";
+import heroImg9 from "@assets/PHOTO-2024-07-14-22-27-03_1768311299557.jpg";
+import heroImg10 from "@assets/0d0718bf-09a9-4f7f-ba3b-1f93cb98fff9_1768311313856.jpg";
 
 interface HeroProps {
   onExploreClick: () => void;
   onPartnerClick: () => void;
 }
+
+const collageImages = [
+  heroImg1,
+  heroImg5,
+  heroImg2,
+  heroImg8,
+  heroImg3,
+  heroImg6,
+  heroImg7,
+  heroImg4,
+  heroImg9,
+  heroImg10,
+];
 
 export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
   const { hero } = siteContent;
@@ -20,38 +39,24 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
       data-testid="hero-section"
     >
-      <div className="absolute inset-0 grid grid-cols-2 md:grid-cols-4 gap-0">
-        <div className="relative h-full">
-          <img 
-            src={heroImg1} 
-            alt="" 
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        </div>
-        <div className="relative h-full">
-          <img 
-            src={heroImg2} 
-            alt="" 
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        </div>
-        <div className="relative h-full hidden md:block">
-          <img 
-            src={heroImg3} 
-            alt="" 
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        </div>
-        <div className="relative h-full hidden md:block">
-          <img 
-            src={heroImg4} 
-            alt="" 
-            className="absolute inset-0 w-full h-full object-cover"
-          />
+      <div className="absolute inset-0">
+        <div className="grid grid-cols-2 md:grid-cols-5 grid-rows-2 h-full w-full">
+          {collageImages.map((img, index) => (
+            <div 
+              key={index} 
+              className="relative overflow-hidden"
+            >
+              <img 
+                src={img} 
+                alt="" 
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+          ))}
         </div>
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1a5a7a]/85 via-[#2a7aa8]/80 to-[#3a9ac8]/75" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#1a5a7a]/90 via-[#2a7aa8]/85 to-[#3a9ac8]/80" />
 
       <div className="relative z-10 max-w-6xl mx-auto text-center px-4 sm:px-6 lg:px-8 pt-24 pb-16">
         <h1
