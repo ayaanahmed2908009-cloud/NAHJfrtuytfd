@@ -68,7 +68,7 @@ export function Header({ activeSection }: HeaderProps) {
                 <button
                   key={link.label}
                   onClick={() => handleNavClick(link.href)}
-                  className={`px-4 py-2 text-sm font-medium transition-colors relative rounded-md ${
+                  className={`px-4 py-2 text-base font-medium transition-colors relative rounded-md ${
                     isActive 
                       ? "text-[#D4A847]" 
                       : "text-white/80 hover:text-white"
