@@ -44,7 +44,7 @@ export function Header({ activeSection }: HeaderProps) {
       data-testid="header"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-24">
+        <div className="flex items-center justify-between h-28">
           <a
             href="#"
             className="flex items-center"
@@ -57,7 +57,7 @@ export function Header({ activeSection }: HeaderProps) {
             <img 
               src={nahjLogo} 
               alt={header.logo} 
-              className="h-20 w-auto"
+              className="h-28 w-auto"
             />
           </a>
 
