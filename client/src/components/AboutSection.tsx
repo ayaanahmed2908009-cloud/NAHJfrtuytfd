@@ -66,13 +66,14 @@ export function AboutSection() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
               className={`flex gap-12 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}
+              data-testid="about-stats-container"
             >
               {about.stats?.map((stat, idx) => (
-                <div key={idx} className={`${isRTL ? 'text-right' : 'text-left'}`}>
-                  <div className="text-3xl md:text-4xl font-bold text-[#0a2a3a] mb-1">
+                <div key={idx} className={`${isRTL ? 'text-right' : 'text-left'}`} data-testid={`about-stat-${idx}`}>
+                  <div className="text-3xl md:text-4xl font-bold text-[#0a2a3a] mb-1" data-testid={`stat-value-${idx}`}>
                     {stat.value}
                   </div>
-                  <div className="text-sm text-gray-500 font-medium">
+                  <div className="text-sm text-gray-500 font-medium" data-testid={`stat-label-${idx}`}>
                     {stat.label}
                   </div>
                 </div>
@@ -102,7 +103,7 @@ export function AboutSection() {
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-8 h-[2px] bg-[#D4A847]" />
                   </div>
-                  <p className="text-white/80 text-sm">
+                  <p className="text-white/80 text-sm" data-testid="about-image-caption">
                     {about.imageCaption}
                   </p>
                 </div>
@@ -122,10 +123,10 @@ export function AboutSection() {
             <div className={`flex items-start gap-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
               <div className="w-1 bg-[#D4A847] rounded-full flex-shrink-0 self-stretch" />
               <div>
-                <p className="text-2xl md:text-3xl text-[#0a2a3a] font-light leading-relaxed italic mb-4">
+                <p className="text-2xl md:text-3xl text-[#0a2a3a] font-light leading-relaxed italic mb-4" data-testid="about-quote-text">
                   "{about.quote?.text}"
                 </p>
-                <p className="text-sm text-gray-500 font-medium tracking-wide">
+                <p className="text-sm text-gray-500 font-medium tracking-wide" data-testid="about-quote-attribution">
                   — {about.quote?.attribution}
                 </p>
               </div>
