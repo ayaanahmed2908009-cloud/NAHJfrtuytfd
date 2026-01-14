@@ -1,11 +1,10 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
-import { Users, Calendar, Compass, Target } from "lucide-react";
+import { Users, Calendar, Compass } from "lucide-react";
 
 import aboutImage from "@assets/PHOTO-2024-07-14-22-26-30_1768311274256.jpg";
-import programImage from "@assets/IMG_1007_1768311260426.jpg";
 
-const statIcons = [Target, Users, Compass];
+const statIcons = [Users, Calendar, Compass];
 
 export function AboutSection() {
   const { content, isRTL } = useLanguage();
@@ -32,13 +31,13 @@ export function AboutSection() {
           
           <div className={`grid lg:grid-cols-2 gap-8 lg:gap-16 items-center`}>
             
-            <div className={`${isRTL ? 'lg:order-2' : 'lg:order-1'}`}>
+            <div className={`${isRTL ? 'lg:order-2' : 'lg:order-1'} flex justify-center`}>
               <motion.div
                 initial={{ opacity: 0, x: isRTL ? 30 : -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="grid grid-cols-2 gap-5 max-w-lg"
+                className="relative w-[420px] h-[480px]"
                 data-testid="about-stats-container"
               >
                 <motion.div
@@ -46,36 +45,16 @@ export function AboutSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0 }}
-                  className="col-span-1 row-span-2 rounded-2xl overflow-hidden relative h-[340px]"
-                  data-testid="about-program-card"
-                >
-                  <img 
-                    src={programImage} 
-                    alt="Training/Volunteering Program" 
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <p className="text-white/80 text-xs font-medium mb-1">Training/Volunteering</p>
-                    <p className="text-white text-lg font-bold">Program</p>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 }}
-                  className="col-span-1 h-[160px] rounded-2xl bg-[#D4A847]/15 backdrop-blur-md border border-[#D4A847]/30 flex flex-col items-center justify-center p-4"
+                  className="absolute top-0 left-1/2 -translate-x-1/2 w-[160px] h-[160px] rounded-2xl bg-[#D4A847]/20 backdrop-blur-md border border-[#D4A847]/40 flex flex-col items-center justify-center p-4"
                   data-testid="about-stat-0"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#D4A847]/25 flex items-center justify-center mb-3">
-                    <Target className="w-6 h-6 text-white" />
+                  <div className="w-14 h-14 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
+                    <Users className="w-7 h-7 text-white" />
                   </div>
-                  <div className="text-2xl font-bold text-[#7DD3FC]" data-testid="stat-value-0">
+                  <div className="text-3xl font-bold text-[#7DD3FC]" data-testid="stat-value-0">
                     {about.stats?.[0]?.value || "10,000+"}
                   </div>
-                  <div className="text-xs text-white/70 font-medium" data-testid="stat-label-0">
+                  <div className="text-sm text-white/80 font-medium text-center" data-testid="stat-label-0">
                     {about.stats?.[0]?.label || "مستفيد"}
                   </div>
                 </motion.div>
@@ -84,18 +63,18 @@ export function AboutSection() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="col-span-1 h-[160px] rounded-2xl bg-[#D4A847]/15 backdrop-blur-md border border-[#D4A847]/30 flex flex-col items-center justify-center p-4"
+                  transition={{ duration: 0.5, delay: 0.15 }}
+                  className="absolute top-[200px] left-0 w-[160px] h-[160px] rounded-2xl bg-[#D4A847]/20 backdrop-blur-md border border-[#D4A847]/40 flex flex-col items-center justify-center p-4"
                   data-testid="about-stat-1"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#D4A847]/25 flex items-center justify-center mb-3">
-                    <Compass className="w-6 h-6 text-white" />
+                  <div className="w-14 h-14 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
+                    <Calendar className="w-7 h-7 text-white" />
                   </div>
-                  <div className="text-2xl font-bold text-[#7DD3FC]" data-testid="stat-value-1">
-                    {about.stats?.[2]?.value || "+25"}
+                  <div className="text-3xl font-bold text-[#7DD3FC]" data-testid="stat-value-1">
+                    {about.stats?.[1]?.value || "2+"}
                   </div>
-                  <div className="text-xs text-white/70 font-medium" data-testid="stat-label-1">
-                    {about.stats?.[2]?.label || "مسار مهني"}
+                  <div className="text-sm text-white/80 font-medium text-center" data-testid="stat-label-1">
+                    {about.stats?.[1]?.label || "سنوات من العطاء"}
                   </div>
                 </motion.div>
 
@@ -104,17 +83,17 @@ export function AboutSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 }}
-                  className="col-span-2 h-[140px] rounded-2xl bg-[#D4A847]/15 backdrop-blur-md border border-[#D4A847]/30 flex flex-col items-center justify-center p-4"
+                  className="absolute top-[200px] right-0 w-[160px] h-[160px] rounded-2xl bg-[#D4A847]/20 backdrop-blur-md border border-[#D4A847]/40 flex flex-col items-center justify-center p-4"
                   data-testid="about-stat-2"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#D4A847]/25 flex items-center justify-center mb-3">
-                    <Users className="w-6 h-6 text-white" />
+                  <div className="w-14 h-14 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
+                    <Compass className="w-7 h-7 text-white" />
                   </div>
-                  <div className="text-2xl font-bold text-[#7DD3FC]" data-testid="stat-value-2">
-                    {about.stats?.[1]?.value || "2+"}
+                  <div className="text-3xl font-bold text-[#7DD3FC]" data-testid="stat-value-2">
+                    {about.stats?.[2]?.value || "+25"}
                   </div>
-                  <div className="text-xs text-white/70 font-medium" data-testid="stat-label-2">
-                    {about.stats?.[1]?.label || "سنوات من العطاء"}
+                  <div className="text-sm text-white/80 font-medium text-center" data-testid="stat-label-2">
+                    {about.stats?.[2]?.label || "مسار مهني"}
                   </div>
                 </motion.div>
               </motion.div>
