@@ -13,7 +13,7 @@ interface HeroProps {
 
 export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
   const { content, isRTL } = useLanguage();
-  const { hero } = content;
+  const { hero, about } = content;
 
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
@@ -67,7 +67,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
               className="inline-block px-4 py-1.5 rounded-full bg-[#D4A847]/20 text-[#D4A847] text-xs font-medium tracking-wide border border-[#D4A847]/30"
               data-testid="hero-kicker"
             >
-              {hero.kicker || "بدعم من مؤسسة مسك"}
+              {about.kicker}
             </span>
           </motion.div>
 
