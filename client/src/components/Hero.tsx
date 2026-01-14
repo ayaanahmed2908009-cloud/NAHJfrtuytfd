@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/language-context";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Target, Users, Compass } from "lucide-react";
 
 import heroImg1 from "@assets/7b4af8d9-1011-4056-92b3-26abc4241f13_1768297014529.jpg";
 import heroImg3 from "@assets/IMG_0954_1768297026944.JPG";
@@ -225,6 +225,67 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             >
               {hero.secondaryCta.label}
             </Button>
+          </motion.div>
+        </div>
+      </div>
+
+      <div className="absolute inset-0 pointer-events-none z-20 hidden md:block" data-testid="hero-cards-container">
+        <div className="relative w-full h-full">
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="absolute pointer-events-auto w-36 h-36 lg:w-40 lg:h-40 rounded-2xl backdrop-blur-md bg-white/10 border border-white/20 flex flex-col items-center justify-center p-4 shadow-xl"
+            style={{ top: '22%', left: isRTL ? 'auto' : '8%', right: isRTL ? '8%' : 'auto' }}
+            data-testid="hero-stat-card-1"
+          >
+            <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
+              <Target className="w-5 h-5 lg:w-6 lg:h-6 text-white" />
+            </div>
+            <div className="text-xl lg:text-2xl font-bold text-[#7DD3FC]">
+              {about.stats?.[0]?.value || "10,000+"}
+            </div>
+            <div className="text-[10px] lg:text-xs text-white/70 font-medium text-center">
+              {about.stats?.[0]?.label || "مستفيد"}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.9 }}
+            className="absolute pointer-events-auto w-36 h-36 lg:w-40 lg:h-40 rounded-2xl backdrop-blur-md bg-white/10 border border-white/20 flex flex-col items-center justify-center p-4 shadow-xl"
+            style={{ top: '38%', left: isRTL ? 'auto' : '16%', right: isRTL ? '16%' : 'auto' }}
+            data-testid="hero-stat-card-2"
+          >
+            <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
+              <Compass className="w-5 h-5 lg:w-6 lg:h-6 text-white" />
+            </div>
+            <div className="text-xl lg:text-2xl font-bold text-[#7DD3FC]">
+              {about.stats?.[2]?.value || "+25"}
+            </div>
+            <div className="text-[10px] lg:text-xs text-white/70 font-medium text-center">
+              {about.stats?.[2]?.label || "مسار مهني"}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, delay: 1.0 }}
+            className="absolute pointer-events-auto w-36 h-36 lg:w-40 lg:h-40 rounded-2xl backdrop-blur-md bg-white/10 border border-white/20 flex flex-col items-center justify-center p-4 shadow-xl hidden sm:flex"
+            style={{ top: '58%', left: isRTL ? 'auto' : '10%', right: isRTL ? '10%' : 'auto' }}
+            data-testid="hero-stat-card-3"
+          >
+            <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
+              <Users className="w-5 h-5 lg:w-6 lg:h-6 text-white" />
+            </div>
+            <div className="text-xl lg:text-2xl font-bold text-[#7DD3FC]">
+              {about.stats?.[1]?.value || "2+"}
+            </div>
+            <div className="text-[10px] lg:text-xs text-white/70 font-medium text-center">
+              {about.stats?.[1]?.label || "سنوات من العطاء"}
+            </div>
           </motion.div>
         </div>
       </div>
