@@ -24,14 +24,50 @@ export function AboutSection() {
         />
       </div>
 
-      <div className="absolute inset-0 bg-[#0a2a3a]/60" />
+      <div className="absolute inset-0 bg-[#0a2a3a]/50" />
 
       <div className="relative z-10 min-h-screen flex items-center">
-        <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+        <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
           
-          <div className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center ${isRTL ? '' : ''}`}>
+          <div className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
             
             <div className={`${isRTL ? 'lg:order-2' : 'lg:order-1'}`}>
+              <motion.div
+                initial={{ opacity: 0, x: isRTL ? 30 : -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="grid grid-cols-2 gap-3"
+                data-testid="about-stats-container"
+              >
+                {about.stats?.map((stat, idx) => {
+                  const IconComponent = statIcons[idx] || Users;
+                  return (
+                    <motion.div
+                      key={idx}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.1 * idx }}
+                      className="p-4 rounded-lg bg-[#D4A847]/15 backdrop-blur-sm border border-[#D4A847]/20 text-center"
+                      data-testid={`about-stat-${idx}`}
+                    >
+                      <div className="w-8 h-8 rounded-md bg-[#D4A847]/20 flex items-center justify-center mx-auto mb-2">
+                        <IconComponent className="w-4 h-4 text-white" />
+                      </div>
+                      <div className="text-2xl sm:text-3xl font-bold text-[#7DD3FC] mb-1" data-testid={`stat-value-${idx}`}>
+                        {stat.value}
+                      </div>
+                      <div className="text-xs text-white/70 font-medium" data-testid={`stat-label-${idx}`}>
+                        {stat.label}
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            </div>
+
+            <div className={`${isRTL ? 'lg:order-1' : 'lg:order-2'}`}>
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -44,7 +80,7 @@ export function AboutSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5 }}
-                  className="inline-block px-4 py-2 rounded-full bg-[#D4A847]/20 text-[#D4A847] text-xs font-semibold tracking-wide uppercase mb-6"
+                  className="inline-block px-4 py-2 rounded-full bg-[#D4A847] text-[#0a2a3a] text-xs font-semibold tracking-wide uppercase mb-6"
                 >
                   {about.kicker}
                 </motion.span>
@@ -65,7 +101,7 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-                className={`text-base sm:text-lg md:text-xl text-white/90 leading-[1.8] mb-4 sm:mb-6 ${isRTL ? 'text-right' : 'text-left'}`}
+                className={`text-base sm:text-lg text-white/90 leading-[1.8] mb-4 ${isRTL ? 'text-right' : 'text-left'}`}
               >
                 {about.mission}
               </motion.p>
@@ -79,46 +115,6 @@ export function AboutSection() {
               >
                 {about.vision}
               </motion.p>
-            </div>
-
-            <div className={`${isRTL ? 'lg:order-1' : 'lg:order-2'}`}>
-              <motion.div
-                initial={{ opacity: 0, x: isRTL ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4"
-                data-testid="about-stats-container"
-              >
-                {about.stats?.map((stat, idx) => {
-                  const IconComponent = statIcons[idx] || Users;
-                  return (
-                    <motion.div
-                      key={idx}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: 0.1 * idx }}
-                      className={`p-6 sm:p-8 rounded-xl bg-[#D4A847]/20 backdrop-blur-sm border border-[#D4A847]/30 ${isRTL ? 'text-right' : 'text-left'}`}
-                      data-testid={`about-stat-${idx}`}
-                    >
-                      <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}>
-                        <div className="w-12 h-12 rounded-lg bg-[#D4A847]/30 flex items-center justify-center flex-shrink-0">
-                          <IconComponent className="w-6 h-6 text-white" />
-                        </div>
-                        <div>
-                          <div className="text-3xl sm:text-4xl font-bold text-[#5BC0DE] mb-1" data-testid={`stat-value-${idx}`}>
-                            {stat.value}
-                          </div>
-                          <div className="text-sm text-white/80 font-medium" data-testid={`stat-label-${idx}`}>
-                            {stat.label}
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </motion.div>
             </div>
           </div>
         </div>
