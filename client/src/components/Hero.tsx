@@ -30,8 +30,22 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
       className="relative min-h-screen flex items-center overflow-hidden bg-[#0a2a3a]"
       data-testid="hero-section"
     >
-      <div className="absolute inset-0 flex justify-center">
-        <div className="grid grid-cols-4 md:grid-cols-5 grid-rows-3 h-full w-full max-w-[1920px]">
+      <motion.div 
+        className="absolute inset-0 md:hidden"
+        initial={{ scale: 1.1, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+      >
+        <img 
+          src={heroImg7} 
+          alt="" 
+          className="absolute inset-0 w-full h-full object-cover"
+          data-testid="hero-background-image-mobile"
+        />
+      </motion.div>
+
+      <div className="absolute inset-0 hidden md:flex justify-center">
+        <div className="grid grid-cols-5 grid-rows-3 h-full w-full max-w-[1920px]">
           <motion.div 
             initial={{ opacity: 0, scale: 1.1 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -63,7 +77,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             initial={{ opacity: 0, scale: 1.1 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, delay: 0.3 }}
-            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+            className="col-span-1 row-span-1 relative overflow-hidden"
           >
             <img src={heroImg11} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </motion.div>
@@ -81,7 +95,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             initial={{ opacity: 0, scale: 1.1 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, delay: 0.25 }}
-            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+            className="col-span-1 row-span-1 relative overflow-hidden"
           >
             <img src={heroImg5} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </motion.div>
@@ -90,7 +104,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             initial={{ opacity: 0, scale: 1.1 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, delay: 0.35 }}
-            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+            className="col-span-1 row-span-1 relative overflow-hidden"
           >
             <img src={heroImg10} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </motion.div>
@@ -99,7 +113,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             initial={{ opacity: 0, scale: 1.1 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, delay: 0.4 }}
-            className="col-span-2 md:col-span-3 row-span-1 relative overflow-hidden"
+            className="col-span-3 row-span-1 relative overflow-hidden"
           >
             <img src={heroImg12} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </motion.div>
@@ -117,7 +131,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             initial={{ opacity: 0, scale: 1.1 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, delay: 0.5 }}
-            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+            className="col-span-1 row-span-1 relative overflow-hidden"
           >
             <img src={heroImg8} alt="" className="absolute inset-0 w-full h-full object-cover" />
           </motion.div>
