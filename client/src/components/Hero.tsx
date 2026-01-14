@@ -3,8 +3,16 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/language-context";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import heroImg1 from "@assets/7b4af8d9-1011-4056-92b3-26abc4241f13_1768297014529.jpg";
+import heroImg3 from "@assets/IMG_0954_1768297026944.JPG";
+import heroImg5 from "@assets/IMG_5762_1768311225208.JPG";
+import heroImg6 from "@assets/PHOTO-2024-07-16-20-34-01_1768311229203.jpg";
 import heroImg7 from "@assets/IMG_1007_1768311260426.jpg";
+import heroImg8 from "@assets/PHOTO-2024-07-14-22-26-30_1768311274256.jpg";
+import heroImg10 from "@assets/0d0718bf-09a9-4f7f-ba3b-1f93cb98fff9_1768311313856.jpg";
+import heroImg11 from "@assets/IMG_4375_1768312127532.jpeg";
 import heroImg12 from "@assets/IMG_6100_1768312217786.jpg";
+import heroImg13 from "@assets/IMG_0241_1768312222850.jpg";
 
 interface HeroProps {
   onExploreClick: () => void;
@@ -22,19 +30,99 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
       className="relative min-h-screen flex items-center overflow-hidden bg-[#0a2a3a]"
       data-testid="hero-section"
     >
-      <motion.div 
-        className="absolute inset-0"
-        initial={{ scale: 1.1, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
-      >
-        <img 
-          src={heroImg7} 
-          alt="" 
-          className="absolute inset-0 w-full h-full object-cover blur-[2px]"
-          data-testid="hero-background-image"
-        />
-      </motion.div>
+      <div className="absolute inset-0 flex justify-center">
+        <div className="grid grid-cols-4 md:grid-cols-5 grid-rows-3 h-full w-full max-w-[1920px]">
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0 }}
+            className="col-span-2 row-span-2 relative overflow-hidden"
+          >
+            <img src={heroImg7} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.1 }}
+            className="col-span-1 row-span-1 relative overflow-hidden"
+          >
+            <img src={heroImg1} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.2 }}
+            className="col-span-1 row-span-2 relative overflow-hidden"
+          >
+            <img src={heroImg13} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.3 }}
+            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+          >
+            <img src={heroImg11} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.15 }}
+            className="col-span-1 row-span-1 relative overflow-hidden"
+          >
+            <img src={heroImg3} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.25 }}
+            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+          >
+            <img src={heroImg5} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.35 }}
+            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+          >
+            <img src={heroImg10} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.4 }}
+            className="col-span-2 md:col-span-3 row-span-1 relative overflow-hidden"
+          >
+            <img src={heroImg12} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.45 }}
+            className="col-span-1 row-span-1 relative overflow-hidden"
+          >
+            <img src={heroImg6} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.5 }}
+            className="col-span-1 row-span-1 relative overflow-hidden hidden md:block"
+          >
+            <img src={heroImg8} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
+        </div>
+      </div>
 
       <div className="absolute inset-0 bg-[#0a2a3a]/75" />
       
@@ -126,20 +214,6 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
           </motion.div>
         </div>
       </div>
-
-      <motion.div 
-        className={`hidden lg:block absolute bottom-20 ${isRTL ? 'left-10' : 'right-10'} w-72 h-48 rounded-xl overflow-hidden shadow-2xl`}
-        initial={{ opacity: 0, x: isRTL ? -30 : 30, y: 20 }}
-        animate={{ opacity: 1, x: 0, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.8 }}
-      >
-        <img 
-          src={heroImg12} 
-          alt="" 
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a]/60 to-transparent" />
-      </motion.div>
     </section>
   );
 }
