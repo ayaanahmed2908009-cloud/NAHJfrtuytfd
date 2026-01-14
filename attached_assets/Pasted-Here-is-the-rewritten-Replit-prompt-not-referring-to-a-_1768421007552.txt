@@ -1,0 +1,135 @@
+Here is the rewritten Replit prompt, **not referring to a hero** and framed explicitly as the **About Us section** with the same red-box placement objective.
+
+---
+
+## REPLIT PROMPT — PLACE ABOUT-US CARDS INTO THE 3 RED BOX POSITIONS (OVER IMAGE)
+
+You are working on the **About Us section** of the landing page. This section has a **large background image** (full-width section background) with an **Arabic text block on the right**, and there are **three informational cards** that must be positioned **exactly into the three red-box areas shown in the reference screenshot** (stacked/clustered on the left side of the image).
+
+### Objective
+
+Make the three cards appear **on top of the About Us background image** and sit **exactly where the red boxes are**. This must be done in a way that is responsive and does not disturb the layout of the right-side Arabic text.
+
+---
+
+## Required Layout Approach (MANDATORY)
+
+1. The About Us section wrapper must be:
+
+* `position: relative`
+* have a defined height (or `min-height`) so absolute children can be positioned reliably.
+
+2. The cards must be positioned using:
+
+* `position: absolute` inside the About Us section
+* **percentage-based** offsets (`top` / `left`) rather than margins or normal document flow.
+
+3. Do NOT implement this with:
+
+* grid/flex to “push” cards into place,
+* large margins,
+* transforms that break responsiveness.
+
+---
+
+## Implementation Structure
+
+Inside the About Us section, create a dedicated overlay layer for the cards:
+
+* A full overlay container that covers the About Us section:
+
+  * `absolute inset-0`
+  * `z-index` above the image overlay
+  * the inner wrapper is `relative w-full h-full`
+
+Example structure (conceptual):
+
+* AboutUsSection (relative)
+
+  * background image
+  * dark overlay (optional)
+  * right-side text content (normal flow)
+  * cards overlay layer (absolute)
+
+    * card 1 (absolute)
+    * card 2 (absolute)
+    * card 3 (absolute)
+
+---
+
+## Exact Card Placement (Match the Red Boxes)
+
+Position the three cards using these starting offsets (then visually fine-tune until they match the reference exactly):
+
+### Card 1 (Top-left red box)
+
+* `top: 22%`
+* `left: 8%`
+
+### Card 2 (Middle-left red box)
+
+* `top: 38%`
+* `left: 16%`
+
+### Card 3 (Bottom-left red box)
+
+* `top: 58%`
+* `left: 10%`
+
+Rules:
+
+* Use `%` positioning (responsive).
+* Apply `transform: translateZ(0)` only if needed for smooth rendering.
+* Ensure cards do not overlap the right-side Arabic text block.
+
+---
+
+## Responsiveness Rules
+
+* **Mobile (< 768px):**
+
+  * Slightly reduce card size using `scale-90` (or smaller width)
+* **Very small screens (< 480px):**
+
+  * Hide the 3rd (bottom) card to avoid crowding
+* **Desktop:**
+
+  * Keep all three cards visible
+  * Slightly increase spacing if needed
+
+---
+
+## Layering + Interaction
+
+* Cards must appear above the image:
+
+  * use `z-20` or higher
+* Cards should remain clickable:
+
+  * overlay container can be `pointer-events-none`
+  * each card should be `pointer-events-auto`
+
+---
+
+## Visual Quality (Premium)
+
+Apply a “glass” style so cards look embedded on the image:
+
+* `backdrop-blur-md`
+* `bg-white/10`
+* `border border-white/20`
+* subtle shadow
+* rounded corners
+
+---
+
+## Acceptance Criteria
+
+* The three cards visually sit inside the three red-box positions from the reference screenshot.
+* Resizing the viewport keeps the relative placement stable.
+* Cards never overlap the right-side Arabic text.
+* The About Us section layout remains clean and unchanged (cards are an overlay, not affecting flow).
+
+Implement now and fine-tune the percentage offsets until the positions match the reference exactly.
+
+---

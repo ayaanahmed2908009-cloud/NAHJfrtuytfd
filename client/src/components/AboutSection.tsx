@@ -26,80 +26,75 @@ export function AboutSection() {
 
       <div className="absolute inset-0 bg-[#0a2a3a]/70" />
 
+      <div className="absolute inset-0 z-20 pointer-events-none">
+        <div className="relative w-full h-full">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0 }}
+            className="absolute pointer-events-auto w-[140px] h-[140px] sm:w-[160px] sm:h-[160px] lg:w-[180px] lg:h-[180px] rounded-2xl backdrop-blur-md bg-white/10 border border-white/20 shadow-xl flex flex-col items-center justify-center p-4"
+            style={{ top: '22%', left: '8%' }}
+            data-testid="about-stat-0"
+          >
+            <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
+              <Users className="w-6 h-6 lg:w-7 lg:h-7 text-white" />
+            </div>
+            <div className="text-2xl lg:text-3xl font-bold text-[#7DD3FC]" data-testid="stat-value-0">
+              {about.stats?.[0]?.value || "10,000+"}
+            </div>
+            <div className="text-xs lg:text-sm text-white/80 font-medium text-center" data-testid="stat-label-0">
+              {about.stats?.[0]?.label || "مستفيد"}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="absolute pointer-events-auto w-[140px] h-[140px] sm:w-[160px] sm:h-[160px] lg:w-[180px] lg:h-[180px] rounded-2xl backdrop-blur-md bg-white/10 border border-white/20 shadow-xl flex flex-col items-center justify-center p-4"
+            style={{ top: '38%', left: '16%' }}
+            data-testid="about-stat-1"
+          >
+            <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
+              <Calendar className="w-6 h-6 lg:w-7 lg:h-7 text-white" />
+            </div>
+            <div className="text-2xl lg:text-3xl font-bold text-[#7DD3FC]" data-testid="stat-value-1">
+              {about.stats?.[1]?.value || "2+"}
+            </div>
+            <div className="text-xs lg:text-sm text-white/80 font-medium text-center" data-testid="stat-label-1">
+              {about.stats?.[1]?.label || "سنوات من العطاء"}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="absolute pointer-events-auto w-[140px] h-[140px] sm:w-[160px] sm:h-[160px] lg:w-[180px] lg:h-[180px] rounded-2xl backdrop-blur-md bg-white/10 border border-white/20 shadow-xl flex flex-col items-center justify-center p-4 hidden sm:flex"
+            style={{ top: '58%', left: '10%' }}
+            data-testid="about-stat-2"
+          >
+            <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
+              <Compass className="w-6 h-6 lg:w-7 lg:h-7 text-white" />
+            </div>
+            <div className="text-2xl lg:text-3xl font-bold text-[#7DD3FC]" data-testid="stat-value-2">
+              {about.stats?.[2]?.value || "+25"}
+            </div>
+            <div className="text-xs lg:text-sm text-white/80 font-medium text-center" data-testid="stat-label-2">
+              {about.stats?.[2]?.label || "مسار مهني"}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
       <div className="relative z-10 min-h-screen flex items-center">
         <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
           
-          <div className={`grid lg:grid-cols-2 gap-8 lg:gap-16 items-center`}>
-            
-            <div className={`${isRTL ? 'lg:order-2' : 'lg:order-1'} flex justify-center`}>
-              <motion.div
-                initial={{ opacity: 0, x: isRTL ? 30 : -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className="relative w-[420px] h-[480px]"
-                data-testid="about-stats-container"
-              >
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0 }}
-                  className="absolute top-0 left-1/2 -translate-x-1/2 w-[160px] h-[160px] rounded-2xl bg-[#D4A847]/20 backdrop-blur-md border border-[#D4A847]/40 flex flex-col items-center justify-center p-4"
-                  data-testid="about-stat-0"
-                >
-                  <div className="w-14 h-14 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
-                    <Users className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="text-3xl font-bold text-[#7DD3FC]" data-testid="stat-value-0">
-                    {about.stats?.[0]?.value || "10,000+"}
-                  </div>
-                  <div className="text-sm text-white/80 font-medium text-center" data-testid="stat-label-0">
-                    {about.stats?.[0]?.label || "مستفيد"}
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.15 }}
-                  className="absolute top-[200px] left-0 w-[160px] h-[160px] rounded-2xl bg-[#D4A847]/20 backdrop-blur-md border border-[#D4A847]/40 flex flex-col items-center justify-center p-4"
-                  data-testid="about-stat-1"
-                >
-                  <div className="w-14 h-14 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
-                    <Calendar className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="text-3xl font-bold text-[#7DD3FC]" data-testid="stat-value-1">
-                    {about.stats?.[1]?.value || "2+"}
-                  </div>
-                  <div className="text-sm text-white/80 font-medium text-center" data-testid="stat-label-1">
-                    {about.stats?.[1]?.label || "سنوات من العطاء"}
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="absolute top-[200px] right-0 w-[160px] h-[160px] rounded-2xl bg-[#D4A847]/20 backdrop-blur-md border border-[#D4A847]/40 flex flex-col items-center justify-center p-4"
-                  data-testid="about-stat-2"
-                >
-                  <div className="w-14 h-14 rounded-xl bg-[#D4A847]/30 flex items-center justify-center mb-3">
-                    <Compass className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="text-3xl font-bold text-[#7DD3FC]" data-testid="stat-value-2">
-                    {about.stats?.[2]?.value || "+25"}
-                  </div>
-                  <div className="text-sm text-white/80 font-medium text-center" data-testid="stat-label-2">
-                    {about.stats?.[2]?.label || "مسار مهني"}
-                  </div>
-                </motion.div>
-              </motion.div>
-            </div>
-
-            <div className={`${isRTL ? 'lg:order-1' : 'lg:order-2'}`}>
+          <div className={`flex justify-end`}>
+            <div className="max-w-xl lg:max-w-2xl">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
