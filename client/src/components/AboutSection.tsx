@@ -37,7 +37,7 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="grid grid-cols-2 gap-x-8 gap-y-6 justify-items-center"
+                className="grid grid-cols-2 gap-x-12 gap-y-10 sm:gap-x-16 sm:gap-y-12 justify-items-center"
                 data-testid="about-stats-container"
               >
                 {about.stats?.map((stat, idx) => {
@@ -49,7 +49,7 @@ export function AboutSection() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: 0.1 * idx }}
-                      className="w-36 sm:w-40 min-h-36 p-4 py-6 rounded-lg bg-[#D4A847]/15 backdrop-blur-sm border border-[#D4A847]/20 text-center flex flex-col items-center justify-center"
+                      className="w-32 sm:w-36 min-h-[10rem] px-4 py-6 rounded-xl bg-[#D4A847]/15 backdrop-blur-sm border border-[#D4A847]/20 text-center flex flex-col items-center justify-center"
                       data-testid={`about-stat-${idx}`}
                     >
                       <div className="w-10 h-10 rounded-md bg-[#D4A847]/25 flex items-center justify-center mx-auto mb-3">
