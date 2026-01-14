@@ -104,10 +104,10 @@ export function AboutSection() {
                     >
                       <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}>
                         <div className="w-12 h-12 rounded-lg bg-[#D4A847]/30 flex items-center justify-center flex-shrink-0">
-                          <IconComponent className="w-6 h-6 text-[#D4A847]" />
+                          <IconComponent className="w-6 h-6 text-white" />
                         </div>
                         <div>
-                          <div className="text-3xl sm:text-4xl font-bold text-[#0a2a3a] mb-1" data-testid={`stat-value-${idx}`}>
+                          <div className="text-3xl sm:text-4xl font-bold text-[#5BC0DE] mb-1" data-testid={`stat-value-${idx}`}>
                             {stat.value}
                           </div>
                           <div className="text-sm text-white/80 font-medium" data-testid={`stat-label-${idx}`}>
