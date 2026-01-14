@@ -6,23 +6,10 @@ import aboutImage from "@assets/PHOTO-2024-07-14-22-26-30_1768311274256.jpg";
 
 const statIcons = [Users, Calendar, Compass];
 
-const cardPositions = [
-  "col-start-1 col-span-4 row-start-1",
-  "col-start-6 col-span-4 row-start-1 mt-16",
-  "col-start-2 col-span-4 row-start-2 mt-8",
-];
-
-const cardPositionsRTL = [
-  "col-start-6 col-span-4 row-start-1",
-  "col-start-1 col-span-4 row-start-1 mt-16",
-  "col-start-5 col-span-4 row-start-2 mt-8",
-];
 
 export function AboutSection() {
   const { content, isRTL } = useLanguage();
   const { about } = content;
-
-  const positions = isRTL ? cardPositionsRTL : cardPositions;
 
   return (
     <section 
@@ -51,11 +38,23 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="grid grid-cols-9 auto-rows-auto"
+                className="relative w-full h-[500px]"
                 data-testid="about-stats-container"
               >
                 {about.stats?.map((stat, idx) => {
                   const IconComponent = statIcons[idx] || Users;
+                  const cardSize = "w-32 h-32";
+                  const positions = isRTL ? [
+                    "top-0 right-0",
+                    "top-8 left-0",
+                    "top-44 right-8",
+                    "bottom-16 left-4",
+                  ] : [
+                    "top-0 left-0",
+                    "top-8 right-0",
+                    "top-44 left-8",
+                    "bottom-16 right-4",
+                  ];
                   return (
                     <motion.div
                       key={idx}
@@ -63,7 +62,7 @@ export function AboutSection() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: 0.1 * idx }}
-                      className={`${positions[idx]} w-28 sm:w-32 min-h-[9rem] px-3 py-5 rounded-xl bg-[#D4A847]/15 backdrop-blur-sm border border-[#D4A847]/20 text-center flex flex-col items-center justify-center`}
+                      className={`absolute ${positions[idx] || positions[0]} ${cardSize} px-3 py-5 rounded-xl bg-[#D4A847]/15 backdrop-blur-sm border border-[#D4A847]/20 text-center flex flex-col items-center justify-center`}
                       data-testid={`about-stat-${idx}`}
                     >
                       <div className="w-9 h-9 rounded-md bg-[#D4A847]/25 flex items-center justify-center mb-3">
