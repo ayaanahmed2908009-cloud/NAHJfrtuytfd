@@ -24,7 +24,7 @@ export function AboutSection() {
         />
       </div>
 
-      <div className="absolute inset-0 bg-[#0a2a3a]/50" />
+      <div className="absolute inset-0 bg-[#0a2a3a]/70" />
 
       <div className="relative z-10 min-h-screen flex items-center">
         <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
@@ -37,7 +37,7 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="grid grid-cols-2 gap-3"
+                className="grid grid-cols-2 gap-4 max-w-sm"
                 data-testid="about-stats-container"
               >
                 {about.stats?.map((stat, idx) => {
@@ -49,13 +49,13 @@ export function AboutSection() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: 0.1 * idx }}
-                      className="p-4 rounded-lg bg-[#D4A847]/15 backdrop-blur-sm border border-[#D4A847]/20 text-center"
+                      className="p-5 py-6 rounded-lg bg-[#D4A847]/15 backdrop-blur-sm border border-[#D4A847]/20 text-center"
                       data-testid={`about-stat-${idx}`}
                     >
-                      <div className="w-8 h-8 rounded-md bg-[#D4A847]/20 flex items-center justify-center mx-auto mb-2">
-                        <IconComponent className="w-4 h-4 text-white" />
+                      <div className="w-10 h-10 rounded-md bg-[#D4A847]/25 flex items-center justify-center mx-auto mb-3">
+                        <IconComponent className="w-5 h-5 text-white" />
                       </div>
-                      <div className="text-2xl sm:text-3xl font-bold text-[#7DD3FC] mb-1" data-testid={`stat-value-${idx}`}>
+                      <div className="text-2xl sm:text-3xl font-bold text-[#7DD3FC] mb-2" data-testid={`stat-value-${idx}`}>
                         {stat.value}
                       </div>
                       <div className="text-xs text-white/70 font-medium" data-testid={`stat-label-${idx}`}>
