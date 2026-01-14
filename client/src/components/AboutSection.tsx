@@ -6,9 +6,23 @@ import aboutImage from "@assets/PHOTO-2024-07-14-22-26-30_1768311274256.jpg";
 
 const statIcons = [Users, Calendar, Compass];
 
+const cardPositions = [
+  "col-start-1 col-span-4 row-start-1",
+  "col-start-6 col-span-4 row-start-1 mt-16",
+  "col-start-2 col-span-4 row-start-2 mt-8",
+];
+
+const cardPositionsRTL = [
+  "col-start-6 col-span-4 row-start-1",
+  "col-start-1 col-span-4 row-start-1 mt-16",
+  "col-start-5 col-span-4 row-start-2 mt-8",
+];
+
 export function AboutSection() {
   const { content, isRTL } = useLanguage();
   const { about } = content;
+
+  const positions = isRTL ? cardPositionsRTL : cardPositions;
 
   return (
     <section 
@@ -29,7 +43,7 @@ export function AboutSection() {
       <div className="relative z-10 min-h-screen flex items-center">
         <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
           
-          <div className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
+          <div className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-start`}>
             
             <div className={`${isRTL ? 'lg:order-2' : 'lg:order-1'}`}>
               <motion.div
@@ -37,7 +51,7 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="grid grid-cols-2 gap-x-12 gap-y-10 sm:gap-x-16 sm:gap-y-12 justify-items-center"
+                className="grid grid-cols-9 auto-rows-auto"
                 data-testid="about-stats-container"
               >
                 {about.stats?.map((stat, idx) => {
@@ -49,16 +63,16 @@ export function AboutSection() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: 0.1 * idx }}
-                      className="w-32 sm:w-36 min-h-[10rem] px-4 py-6 rounded-xl bg-[#D4A847]/15 backdrop-blur-sm border border-[#D4A847]/20 text-center flex flex-col items-center justify-center"
+                      className={`${positions[idx]} w-28 sm:w-32 min-h-[9rem] px-3 py-5 rounded-xl bg-[#D4A847]/15 backdrop-blur-sm border border-[#D4A847]/20 text-center flex flex-col items-center justify-center`}
                       data-testid={`about-stat-${idx}`}
                     >
-                      <div className="w-10 h-10 rounded-md bg-[#D4A847]/25 flex items-center justify-center mx-auto mb-3">
-                        <IconComponent className="w-5 h-5 text-white" />
+                      <div className="w-9 h-9 rounded-md bg-[#D4A847]/25 flex items-center justify-center mb-3">
+                        <IconComponent className="w-4 h-4 text-white" />
                       </div>
-                      <div className="text-2xl sm:text-3xl font-bold text-[#7DD3FC] mb-2" data-testid={`stat-value-${idx}`}>
+                      <div className="text-xl sm:text-2xl font-bold text-[#7DD3FC] mb-1" data-testid={`stat-value-${idx}`}>
                         {stat.value}
                       </div>
-                      <div className="text-xs text-white/70 font-medium" data-testid={`stat-label-${idx}`}>
+                      <div className="text-[10px] sm:text-xs text-white/70 font-medium" data-testid={`stat-label-${idx}`}>
                         {stat.label}
                       </div>
                     </motion.div>
