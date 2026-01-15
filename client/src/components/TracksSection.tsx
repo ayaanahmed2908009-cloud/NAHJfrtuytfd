@@ -33,8 +33,8 @@ export function TracksSection() {
       className="relative overflow-hidden bg-[#0a2a3a]"
       data-testid="tracks-section"
     >
-      {/* Section Header */}
-      <div className="relative z-20 pt-20 pb-12 px-8 lg:px-16">
+      {/* Section Header - Overlaid on top */}
+      <div className="absolute top-0 left-0 right-0 z-20 pt-16 pb-8 px-8 lg:px-16 pointer-events-none">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -42,23 +42,22 @@ export function TracksSection() {
           transition={{ duration: 0.8 }}
           className={isRTL ? 'text-right' : 'text-left'}
         >
-          <span className="text-[#D4A847] text-sm uppercase tracking-[0.3em] font-medium mb-4 block">
+          <span className="text-[#D4A847]/80 text-xs uppercase tracking-[0.4em] font-medium mb-3 block">
             {language === 'ar' ? 'اكتشف' : 'Discover'}
           </span>
-          <h2 className="text-5xl sm:text-6xl lg:text-8xl font-extralight text-white tracking-tight" data-testid="tracks-title">
+          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-extralight text-white/90 tracking-tight" data-testid="tracks-title">
             {language === 'ar' ? 'مسارات نهج' : 'NAHJ Tracks'}
           </h2>
-          <div className="w-24 h-[1px] bg-[#D4A847] mt-8" />
         </motion.div>
       </div>
 
-      {/* Program Cards */}
+      {/* Program Cards - Full screen immersive */}
       <motion.div 
-        className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''} min-h-[120vh] lg:min-h-[85vh]`}
+        className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''} min-h-[200vh] lg:min-h-screen`}
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.2 }}
+        transition={{ duration: 0.8 }}
       >
         {tracks.items.map((program, index) => {
           const Icon = iconMap[program.icon] || Heart;
@@ -93,16 +92,16 @@ export function TracksSection() {
                   style={{ backgroundImage: `url(${programImages[index]})` }}
                 />
                 <motion.div 
-                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20"
+                  className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"
                   animate={{
-                    opacity: isActive ? 1 : 0.7,
+                    opacity: isActive ? 1 : 0.85,
                   }}
                   transition={{ duration: 0.4 }}
                 />
               </motion.div>
               
               {/* Content */}
-              <div className={`relative z-10 h-full flex flex-col justify-end p-8 lg:p-12 ${isRTL ? 'text-right' : 'text-left'}`}>
+              <div className={`relative z-10 h-full flex flex-col justify-end p-10 lg:p-16 pb-16 lg:pb-24 ${isRTL ? 'text-right' : 'text-left'}`}>
                 
                 {/* Program Number */}
                 <motion.span
