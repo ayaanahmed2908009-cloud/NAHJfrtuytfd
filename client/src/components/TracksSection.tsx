@@ -54,7 +54,7 @@ export function TracksSection() {
       data-testid="tracks-section"
     >
       {/* Section Header - Static on mobile, overlaid on desktop */}
-      <div className="relative lg:absolute lg:top-0 lg:left-0 lg:right-0 z-20 pt-24 pb-8 px-6 sm:px-8 lg:px-16 lg:pointer-events-none bg-[#0a2a3a] lg:bg-transparent">
+      <div className="relative lg:absolute lg:top-0 lg:left-0 lg:right-0 z-20 pt-24 pb-10 px-6 sm:px-8 lg:px-16 lg:pointer-events-none bg-[#0a2a3a] lg:bg-transparent">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -62,10 +62,10 @@ export function TracksSection() {
           transition={{ duration: 0.8 }}
           className={isRTL ? 'text-right' : 'text-left'}
         >
-          <span className="text-[#D4A847]/80 text-xs uppercase tracking-[0.4em] font-medium mb-3 block">
+          <span className="text-[#D4A847] text-sm sm:text-base uppercase tracking-[0.3em] font-medium mb-4 block">
             {language === 'ar' ? 'اكتشف' : 'Discover'}
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-7xl font-extralight text-white/90 tracking-tight" data-testid="tracks-title">
+          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-extralight text-white tracking-tight" data-testid="tracks-title">
             {language === 'ar' ? 'مسارات نهج' : 'NAHJ Tracks'}
           </h2>
         </motion.div>
@@ -148,21 +148,21 @@ export function TracksSection() {
                 </motion.span>
 
                 {/* Icon & Title */}
-                <div className={`flex items-end gap-3 sm:gap-4 mb-5 sm:mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                <div className={`flex items-end gap-4 sm:gap-5 mb-5 sm:mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <motion.div 
-                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#D4A847]/40 flex items-center justify-center backdrop-blur-sm bg-white/5 flex-shrink-0"
+                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-[#D4A847]/40 flex items-center justify-center backdrop-blur-sm bg-white/5 flex-shrink-0"
                     animate={{ 
                       scale: isActive ? 1.05 : 1,
                       borderColor: isActive ? 'rgba(212, 168, 71, 0.6)' : 'rgba(212, 168, 71, 0.4)',
                     }}
                     transition={{ duration: TRANSITION_DURATION * 0.6, ease: EASE }}
                   >
-                    <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#D4A847]" />
+                    <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-[#D4A847]" />
                   </motion.div>
                   
                   <div className="flex-1 min-w-0">
                     <motion.span 
-                      className="text-[#D4A847] text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium block mb-1 sm:mb-2"
+                      className="text-[#D4A847] text-sm sm:text-base uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium block mb-1 sm:mb-2"
                       animate={{ 
                         opacity: hasActive && !isActive ? 0 : 1,
                         y: hasActive && !isActive ? -5 : 0,
@@ -172,7 +172,7 @@ export function TracksSection() {
                       {program.tagline}
                     </motion.span>
                     <motion.h3 
-                      className="text-2xl sm:text-3xl lg:text-4xl font-light text-white tracking-tight leading-tight"
+                      className="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-tight"
                       animate={{
                         scale: isActive ? 1.02 : 1,
                       }}
@@ -191,7 +191,7 @@ export function TracksSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -5 }}
                       transition={{ duration: TRANSITION_DURATION * 0.5, ease: EASE }}
-                      className="text-white/60 text-lg sm:text-xl lg:text-xl leading-relaxed max-w-md line-clamp-3 mb-6"
+                      className="text-white/70 text-xl sm:text-2xl lg:text-2xl leading-relaxed max-w-lg line-clamp-3 mb-6"
                     >
                       {program.description}
                     </motion.p>
@@ -208,7 +208,7 @@ export function TracksSection() {
                       transition={{ duration: TRANSITION_DURATION * 0.6, ease: EASE, delay: 0.1 }}
                       className="mt-6"
                     >
-                      <p className="text-white/80 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mb-8 sm:mb-10">
+                      <p className="text-white/80 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mb-8 sm:mb-10">
                         {program.description}
                       </p>
                       
@@ -218,10 +218,10 @@ export function TracksSection() {
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ duration: TRANSITION_DURATION * 0.5, ease: EASE, delay: 0.15 }}
                         >
-                          <h4 className="text-white/50 text-sm uppercase tracking-[0.12em] mb-4 font-medium">
+                          <h4 className="text-white/50 text-base uppercase tracking-[0.12em] mb-4 font-semibold">
                             {language === 'ar' ? 'عن البرنامج' : 'About'}
                           </h4>
-                          <p className="text-white/70 text-base sm:text-lg leading-relaxed">
+                          <p className="text-white/70 text-lg sm:text-xl leading-relaxed">
                             {program.details}
                           </p>
                         </motion.div>
@@ -231,7 +231,7 @@ export function TracksSection() {
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ duration: TRANSITION_DURATION * 0.5, ease: EASE, delay: 0.2 }}
                         >
-                          <h4 className="text-white/50 text-sm uppercase tracking-[0.12em] mb-4 font-medium">
+                          <h4 className="text-white/50 text-base uppercase tracking-[0.12em] mb-4 font-semibold">
                             {language === 'ar' ? 'الإنجازات' : 'Achievements'}
                           </h4>
                           <ul className="space-y-3">
@@ -243,8 +243,8 @@ export function TracksSection() {
                                 transition={{ duration: 0.25, ease: EASE, delay: 0.25 + idx * 0.04 }}
                                 className={`flex items-start gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}
                               >
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A847]/70 mt-2 flex-shrink-0" />
-                                <span className="text-white/70 text-base leading-relaxed">
+                                <span className="w-2 h-2 rounded-full bg-[#D4A847]/70 mt-2.5 flex-shrink-0" />
+                                <span className="text-white/70 text-lg leading-relaxed">
                                   {achievement}
                                 </span>
                               </motion.li>
