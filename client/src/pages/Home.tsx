@@ -7,12 +7,10 @@ import { ImpactSection } from "@/components/ImpactSection";
 import { GetInvolvedSection } from "@/components/GetInvolvedSection";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/lib/language-context";
-import { useLocation } from "wouter";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<string>("");
   const { isRTL } = useLanguage();
-  const [, navigate] = useLocation();
 
   useEffect(() => {
     const sections = ["about", "tracks", "impact", "get-involved"];
@@ -36,9 +34,12 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  const navigateToPrograms = useCallback(() => {
-    navigate("/programs");
-  }, [navigate]);
+  const scrollToTracks = useCallback(() => {
+    const element = document.getElementById("tracks");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  }, []);
 
   const scrollToAbout = useCallback(() => {
     const element = document.getElementById("about");
@@ -53,7 +54,7 @@ export default function Home() {
       
       <main>
         <Hero 
-          onExploreClick={navigateToPrograms} 
+          onExploreClick={scrollToTracks} 
           onPartnerClick={scrollToAbout}
         />
         

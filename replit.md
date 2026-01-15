@@ -6,13 +6,13 @@ Nahj is a premium landing page for a youth nonprofit organization. The site prov
 
 ## Recent Changes (Jan 2026)
 
-### Programs Page Implementation
-- Added dedicated Programs page at `/programs` with Misk Foundation-style expandable sections
+### Programs Section Implementation (Nomakkin, Resala, Badir)
+- Integrated expandable Misk Foundation-style accordion programs directly on landing page
 - Uses Shadcn Accordion component for accessible expand/collapse semantics
+- Three programs: Nomakkin (نُمكّن - career empowerment), Resala (رسالة - inspiration), Badir (بادر - volunteer)
 - Each program displays with background image, icon, description, details, and achievements
 - Full RTL (Arabic) support with flex-row-reverse layouts
-- Navigation from Hero CTA, Header, Footer, and TracksSection all point to /programs
-- TracksSection on homepage displays 3 programs in a grid with "View All Programs" button
+- All navigation uses #tracks hash links for smooth scrolling
 
 ## User Preferences
 

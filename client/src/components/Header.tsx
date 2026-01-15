@@ -70,8 +70,7 @@ export function Header({ activeSection }: HeaderProps) {
 
           <nav className="hidden md:flex items-center gap-1" data-testid="nav-desktop">
             {header.navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "") || 
-                (link.href === "/programs" && activeSection === "tracks");
+              const isActive = activeSection === link.href.replace("#", "");
               return (
                 <div key={link.label} className="relative">
                   <Button
@@ -121,8 +120,7 @@ export function Header({ activeSection }: HeaderProps) {
         >
           <nav className={`flex flex-col p-4 gap-1 ${language === "ar" ? "items-end" : "items-start"}`}>
             {header.navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "") ||
-                (link.href === "/programs" && activeSection === "tracks");
+              const isActive = activeSection === link.href.replace("#", "");
               return (
                 <Button
                   key={link.label}
