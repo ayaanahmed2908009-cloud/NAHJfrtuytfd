@@ -9,7 +9,7 @@ export function Footer() {
 
   return (
     <footer 
-      className="py-12 sm:py-16 bg-[#0a2a3a]"
+      className="py-12 sm:py-16"
       data-testid="footer"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">

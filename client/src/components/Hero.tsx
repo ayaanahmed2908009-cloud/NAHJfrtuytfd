@@ -3,8 +3,6 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/language-context";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import heroVideo from "@assets/Internships_Cohort_2_(2)_1768489482332.mp4";
-
 interface HeroProps {
   onExploreClick: () => void;
   onPartnerClick: () => void;
@@ -18,31 +16,9 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
 
   return (
     <section 
-      className="relative min-h-screen flex items-end pb-24 sm:pb-32 overflow-hidden bg-white"
+      className="relative min-h-screen flex items-end pb-24 sm:pb-32"
       data-testid="hero-section"
     >
-      <div className="absolute inset-0">
-        <video 
-          autoPlay 
-          muted 
-          loop 
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-          data-testid="hero-background-video"
-        >
-          <source src={heroVideo} type="video/mp4" />
-        </video>
-      </div>
-
-      <div className="absolute inset-0 bg-[#0a2a3a]/60" />
-      
-      <div 
-        className="absolute bottom-0 left-0 right-0 h-32"
-        style={{
-          background: 'linear-gradient(to top, rgba(10, 42, 58, 0.9) 0%, transparent 100%)'
-        }}
-      />
-
       <div className={`relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-20 ${isRTL ? 'text-right' : 'text-left'}`}>
         <div className={`max-w-3xl ${isRTL ? 'mr-0 ml-auto' : 'ml-0 mr-auto'}`}>
           <motion.div

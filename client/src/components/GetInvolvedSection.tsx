@@ -68,7 +68,7 @@ export function GetInvolvedSection() {
   return (
     <section 
       id="get-involved" 
-      className="py-16 sm:py-20 md:py-32 bg-white"
+      className="py-16 sm:py-20 md:py-32"
       data-testid="get-involved-section"
     >
       <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -78,7 +78,7 @@ export function GetInvolvedSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#0a2a3a] mb-3 sm:mb-4"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4"
           >
             {getInvolved.title}
           </motion.h2>
@@ -87,7 +87,7 @@ export function GetInvolvedSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
-            className="text-lg text-gray-600"
+            className="text-lg text-white/80"
           >
             {getInvolved.subtitle}
           </motion.p>
@@ -101,7 +101,7 @@ export function GetInvolvedSection() {
             className="py-12 text-center"
           >
             <CheckCircle className="w-16 h-16 mx-auto text-[#D4A847] mb-4" />
-            <p className="text-lg font-medium text-[#0a2a3a]">
+            <p className="text-lg font-medium text-white">
               {getInvolved.successMessage}
             </p>
           </motion.div>
@@ -119,11 +119,11 @@ export function GetInvolvedSection() {
                   name="name"
                   render={({ field }) => (
                     <FormItem className={isRTL ? 'text-right' : 'text-left'}>
-                      <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.name.label}</FormLabel>
+                      <FormLabel className="text-white">{getInvolved.formFields.name.label}</FormLabel>
                       <FormControl>
                         <Input 
                           placeholder={getInvolved.formFields.name.placeholder} 
-                          className={`border-gray-300 ${isRTL ? 'text-right' : 'text-left'}`}
+                          className={`border-white/30 bg-white/10 text-white placeholder:text-white/50 ${isRTL ? 'text-right' : 'text-left'}`}
                           {...field} 
                           data-testid="input-name"
                         />
@@ -138,12 +138,12 @@ export function GetInvolvedSection() {
                   name="email"
                   render={({ field }) => (
                     <FormItem className={isRTL ? 'text-right' : 'text-left'}>
-                      <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.email.label}</FormLabel>
+                      <FormLabel className="text-white">{getInvolved.formFields.email.label}</FormLabel>
                       <FormControl>
                         <Input 
                           type="email"
                           placeholder={getInvolved.formFields.email.placeholder} 
-                          className={`border-gray-300 ${isRTL ? 'text-right' : 'text-left'}`}
+                          className={`border-white/30 bg-white/10 text-white placeholder:text-white/50 ${isRTL ? 'text-right' : 'text-left'}`}
                           dir="ltr"
                           {...field}
                           data-testid="input-email"
@@ -159,10 +159,10 @@ export function GetInvolvedSection() {
                   name="role"
                   render={({ field }) => (
                     <FormItem className={isRTL ? 'text-right' : 'text-left'}>
-                      <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.role.label}</FormLabel>
+                      <FormLabel className="text-white">{getInvolved.formFields.role.label}</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="border-gray-300" data-testid="select-role">
+                          <SelectTrigger className="border-white/30 bg-white/10 text-white" data-testid="select-role">
                             <SelectValue placeholder={language === 'ar' ? 'اختر' : 'Select'} />
                           </SelectTrigger>
                         </FormControl>
@@ -184,11 +184,11 @@ export function GetInvolvedSection() {
                   name="message"
                   render={({ field }) => (
                     <FormItem className={isRTL ? 'text-right' : 'text-left'}>
-                      <FormLabel className="text-[#0a2a3a]">{getInvolved.formFields.message.label}</FormLabel>
+                      <FormLabel className="text-white">{getInvolved.formFields.message.label}</FormLabel>
                       <FormControl>
                         <Textarea 
                           placeholder={getInvolved.formFields.message.placeholder}
-                          className={`resize-none border-gray-300 ${isRTL ? 'text-right' : 'text-left'}`}
+                          className={`resize-none border-white/30 bg-white/10 text-white placeholder:text-white/50 ${isRTL ? 'text-right' : 'text-left'}`}
                           rows={4}
                           {...field}
                           data-testid="input-message"

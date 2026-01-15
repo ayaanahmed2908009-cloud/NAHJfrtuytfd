@@ -17,7 +17,7 @@ export function TracksSection() {
   return (
     <section 
       id="tracks" 
-      className="py-20 sm:py-28 md:py-36 bg-[#f8fafc]"
+      className="py-20 sm:py-28 md:py-36"
       data-testid="tracks-section"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -27,7 +27,7 @@ export function TracksSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#0a2a3a] mb-4 sm:mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6"
           >
             {tracks.title}
           </motion.h2>
@@ -36,7 +36,7 @@ export function TracksSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
-            className="text-xl sm:text-2xl text-gray-600 leading-relaxed"
+            className="text-xl sm:text-2xl text-white/80 leading-relaxed"
           >
             {tracks.subtitle}
           </motion.p>
@@ -55,7 +55,7 @@ export function TracksSection() {
                 transition={{ duration: 0.7, delay: index * 0.15, ease: "easeOut" }}
               >
                 <Card 
-                  className="border-0 shadow-xl bg-white overflow-hidden h-full"
+                  className="border-white/20 shadow-xl bg-white/10 backdrop-blur-sm overflow-hidden h-full"
                   data-testid={`track-card-${track.id}`}
                 >
                   <CardHeader className={`p-8 pb-6 ${isRTL ? 'text-right' : 'text-left'}`}>
@@ -70,7 +70,7 @@ export function TracksSection() {
                         <Icon className="w-9 h-9 text-[#D4A847]" />
                       </motion.div>
                       <div>
-                        <CardTitle className="text-2xl sm:text-3xl font-bold text-[#0a2a3a] mb-2">
+                        <CardTitle className="text-2xl sm:text-3xl font-bold text-white mb-2">
                           {track.name}
                         </CardTitle>
                         <p className="text-lg text-[#D4A847] font-semibold">
@@ -81,7 +81,7 @@ export function TracksSection() {
                   </CardHeader>
                   
                   <CardContent className={`p-8 pt-2 ${isRTL ? 'text-right' : 'text-left'}`}>
-                    <p className="text-lg sm:text-xl text-gray-700 leading-relaxed mb-8">
+                    <p className="text-lg sm:text-xl text-white/90 leading-relaxed mb-8">
                       {track.description}
                     </p>
                     
@@ -96,16 +96,16 @@ export function TracksSection() {
                               whileInView={{ opacity: 1, x: 0 }}
                               viewport={{ once: true }}
                               transition={{ duration: 0.5, delay: 0.4 + idx * 0.1 }}
-                              className={`flex gap-5 p-6 bg-[#f8fafc] rounded-xl border border-gray-100 ${isRTL ? 'flex-row-reverse' : ''}`}
+                              className={`flex gap-5 p-6 bg-white/5 rounded-xl border border-white/10 ${isRTL ? 'flex-row-reverse' : ''}`}
                             >
-                              <div className="w-14 h-14 min-w-[56px] rounded-xl bg-[#0a2a3a]/10 flex items-center justify-center flex-shrink-0">
-                                <SubIcon className="w-7 h-7 text-[#0a2a3a]" />
+                              <div className="w-14 h-14 min-w-[56px] rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <SubIcon className="w-7 h-7 text-white" />
                               </div>
                               <div>
-                                <h4 className="text-xl font-bold text-[#0a2a3a] mb-2">
+                                <h4 className="text-xl font-bold text-white mb-2">
                                   {subProgram.name}
                                 </h4>
-                                <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
+                                <p className="text-base sm:text-lg text-white/70 leading-relaxed">
                                   {subProgram.description}
                                 </p>
                               </div>
