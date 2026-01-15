@@ -44,22 +44,22 @@ export function Header({ activeSection }: HeaderProps) {
       data-testid="header"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="flex items-center justify-between h-28">
-          <a
-            href="#"
-            className="flex items-center"
-            data-testid="logo"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          >
-            <img 
-              src={nahjLogo} 
-              alt={header.logo} 
-              className="h-28 w-auto"
-            />
-          </a>
+          <div className="flex items-center justify-between h-32">
+            <a
+              href="#"
+              className="flex items-center"
+              data-testid="logo"
+              onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            >
+              <img 
+                src={nahjLogo} 
+                alt={header.logo} 
+                className="h-32 w-auto"
+              />
+            </a>
 
           <nav className="hidden md:flex items-center gap-1" data-testid="nav-desktop">
             {header.navLinks.map((link) => {
