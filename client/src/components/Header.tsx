@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
-import nahjLogo from "@assets/nahj-نهج_1768294965304.png";
+import nahjLogo from "@assets/NAHJ-removebg-preview_1768490166612.png";
 
 interface HeaderProps {
   activeSection?: string;
