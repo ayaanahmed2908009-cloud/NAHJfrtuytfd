@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { Users, Clock, Compass } from "lucide-react";
 
+import sectionBg from "@assets/IMG_6100_1768312217786.jpg";
+
 export function ImpactSection() {
   const { content, isRTL } = useLanguage();
   const { impact } = content;
@@ -11,10 +13,16 @@ export function ImpactSection() {
   return (
     <section 
       id="impact" 
-      className="py-20 sm:py-24 lg:py-32"
+      className="relative py-20 sm:py-24 lg:py-32 overflow-hidden"
       data-testid="impact-section"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${sectionBg})` }}
+      />
+      <div className="absolute inset-0 bg-[#0a2a3a]/75" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className={`mb-14 sm:mb-16 lg:mb-20 ${isRTL ? 'text-right' : 'text-left'}`}>
           <motion.span
             initial={{ opacity: 0, y: 20 }}

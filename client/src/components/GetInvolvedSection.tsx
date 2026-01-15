@@ -25,6 +25,8 @@ import { ArrowLeft, ArrowRight, CheckCircle } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { apiRequest } from "@/lib/queryClient";
 
+import sectionBg from "@assets/IMG_4375_1768312127532.jpeg";
+
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
@@ -68,10 +70,16 @@ export function GetInvolvedSection() {
   return (
     <section 
       id="get-involved" 
-      className="py-16 sm:py-20 md:py-32"
+      className="relative py-16 sm:py-20 md:py-32 overflow-hidden"
       data-testid="get-involved-section"
     >
-      <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${sectionBg})` }}
+      />
+      <div className="absolute inset-0 bg-[#0a2a3a]/80" />
+
+      <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className={`mb-12 ${isRTL ? 'text-right' : 'text-left'}`}>
           <motion.h2 
             initial={{ opacity: 0, y: 30 }}

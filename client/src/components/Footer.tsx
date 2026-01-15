@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import nahjLogo from "@assets/NAHJ-removebg-preview_1768490166612.png";
 
+import sectionBg from "@assets/PHOTO-2024-07-14-22-27-03_1768311299557.jpg";
+
 export function Footer() {
   const { content, isRTL } = useLanguage();
   const { footer } = content;
@@ -9,10 +11,16 @@ export function Footer() {
 
   return (
     <footer 
-      className="py-12 sm:py-16"
+      className="relative py-12 sm:py-16 overflow-hidden"
       data-testid="footer"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${sectionBg})` }}
+      />
+      <div className="absolute inset-0 bg-[#0a2a3a]/85" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -3,6 +3,8 @@ import { useLanguage } from "@/lib/language-context";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Heart, Compass, Briefcase, Users } from "lucide-react";
 
+import sectionBg from "@assets/IMG_0241_1768312222850.jpg";
+
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   heart: Heart,
   compass: Compass,
@@ -17,10 +19,16 @@ export function TracksSection() {
   return (
     <section 
       id="tracks" 
-      className="py-20 sm:py-28 md:py-36"
+      className="relative py-20 sm:py-28 md:py-36 overflow-hidden"
       data-testid="tracks-section"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${sectionBg})` }}
+      />
+      <div className="absolute inset-0 bg-[#0a2a3a]/80" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className={`mb-16 sm:mb-20 ${isRTL ? 'text-right' : 'text-left'}`}>
           <motion.h2 
             initial={{ opacity: 0, y: 30 }}
