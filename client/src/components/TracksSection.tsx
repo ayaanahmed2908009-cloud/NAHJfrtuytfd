@@ -30,15 +30,35 @@ export function TracksSection() {
   return (
     <section 
       id="tracks" 
-      className="relative overflow-hidden"
+      className="relative overflow-hidden bg-[#0a2a3a]"
       data-testid="tracks-section"
     >
+      {/* Section Header */}
+      <div className="relative z-20 pt-20 pb-12 px-8 lg:px-16">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className={isRTL ? 'text-right' : 'text-left'}
+        >
+          <span className="text-[#D4A847] text-sm uppercase tracking-[0.3em] font-medium mb-4 block">
+            {language === 'ar' ? 'اكتشف' : 'Discover'}
+          </span>
+          <h2 className="text-5xl sm:text-6xl lg:text-8xl font-extralight text-white tracking-tight" data-testid="tracks-title">
+            {language === 'ar' ? 'مسارات نهج' : 'NAHJ Tracks'}
+          </h2>
+          <div className="w-24 h-[1px] bg-[#D4A847] mt-8" />
+        </motion.div>
+      </div>
+
+      {/* Program Cards */}
       <motion.div 
-        className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''} h-screen`}
+        className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''} min-h-[120vh] lg:min-h-[85vh]`}
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
       >
         {tracks.items.map((program, index) => {
           const Icon = iconMap[program.icon] || Heart;
