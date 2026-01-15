@@ -39,7 +39,7 @@ export function ImpactSection() {
           <div className="w-16 h-1 bg-[#D4A847] rounded-full" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="flex flex-col gap-12 sm:gap-16">
           {impact.items.map((item, idx) => {
             const Icon = icons[idx];
             return (
@@ -49,33 +49,40 @@ export function ImpactSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: idx * 0.12, ease: "easeOut" }}
-                className={`p-8 sm:p-10 rounded-xl border border-[#E2E8F0] bg-white ${isRTL ? 'text-right' : 'text-left'}`}
+                className={`${isRTL ? 'text-right' : 'text-left'}`}
                 data-testid={`impact-item-${idx}`}
               >
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#EBF5FB] flex items-center justify-center mb-6">
-                  <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-[#5BA4D9]" />
-                </div>
+                <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-12">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#EBF5FB] flex items-center justify-center shrink-0">
+                    <Icon className="w-8 h-8 sm:w-10 sm:h-10 text-[#5BA4D9]" />
+                  </div>
 
-                <motion.div 
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2 + idx * 0.12, type: "spring", stiffness: 120 }}
-                  className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1E293B] mb-2"
-                >
-                  {item.value}
-                </motion.div>
-                
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-6 h-0.5 bg-[#D4A847]" />
-                  <span className="text-lg sm:text-xl font-semibold text-[#1E293B]">
-                    {item.label}
-                  </span>
+                  <div className="flex-1">
+                    <motion.div 
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.2 + idx * 0.12, type: "spring", stiffness: 120 }}
+                      className="text-5xl sm:text-6xl lg:text-7xl font-bold text-[#1E293B] mb-2"
+                    >
+                      {item.value}
+                    </motion.div>
+                    
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-8 h-0.5 bg-[#D4A847]" />
+                      <span className="text-xl sm:text-2xl font-bold text-[#1E293B]">
+                        {item.label}
+                      </span>
+                    </div>
+                    
+                    <p className="text-lg sm:text-xl text-[#64748B] leading-relaxed max-w-3xl">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-                
-                <p className="text-base sm:text-lg text-[#64748B] leading-relaxed">
-                  {item.description}
-                </p>
+                {idx < impact.items.length - 1 && (
+                  <div className="mt-12 sm:mt-16 w-full h-px bg-[#E2E8F0]" />
+                )}
               </motion.div>
             );
           })}
