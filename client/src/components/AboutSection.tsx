@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
-import { Users, Calendar, Compass } from "lucide-react";
+import { Quote } from "lucide-react";
+import { Card } from "@/components/ui/card";
 
 import aboutImage from "@assets/PHOTO-2024-07-14-22-26-30_1768311274256.jpg";
 
@@ -11,72 +12,113 @@ export function AboutSection() {
   return (
     <section 
       id="about" 
-      className="relative h-screen min-h-[700px] overflow-hidden"
+      className="py-20 sm:py-28 lg:py-36 bg-white"
+      dir={isRTL ? "rtl" : "ltr"}
       data-testid="about-section"
     >
-      <div className="absolute inset-0">
-        <img 
-          src={aboutImage} 
-          alt="" 
-          className="w-full h-full object-cover"
-        />
-      </div>
-
-      <div className="absolute inset-0 bg-[#0a2a3a]/75" />
-
-      <div className="relative z-10 h-full flex items-center">
-        <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
-          <div className={`flex ${isRTL ? 'justify-start' : 'justify-end'}`}>
-            <div className={`w-full lg:w-1/2 ${isRTL ? 'lg:pr-12' : 'lg:pl-6'}`}>
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className={`${isRTL ? 'text-right' : 'text-left'}`}
-              >
-                <motion.span 
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
-                  className="inline-block px-5 py-2.5 rounded-full bg-[#D4A847] text-[#0a2a3a] text-sm font-semibold tracking-wide mb-8"
-                >
-                  {about.kicker}
-                </motion.span>
-              </motion.div>
-
-              <motion.h2
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-                className={`text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-white leading-[1.2] mb-8 ${isRTL ? 'text-right' : 'text-left'}`}
-              >
-                {about.title}
-              </motion.h2>
-
-              <motion.p
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-                className={`text-lg sm:text-xl text-white/95 leading-[1.9] mb-6 ${isRTL ? 'text-right' : 'text-left'}`}
-              >
-                {about.mission}
-              </motion.p>
-
-              <motion.p
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-                className={`text-lg sm:text-xl text-white/80 leading-[1.9] ${isRTL ? 'text-right' : 'text-left'}`}
-              >
-                {about.vision}
-              </motion.p>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          
+          <motion.div
+            initial={{ opacity: 0, x: isRTL ? 40 : -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="order-2 lg:order-1"
+          >
+            <div className="relative">
+              <Card className="overflow-hidden border-[#E2E8F0] shadow-lg" data-testid="about-image-card">
+                <div className="aspect-[4/3] relative">
+                  <img 
+                    src={aboutImage} 
+                    alt={about.imageCaption}
+                    className="w-full h-full object-cover"
+                    data-testid="about-image"
+                  />
+                </div>
+                <div className="p-4 sm:p-5 bg-[#EBF5FB] border-t border-[#E2E8F0]">
+                  <p className="text-sm sm:text-base text-[#64748B]" data-testid="about-image-caption">
+                    {about.imageCaption}
+                  </p>
+                </div>
+              </Card>
+              
+              <div className={`absolute -bottom-6 ${isRTL ? '-left-4 sm:-left-6' : '-right-4 sm:-right-6'} w-24 h-24 sm:w-32 sm:h-32 bg-[#5BA4D9]/10 rounded-2xl -z-10`} />
             </div>
-          </div>
+
+            {about.quote && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="mt-10 sm:mt-12"
+              >
+                <Card className="p-6 sm:p-8 bg-[#EBF5FB] border-[#E2E8F0]" data-testid="about-quote-card">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#5BA4D9]/20 flex items-center justify-center shrink-0">
+                      <Quote className="w-5 h-5 sm:w-6 sm:h-6 text-[#5BA4D9]" />
+                    </div>
+                    <div>
+                      <p className="text-base sm:text-lg text-[#1E293B] leading-[2.0] mb-3" data-testid="about-quote-text">
+                        "{about.quote.text}"
+                      </p>
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-0.5 bg-[#D4A847]" />
+                        <span className="text-sm text-[#64748B] font-medium" data-testid="about-quote-attribution">
+                          {about.quote.attribution}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
+            )}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: isRTL ? -40 : 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="order-1 lg:order-2"
+          >
+            <motion.span 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="inline-block px-4 py-2 rounded-full bg-[#EBF5FB] text-[#5BA4D9] text-sm font-semibold mb-6 border border-[#5BA4D9]/20"
+              data-testid="about-kicker"
+            >
+              {about.kicker}
+            </motion.span>
+
+            <h2 
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold text-[#1E293B] leading-[1.4] mb-8"
+              data-testid="about-title"
+            >
+              {about.title}
+            </h2>
+
+            <div className="w-20 h-1 bg-[#D4A847] rounded-full mb-8" data-testid="about-divider" />
+
+            <p 
+              className="text-lg sm:text-xl text-[#1E293B] leading-[2.1] mb-6"
+              style={{ maxWidth: '580px' }}
+              data-testid="about-mission"
+            >
+              {about.mission}
+            </p>
+
+            <p 
+              className="text-lg sm:text-xl text-[#64748B] leading-[2.1]"
+              style={{ maxWidth: '580px' }}
+              data-testid="about-vision"
+            >
+              {about.vision}
+            </p>
+          </motion.div>
         </div>
       </div>
     </section>
