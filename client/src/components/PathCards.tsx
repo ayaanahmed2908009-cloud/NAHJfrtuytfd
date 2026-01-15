@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { GraduationCap, Heart, Handshake, ArrowRight } from "lucide-react";
-import { siteContent } from "@/lib/content";
+import { useLanguage } from "@/lib/language-context";
 import { SectionHeader } from "./SectionHeader";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -15,8 +15,31 @@ interface PathCardsProps {
   onCardClick: (href: string, tab?: string) => void;
 }
 
+interface PathCard {
+  title: string;
+  description: string;
+  icon: string;
+  cta: {
+    label: string;
+    href: string;
+    tab?: string;
+  };
+}
+
+interface PathCardsContent {
+  title: string;
+  subtitle: string;
+  cards: PathCard[];
+}
+
 export function PathCards({ onCardClick }: PathCardsProps) {
-  const { pathCards } = siteContent;
+  const { content } = useLanguage();
+  
+  const pathCards = (content as { pathCards?: PathCardsContent }).pathCards;
+  
+  if (!pathCards) {
+    return null;
+  }
 
   return (
     <section 
@@ -28,7 +51,7 @@ export function PathCards({ onCardClick }: PathCardsProps) {
         <SectionHeader title={pathCards.title} subtitle={pathCards.subtitle} />
 
         <div className="grid md:grid-cols-3 gap-6">
-          {pathCards.cards.map((card, index) => {
+          {pathCards.cards.map((card: PathCard, index: number) => {
             const Icon = iconMap[card.icon] || GraduationCap;
             return (
               <motion.div
