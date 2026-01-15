@@ -25,7 +25,7 @@ export function TracksSection() {
   return (
     <section 
       id="tracks" 
-      className="relative py-20 sm:py-28 md:py-36 overflow-hidden bg-[#0a2a3a]"
+      className="relative py-20 sm:py-28 md:py-36 overflow-hidden bg-white"
       data-testid="tracks-section"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -35,7 +35,7 @@ export function TracksSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#0a2a3a] mb-4 sm:mb-6"
             data-testid="tracks-title"
           >
             {tracks.title}
@@ -45,7 +45,7 @@ export function TracksSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
-            className="text-xl sm:text-2xl text-white/80 leading-relaxed max-w-3xl"
+            className="text-xl sm:text-2xl text-[#D4A847] leading-relaxed max-w-3xl"
             data-testid="tracks-subtitle"
           >
             {tracks.subtitle}
@@ -65,7 +65,7 @@ export function TracksSection() {
                 transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}
                 data-testid={`program-card-${program.id}`}
               >
-                <Card className="overflow-hidden border-white/20 bg-white/10 backdrop-blur-sm">
+                <Card className="overflow-hidden border-[#0a2a3a]/20 bg-[#0a2a3a] shadow-xl">
                   <AccordionItem value={program.id} className="border-0">
                     <AccordionTrigger 
                       className={`w-full ${isRTL ? 'text-right' : 'text-left'}`}
