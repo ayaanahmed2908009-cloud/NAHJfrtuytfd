@@ -1,15 +1,20 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Heart, Briefcase, Users, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Heart, Briefcase, Users, X } from "lucide-react";
 
 import programBg1 from "@assets/IMG_1007_1768311260426.jpg";
 import programBg2 from "@assets/IMG_0241_1768312222850.jpg";
 import programBg3 from "@assets/IMG_6100_1768312217786.jpg";
 
 const programImages = [programBg1, programBg2, programBg3];
+
+const programColors = [
+  { bg: "#0a2a3a", hover: "#0d3347" },  // Dark teal for Nomakkin
+  { bg: "#1a5f4a", hover: "#1f7058" },  // Green for Resala
+  { bg: "#8B2635", hover: "#a12d3f" },  // Deep red for Badir
+];
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   heart: Heart,
@@ -20,22 +25,28 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 export function TracksSection() {
   const { content, isRTL, language } = useLanguage();
   const { tracks } = content;
+  const [activeProgram, setActiveProgram] = useState<string | null>(null);
+  
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
+
+  const handleProgramClick = (programId: string) => {
+    setActiveProgram(activeProgram === programId ? null : programId);
+  };
 
   return (
     <section 
       id="tracks" 
-      className="relative py-20 sm:py-28 md:py-36 overflow-hidden bg-white"
+      className="relative py-16 sm:py-20 md:py-28 overflow-hidden bg-white"
       data-testid="tracks-section"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className={`mb-12 sm:mb-16 ${isRTL ? 'text-right' : 'text-left'}`}>
+        <div className={`mb-10 sm:mb-14 ${isRTL ? 'text-right' : 'text-left'}`}>
           <motion.h2 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#0a2a3a] mb-4 sm:mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#0a2a3a] mb-4"
             data-testid="tracks-title"
           >
             {tracks.title}
@@ -45,89 +56,145 @@ export function TracksSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
-            className="text-xl sm:text-2xl text-[#D4A847] leading-relaxed max-w-3xl"
+            className="text-lg sm:text-xl text-[#D4A847] leading-relaxed max-w-3xl"
             data-testid="tracks-subtitle"
           >
             {tracks.subtitle}
           </motion.p>
         </div>
 
-        <Accordion type="single" collapsible className="space-y-6">
+        {/* Horizontal Program Tracks - Misk Style */}
+        <motion.div 
+          className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''} gap-4 min-h-[400px] lg:min-h-[450px]`}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
           {tracks.items.map((program, index) => {
             const Icon = iconMap[program.icon] || Heart;
+            const isActive = activeProgram === program.id;
+            const colors = programColors[index];
             
             return (
               <motion.div
                 key={program.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}
+                layout
+                initial={false}
+                animate={{
+                  flex: isActive ? 3 : 1,
+                }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="relative rounded-xl overflow-hidden min-h-[180px] lg:min-h-0 cursor-pointer"
+                style={{ backgroundColor: colors.bg }}
+                onClick={() => handleProgramClick(program.id)}
                 data-testid={`program-card-${program.id}`}
               >
-                <Card className="overflow-hidden border-[#0a2a3a]/20 bg-[#0a2a3a] shadow-xl">
-                  <AccordionItem value={program.id} className="border-0">
-                    <AccordionTrigger 
-                      className={`w-full ${isRTL ? 'text-right' : 'text-left'}`}
+                {/* Background Image Overlay */}
+                <div 
+                  className="absolute inset-0 bg-cover bg-center opacity-20 transition-opacity duration-300"
+                  style={{ backgroundImage: `url(${programImages[index]})` }}
+                />
+                
+                {/* Content Container */}
+                <div className={`relative z-10 h-full flex flex-col p-6 sm:p-8 ${isRTL ? 'text-right' : 'text-left'}`}>
+                  {/* Header - Always visible */}
+                  <div className={`flex items-start justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
+                    <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                      <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center">
+                        <Icon className="w-6 h-6 text-[#D4A847]" />
+                      </div>
+                      <AnimatePresence mode="wait">
+                        {(isActive || !activeProgram) && (
+                          <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <h3 className="text-xl sm:text-2xl font-bold text-white">
+                              {program.name}
+                            </h3>
+                            <span className="text-sm text-[#D4A847]">
+                              {program.tagline}
+                            </span>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                    
+                    {/* Arrow / Close Button */}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleProgramClick(program.id);
+                      }}
+                      className="w-10 h-10 rounded-full bg-white/10"
+                      aria-expanded={isActive}
+                      aria-label={isActive ? (language === 'ar' ? 'إغلاق' : 'Close') : (language === 'ar' ? 'فتح' : 'Open')}
                       data-testid={`program-toggle-${program.id}`}
                     >
-                      <div className="w-full p-6 sm:p-8 relative">
-                        <div 
-                          className="absolute inset-0 bg-cover bg-center opacity-20"
-                          style={{ backgroundImage: `url(${programImages[index]})` }}
-                        />
+                      {isActive ? (
+                        <X className="w-5 h-5 text-white" />
+                      ) : (
+                        <ArrowIcon className="w-5 h-5 text-white" />
+                      )}
+                    </Button>
+                  </div>
+
+                  {/* Collapsed Description */}
+                  <AnimatePresence mode="wait">
+                    {!isActive && !activeProgram && (
+                      <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed line-clamp-3"
+                      >
+                        {program.description}
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Expanded Content */}
+                  <AnimatePresence mode="wait">
+                    {isActive && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.3, delay: 0.1 }}
+                        className="flex-1 mt-6 overflow-y-auto"
+                      >
+                        <p className="text-base sm:text-lg text-white/90 leading-relaxed mb-6">
+                          {program.description}
+                        </p>
                         
-                        <div className={`relative z-10 flex-1 ${isRTL ? 'text-right' : 'text-left'}`}>
-                          <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                            <div className="w-14 h-14 rounded-xl bg-[#D4A847]/20 flex items-center justify-center shrink-0">
-                              <Icon className="w-7 h-7 text-[#D4A847]" />
-                            </div>
-                            <div>
-                              <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">
-                                {program.name}
-                              </h3>
-                              <span className="text-sm sm:text-base text-[#D4A847] font-medium">
-                                {program.tagline}
-                              </span>
-                            </div>
-                          </div>
-                          
-                          <p className={`mt-4 text-base sm:text-lg text-white/80 leading-relaxed max-w-4xl ${isRTL ? 'mr-0' : 'ml-0'}`}>
-                            {program.description}
-                          </p>
-                        </div>
-                      </div>
-                    </AccordionTrigger>
-                    
-                    <AccordionContent>
-                      <CardContent className={`relative p-6 sm:p-8 border-t border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>
-                        <div 
-                          className="absolute inset-0 bg-cover bg-center opacity-10"
-                          style={{ backgroundImage: `url(${programImages[index]})` }}
-                        />
-                        
-                        <div className="relative z-10 grid lg:grid-cols-2 gap-8 lg:gap-12">
+                        <div className="grid md:grid-cols-2 gap-6">
                           <div>
-                            <h4 className="text-lg sm:text-xl font-bold text-white mb-4">
+                            <h4 className="text-lg font-bold text-white mb-3">
                               {language === 'ar' ? 'عن البرنامج' : 'About the Program'}
                             </h4>
-                            <p className="text-base sm:text-lg text-white/80 leading-relaxed">
+                            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
                               {program.details}
                             </p>
                           </div>
                           
                           <div>
-                            <h4 className="text-lg sm:text-xl font-bold text-white mb-4">
+                            <h4 className="text-lg font-bold text-white mb-3">
                               {language === 'ar' ? 'الإنجازات' : 'Achievements'}
                             </h4>
-                            <ul className="space-y-3">
+                            <ul className="space-y-2">
                               {program.achievements?.map((achievement, idx) => (
                                 <li
                                   key={idx}
-                                  className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}
+                                  className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}
                                 >
-                                  <div className="w-2 h-2 rounded-full bg-[#D4A847] shrink-0" />
-                                  <span className="text-base sm:text-lg text-white/90">
+                                  <div className="w-1.5 h-1.5 rounded-full bg-[#D4A847]" />
+                                  <span className="text-sm text-white/90">
                                     {achievement}
                                   </span>
                                 </li>
@@ -136,7 +203,7 @@ export function TracksSection() {
                           </div>
                         </div>
                         
-                        <div className={`relative z-10 mt-8 pt-6 border-t border-white/10 flex ${isRTL ? 'justify-start' : 'justify-end'}`}>
+                        <div className={`mt-6 pt-4 border-t border-white/20 flex ${isRTL ? 'justify-start' : 'justify-end'}`}>
                           <a href="#get-involved">
                             <Button
                               size="lg"
@@ -149,14 +216,14 @@ export function TracksSection() {
                             </Button>
                           </a>
                         </div>
-                      </CardContent>
-                    </AccordionContent>
-                  </AccordionItem>
-                </Card>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               </motion.div>
             );
           })}
-        </Accordion>
+        </motion.div>
       </div>
     </section>
   );
