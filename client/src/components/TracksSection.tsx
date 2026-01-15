@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { Button } from "@/components/ui/button";
@@ -20,12 +20,30 @@ export function TracksSection() {
   const { content, isRTL, language } = useLanguage();
   const { tracks } = content;
   const [activeProgram, setActiveProgram] = useState<string | null>(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
   
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
-  const handleProgramClick = (programId: string) => {
-    setActiveProgram(activeProgram === programId ? null : programId);
-  };
+  const handleProgramClick = useCallback((programId: string) => {
+    if (isTransitioning) return;
+    
+    if (activeProgram === programId) {
+      // Closing the same card
+      setActiveProgram(null);
+    } else if (activeProgram !== null) {
+      // Switching cards: close first, then open
+      setIsTransitioning(true);
+      setActiveProgram(null);
+      
+      setTimeout(() => {
+        setActiveProgram(programId);
+        setIsTransitioning(false);
+      }, 400);
+    } else {
+      // Opening a card when none is open
+      setActiveProgram(programId);
+    }
+  }, [activeProgram, isTransitioning]);
 
   return (
     <section 
