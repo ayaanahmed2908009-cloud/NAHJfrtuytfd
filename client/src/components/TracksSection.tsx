@@ -65,7 +65,7 @@ export function TracksSection() {
 
         {/* Horizontal Program Tracks - Misk Style */}
         <motion.div 
-          className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''} gap-4 min-h-[400px] lg:min-h-[450px]`}
+          className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''} min-h-[100vh] lg:min-h-[80vh]`}
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
@@ -85,15 +85,21 @@ export function TracksSection() {
                   flex: isActive ? 3 : 1,
                 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
-                className="relative rounded-xl overflow-hidden min-h-[180px] lg:min-h-0 cursor-pointer"
+                className={`relative overflow-hidden min-h-[280px] lg:min-h-full cursor-pointer ${
+                  index < tracks.items.length - 1 ? 'border-b-4 lg:border-b-0 lg:border-r-4' : ''
+                } ${isRTL && index < tracks.items.length - 1 ? 'lg:border-r-0 lg:border-l-4' : ''} border-white`}
                 style={{ backgroundColor: colors.bg }}
                 onClick={() => handleProgramClick(program.id)}
                 data-testid={`program-card-${program.id}`}
               >
-                {/* Background Image Overlay */}
-                <div 
-                  className="absolute inset-0 bg-cover bg-center opacity-20 transition-opacity duration-300"
+                {/* Background Image */}
+                <motion.div 
+                  className="absolute inset-0 bg-cover bg-center transition-all duration-300"
                   style={{ backgroundImage: `url(${programImages[index]})` }}
+                  animate={{
+                    filter: isActive ? 'blur(8px) brightness(0.4)' : 'blur(0px) brightness(0.7)',
+                  }}
+                  transition={{ duration: 0.3 }}
                 />
                 
                 {/* Content Container */}
