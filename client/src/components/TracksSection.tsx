@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Heart, Briefcase, Users } from "lucide-react";
 
 import programBg1 from "@assets/e4233973-f268-4750-a414-c16228f1d7d8_1768495991921.jpg";
 import programBg2 from "@assets/IMG_0241_1768312222850.jpg";
-import programBg3 from "@assets/IMG_6100_1768312217786.jpg";
+import programBg3 from "@assets/IMG_5405_1768496202738.JPG";
 
 const programImages = [programBg1, programBg2, programBg3];
 
