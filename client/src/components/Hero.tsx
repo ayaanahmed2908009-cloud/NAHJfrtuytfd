@@ -18,7 +18,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
 
   return (
     <section 
-      className="relative min-h-screen flex items-center overflow-hidden bg-white"
+      className="relative min-h-screen flex items-end pb-24 sm:pb-32 overflow-hidden bg-white"
       data-testid="hero-section"
     >
       <div className="absolute inset-0">
