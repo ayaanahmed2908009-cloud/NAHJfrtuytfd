@@ -87,14 +87,21 @@ export function TracksSection() {
                 }}
                 transition={{ duration: 0.8, ease: [0.32, 0.72, 0, 1] }}
               >
-                <div 
+                <motion.div 
                   className="absolute inset-0 bg-cover bg-center"
                   style={{ backgroundImage: `url(${programImages[index]})` }}
-                />
-                <motion.div 
-                  className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"
                   animate={{
-                    opacity: isActive ? 1 : 0.85,
+                    filter: isActive ? 'blur(8px)' : 'blur(0px)',
+                  }}
+                  transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
+                />
+                {/* Dark tint overlay */}
+                <div className="absolute inset-0 bg-[#0a2a3a]/50" />
+                {/* Gradient overlay */}
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a]/90 via-[#0a2a3a]/40 to-[#0a2a3a]/20"
+                  animate={{
+                    opacity: isActive ? 1 : 0.9,
                   }}
                   transition={{ duration: 0.4 }}
                 />
