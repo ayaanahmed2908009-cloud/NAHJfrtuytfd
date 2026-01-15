@@ -3,16 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/language-context";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import heroImg1 from "@assets/7b4af8d9-1011-4056-92b3-26abc4241f13_1768297014529.jpg";
-import heroImg3 from "@assets/IMG_0954_1768297026944.JPG";
-import heroImg5 from "@assets/IMG_5762_1768311225208.JPG";
-import heroImg6 from "@assets/PHOTO-2024-07-16-20-34-01_1768311229203.jpg";
-import heroImg7 from "@assets/IMG_1007_1768311260426.jpg";
-import heroImg8 from "@assets/PHOTO-2024-07-14-22-26-30_1768311274256.jpg";
-import heroImg10 from "@assets/0d0718bf-09a9-4f7f-ba3b-1f93cb98fff9_1768311313856.jpg";
-import heroImg11 from "@assets/IMG_4375_1768312127532.jpeg";
-import heroImg12 from "@assets/IMG_6100_1768312217786.jpg";
-import heroImg13 from "@assets/IMG_0241_1768312222850.jpg";
+import heroVideo from "@assets/Internships_Cohort_2_(2)_1768489482332.mp4";
 
 interface HeroProps {
   onExploreClick: () => void;
@@ -27,133 +18,28 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
 
   return (
     <section 
-      className="relative min-h-screen flex items-center overflow-hidden bg-[#0a2a3a]"
+      className="relative min-h-screen flex items-center overflow-hidden bg-white"
       data-testid="hero-section"
     >
-      <motion.div 
-        className="absolute inset-0 md:hidden"
-        initial={{ scale: 1.1, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
-      >
-        <img 
-          src={heroImg7} 
-          alt="" 
+      <div className="absolute inset-0">
+        <video 
+          autoPlay 
+          muted 
+          loop 
+          playsInline
           className="absolute inset-0 w-full h-full object-cover"
-          data-testid="hero-background-image-mobile"
-        />
-      </motion.div>
-
-      <div className="absolute inset-0 hidden md:flex justify-center">
-        <div className="grid grid-cols-5 grid-rows-3 h-full w-full max-w-[1920px]">
-          <motion.div 
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0 }}
-            className="col-span-2 row-span-2 relative overflow-hidden"
-          >
-            <img src={heroImg7} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.1 }}
-            className="col-span-1 row-span-1 relative overflow-hidden"
-          >
-            <img src={heroImg1} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.2 }}
-            className="col-span-1 row-span-2 relative overflow-hidden"
-          >
-            <img src={heroImg13} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.3 }}
-            className="col-span-1 row-span-1 relative overflow-hidden"
-          >
-            <img src={heroImg11} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.15 }}
-            className="col-span-1 row-span-1 relative overflow-hidden"
-          >
-            <img src={heroImg3} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.25 }}
-            className="col-span-1 row-span-1 relative overflow-hidden"
-          >
-            <img src={heroImg5} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.35 }}
-            className="col-span-1 row-span-1 relative overflow-hidden"
-          >
-            <img src={heroImg10} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.4 }}
-            className="col-span-3 row-span-1 relative overflow-hidden"
-          >
-            <img src={heroImg12} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.45 }}
-            className="col-span-1 row-span-1 relative overflow-hidden"
-          >
-            <img src={heroImg6} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.5 }}
-            className="col-span-1 row-span-1 relative overflow-hidden"
-          >
-            <img src={heroImg8} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          </motion.div>
-        </div>
+          data-testid="hero-background-video"
+        >
+          <source src={heroVideo} type="video/mp4" />
+        </video>
       </div>
 
-      <div className="absolute inset-0 bg-[#0a2a3a]/75" />
+      <div className="absolute inset-0 bg-[#0a2a3a]/60" />
       
-      <div 
-        className="absolute inset-0" 
-        style={{
-          background: `
-            radial-gradient(ellipse 80% 60% at 50% 50%, transparent 0%, rgba(10, 42, 58, 0.4) 50%, rgba(10, 42, 58, 0.85) 100%),
-            linear-gradient(to top, rgba(10, 42, 58, 0.9) 0%, transparent 40%, transparent 60%, rgba(10, 42, 58, 0.6) 100%)
-          `
-        }}
-      />
-
       <div 
         className="absolute bottom-0 left-0 right-0 h-32"
         style={{
-          background: 'linear-gradient(to top, rgba(10, 42, 58, 1) 0%, transparent 100%)'
+          background: 'linear-gradient(to top, rgba(10, 42, 58, 0.9) 0%, transparent 100%)'
         }}
       />
 
@@ -191,8 +77,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5, ease: "easeOut" }}
-            className="text-base sm:text-lg md:text-xl text-white/85 mb-10 leading-relaxed max-w-xl"
-            style={{ textWrap: 'balance' } as any}
+            className="text-base sm:text-lg md:text-xl text-white/90 mb-10 leading-[1.9] max-w-xl"
             data-testid="hero-subtext"
           >
             {hero.subtext}
@@ -220,7 +105,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
               size="lg"
               variant="outline"
               onClick={onPartnerClick}
-              className="px-8 py-6 text-base font-semibold bg-white/5 text-white border-white/30 hover:bg-white/15 hover:border-white/50 rounded-full backdrop-blur-sm transition-all duration-200 w-full sm:w-auto"
+              className="px-8 py-6 text-base font-semibold bg-white/10 text-white border-white/30 hover:bg-white/20 hover:border-white/50 rounded-full backdrop-blur-sm transition-all duration-200 w-full sm:w-auto"
               data-testid="button-partner"
             >
               {hero.secondaryCta.label}
