@@ -36,41 +36,17 @@ export function TracksSection() {
   return (
     <section 
       id="tracks" 
-      className="relative py-16 sm:py-20 md:py-28 overflow-hidden bg-white"
+      className="relative overflow-hidden"
       data-testid="tracks-section"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className={`mb-10 sm:mb-14 ${isRTL ? 'text-right' : 'text-left'}`}>
-          <motion.h2 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#0a2a3a] mb-4"
-            data-testid="tracks-title"
-          >
-            {tracks.title}
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
-            className="text-lg sm:text-xl text-[#D4A847] leading-relaxed max-w-3xl"
-            data-testid="tracks-subtitle"
-          >
-            {tracks.subtitle}
-          </motion.p>
-        </div>
-
-        {/* Horizontal Program Tracks - Misk Style */}
-        <motion.div 
-          className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''} min-h-[100vh] lg:min-h-[80vh]`}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
+      {/* Full-screen immersive program cards */}
+      <motion.div 
+        className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''} min-h-screen`}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
           {tracks.items.map((program, index) => {
             const Icon = iconMap[program.icon] || Heart;
             const isActive = activeProgram === program.id;
@@ -103,12 +79,12 @@ export function TracksSection() {
                 />
                 
                 {/* Content Container */}
-                <div className={`relative z-10 h-full flex flex-col p-6 sm:p-8 ${isRTL ? 'text-right' : 'text-left'}`}>
+                <div className={`relative z-10 h-full flex flex-col p-8 sm:p-10 lg:p-12 ${isRTL ? 'text-right' : 'text-left'}`}>
                   {/* Header - Always visible */}
                   <div className={`flex items-start justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
-                    <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                      <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center">
-                        <Icon className="w-6 h-6 text-[#D4A847]" />
+                    <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                      <div className="w-14 h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                        <Icon className="w-7 h-7 text-[#D4A847]" />
                       </div>
                       <AnimatePresence mode="wait">
                         {(isActive || !activeProgram) && (
@@ -118,10 +94,10 @@ export function TracksSection() {
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.2 }}
                           >
-                            <h3 className="text-xl sm:text-2xl font-bold text-white">
+                            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white drop-shadow-lg">
                               {program.name}
                             </h3>
-                            <span className="text-sm text-[#D4A847]">
+                            <span className="text-base sm:text-lg text-[#D4A847] font-semibold">
                               {program.tagline}
                             </span>
                           </motion.div>
@@ -158,7 +134,7 @@ export function TracksSection() {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed line-clamp-3"
+                        className="mt-6 text-base sm:text-lg text-white/90 leading-relaxed line-clamp-4 drop-shadow-md max-w-md"
                       >
                         {program.description}
                       </motion.p>
@@ -173,34 +149,34 @@ export function TracksSection() {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.3, delay: 0.1 }}
-                        className="flex-1 mt-6 overflow-y-auto"
+                        className="flex-1 mt-8 overflow-y-auto"
                       >
-                        <p className="text-base sm:text-lg text-white/90 leading-relaxed mb-6">
+                        <p className="text-lg sm:text-xl text-white leading-relaxed mb-8 drop-shadow-md">
                           {program.description}
                         </p>
                         
-                        <div className="grid md:grid-cols-2 gap-6">
-                          <div>
-                            <h4 className="text-lg font-bold text-white mb-3">
+                        <div className="grid md:grid-cols-2 gap-8">
+                          <div className="bg-black/20 backdrop-blur-sm rounded-xl p-6">
+                            <h4 className="text-xl font-bold text-white mb-4">
                               {language === 'ar' ? 'عن البرنامج' : 'About the Program'}
                             </h4>
-                            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+                            <p className="text-base sm:text-lg text-white/90 leading-relaxed">
                               {program.details}
                             </p>
                           </div>
                           
-                          <div>
-                            <h4 className="text-lg font-bold text-white mb-3">
+                          <div className="bg-black/20 backdrop-blur-sm rounded-xl p-6">
+                            <h4 className="text-xl font-bold text-white mb-4">
                               {language === 'ar' ? 'الإنجازات' : 'Achievements'}
                             </h4>
-                            <ul className="space-y-2">
+                            <ul className="space-y-3">
                               {program.achievements?.map((achievement, idx) => (
                                 <li
                                   key={idx}
-                                  className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}
+                                  className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}
                                 >
-                                  <div className="w-1.5 h-1.5 rounded-full bg-[#D4A847]" />
-                                  <span className="text-sm text-white/90">
+                                  <div className="w-2 h-2 rounded-full bg-[#D4A847]" />
+                                  <span className="text-base text-white">
                                     {achievement}
                                   </span>
                                 </li>
@@ -209,7 +185,7 @@ export function TracksSection() {
                           </div>
                         </div>
                         
-                        <div className={`mt-6 pt-4 border-t border-white/20 flex ${isRTL ? 'justify-start' : 'justify-end'}`}>
+                        <div className={`mt-8 flex ${isRTL ? 'justify-start' : 'justify-end'}`}>
                           <a href="#get-involved">
                             <Button
                               size="lg"
@@ -230,7 +206,6 @@ export function TracksSection() {
             );
           })}
         </motion.div>
-      </div>
     </section>
   );
 }
