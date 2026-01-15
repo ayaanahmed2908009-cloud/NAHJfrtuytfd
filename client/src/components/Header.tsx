@@ -68,19 +68,18 @@ export function Header({ activeSection }: HeaderProps) {
               />
             </a>
 
-          <nav className="hidden md:flex items-center gap-1" data-testid="nav-desktop">
+          <nav className="hidden md:flex items-center gap-2" data-testid="nav-desktop">
             {header.navLinks.map((link) => {
               const isActive = activeSection === link.href.replace("#", "");
               return (
                 <div key={link.label} className="relative">
-                  <Button
-                    variant="ghost"
-                    size="sm"
+                  <button
                     onClick={() => handleNavClick(link.href)}
+                    className="px-4 py-2 text-white text-base font-medium hover:text-[#D4A847] transition-colors duration-200"
                     data-testid={`nav-link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                   >
                     {link.label}
-                  </Button>
+                  </button>
                   {isActive && (
                     <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#D4A847]" />
                   )}
@@ -89,11 +88,12 @@ export function Header({ activeSection }: HeaderProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Button
               variant="outline"
-              size="sm"
+              size="default"
               onClick={toggleLanguage}
+              className="border-white/30 text-white hover:bg-white/10 hover:border-white/50"
               data-testid="button-lang-toggle"
             >
               {header.langToggle}
@@ -102,35 +102,36 @@ export function Header({ activeSection }: HeaderProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="md:hidden text-white hover:text-white/80"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               data-testid="button-mobile-menu"
               aria-label="Toggle mobile menu"
               aria-expanded={isMobileMenuOpen}
             >
-              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
           </div>
         </div>
       </div>
       {isMobileMenuOpen && (
         <div 
-          className="md:hidden bg-[#0a2a3a]/95 backdrop-blur-sm"
+          className="md:hidden bg-[#0a2a3a]/95 backdrop-blur-sm border-t border-white/10"
           data-testid="nav-mobile"
         >
-          <nav className={`flex flex-col p-4 gap-1 ${language === "ar" ? "items-end" : "items-start"}`}>
+          <nav className={`flex flex-col p-6 gap-2 ${language === "ar" ? "items-end" : "items-start"}`}>
             {header.navLinks.map((link) => {
               const isActive = activeSection === link.href.replace("#", "");
               return (
-                <Button
+                <button
                   key={link.label}
-                  variant={isActive ? "secondary" : "ghost"}
-                  size="sm"
                   onClick={() => handleNavClick(link.href)}
+                  className={`px-4 py-3 text-lg font-medium transition-colors duration-200 ${
+                    isActive ? "text-[#D4A847]" : "text-white hover:text-[#D4A847]"
+                  }`}
                   data-testid={`nav-link-mobile-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
                   {link.label}
-                </Button>
+                </button>
               );
             })}
           </nav>
