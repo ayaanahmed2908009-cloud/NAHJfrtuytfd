@@ -191,7 +191,7 @@ export function TracksSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -5 }}
                       transition={{ duration: TRANSITION_DURATION * 0.5, ease: EASE }}
-                      className="text-white/60 text-base sm:text-lg leading-relaxed max-w-md line-clamp-3 mb-6"
+                      className="text-white/60 text-lg sm:text-xl lg:text-xl leading-relaxed max-w-md line-clamp-3 mb-6"
                     >
                       {program.description}
                     </motion.p>
@@ -208,7 +208,7 @@ export function TracksSection() {
                       transition={{ duration: TRANSITION_DURATION * 0.6, ease: EASE, delay: 0.1 }}
                       className="mt-6"
                     >
-                      <p className="text-white/80 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mb-8 sm:mb-10">
+                      <p className="text-white/80 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mb-8 sm:mb-10">
                         {program.description}
                       </p>
                       
