@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import { useLocation } from "wouter";
 import nahjLogo from "@assets/NAHJ-removebg-preview_1768490166612.png";
 
 interface HeaderProps {
@@ -13,6 +14,7 @@ export function Header({ activeSection }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { language, setLanguage, content } = useLanguage();
   const { header } = content;
+  const [, navigate] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,9 +26,14 @@ export function Header({ activeSection }: HeaderProps) {
 
   const handleNavClick = (href: string) => {
     setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+    
+    if (href.startsWith("/")) {
+      navigate(href);
+    } else {
+      const element = document.querySelector(href);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
     }
   };
 
@@ -46,12 +53,12 @@ export function Header({ activeSection }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between h-32">
             <a
-              href="#"
+              href="/"
               className="flex items-center"
               data-testid="logo"
               onClick={(e) => {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                navigate("/");
               }}
             >
               <img 
@@ -63,19 +70,22 @@ export function Header({ activeSection }: HeaderProps) {
 
           <nav className="hidden md:flex items-center gap-1" data-testid="nav-desktop">
             {header.navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "");
+              const isActive = activeSection === link.href.replace("#", "") || 
+                (link.href === "/programs" && activeSection === "tracks");
               return (
-                <button
-                  key={link.label}
-                  onClick={() => handleNavClick(link.href)}
-                  className="px-4 py-2 font-medium transition-colors relative rounded-md text-white/80 hover:text-white text-[23px]"
-                  data-testid={`nav-link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
-                >
-                  {link.label}
+                <div key={link.label} className="relative">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => handleNavClick(link.href)}
+                    data-testid={`nav-link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
+                  >
+                    {link.label}
+                  </Button>
                   {isActive && (
-                    <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#D4A847]" />
+                    <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#D4A847]" />
                   )}
-                </button>
+                </div>
               );
             })}
           </nav>
@@ -85,7 +95,6 @@ export function Header({ activeSection }: HeaderProps) {
               variant="outline"
               size="sm"
               onClick={toggleLanguage}
-              className="rounded-md text-white border-white/40 bg-transparent hover:bg-white/10 hover:text-white font-medium text-[23px]"
               data-testid="button-lang-toggle"
             >
               {header.langToggle}
@@ -94,7 +103,7 @@ export function Header({ activeSection }: HeaderProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden rounded-md text-white/80 hover:text-white hover:bg-white/10"
+              className="md:hidden"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               data-testid="button-mobile-menu"
               aria-label="Toggle mobile menu"
@@ -110,22 +119,20 @@ export function Header({ activeSection }: HeaderProps) {
           className="md:hidden bg-[#0a2a3a]/95 backdrop-blur-sm"
           data-testid="nav-mobile"
         >
-          <nav className="flex flex-col p-4 gap-1">
+          <nav className={`flex flex-col p-4 gap-1 ${language === "ar" ? "items-end" : "items-start"}`}>
             {header.navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "");
+              const isActive = activeSection === link.href.replace("#", "") ||
+                (link.href === "/programs" && activeSection === "tracks");
               return (
-                <button
+                <Button
                   key={link.label}
+                  variant={isActive ? "secondary" : "ghost"}
+                  size="sm"
                   onClick={() => handleNavClick(link.href)}
-                  className={`px-4 py-3 text-base font-medium rounded-md transition-colors ${
-                    isActive 
-                      ? "text-[#D4A847] bg-white/5" 
-                      : "text-white/80 hover:text-white hover:bg-white/5"
-                  } ${language === "ar" ? "text-right" : "text-left"}`}
                   data-testid={`nav-link-mobile-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
                   {link.label}
-                </button>
+                </Button>
               );
             })}
           </nav>

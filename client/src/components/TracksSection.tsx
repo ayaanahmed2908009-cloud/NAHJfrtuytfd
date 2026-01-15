@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Heart, Compass, Briefcase, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Heart, Compass, Briefcase, Users, ArrowLeft, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 
 import sectionBg from "@assets/IMG_0241_1768312222850.jpg";
 
@@ -13,8 +15,9 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 export function TracksSection() {
-  const { content, isRTL } = useLanguage();
+  const { content, isRTL, language } = useLanguage();
   const { tracks } = content;
+  const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
   return (
     <section 
@@ -50,7 +53,7 @@ export function TracksSection() {
           </motion.p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {tracks.items.map((track, index) => {
             const Icon = iconMap[track.icon] || Compass;
             
@@ -89,45 +92,35 @@ export function TracksSection() {
                   </CardHeader>
                   
                   <CardContent className={`p-8 pt-2 ${isRTL ? 'text-right' : 'text-left'}`}>
-                    <p className="text-lg sm:text-xl text-white/90 leading-relaxed mb-8">
+                    <p className="text-lg sm:text-xl text-white/90 leading-relaxed">
                       {track.description}
                     </p>
-                    
-                    {track.subPrograms && (
-                      <div className="space-y-5">
-                        {track.subPrograms.map((subProgram, idx) => {
-                          const SubIcon = iconMap[subProgram.icon] || Briefcase;
-                          return (
-                            <motion.div 
-                              key={idx}
-                              initial={{ opacity: 0, x: isRTL ? 20 : -20 }}
-                              whileInView={{ opacity: 1, x: 0 }}
-                              viewport={{ once: true }}
-                              transition={{ duration: 0.5, delay: 0.4 + idx * 0.1 }}
-                              className={`flex gap-5 p-6 bg-white/5 rounded-xl border border-white/10 ${isRTL ? 'flex-row-reverse' : ''}`}
-                            >
-                              <div className="w-14 h-14 min-w-[56px] rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                                <SubIcon className="w-7 h-7 text-white" />
-                              </div>
-                              <div>
-                                <h4 className="text-xl font-bold text-white mb-2">
-                                  {subProgram.name}
-                                </h4>
-                                <p className="text-base sm:text-lg text-white/70 leading-relaxed">
-                                  {subProgram.description}
-                                </p>
-                              </div>
-                            </motion.div>
-                          );
-                        })}
-                      </div>
-                    )}
                   </CardContent>
                 </Card>
               </motion.div>
             );
           })}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className={`mt-12 ${isRTL ? 'text-left' : 'text-right'}`}
+        >
+          <Link href="/programs">
+            <Button
+              size="lg"
+              data-testid="button-view-all-programs"
+            >
+              <span className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                {tracks.viewAllButton}
+                <ArrowIcon className="w-4 h-4" />
+              </span>
+            </Button>
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { AboutSection } from "@/components/AboutSection";
@@ -7,10 +7,12 @@ import { ImpactSection } from "@/components/ImpactSection";
 import { GetInvolvedSection } from "@/components/GetInvolvedSection";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/lib/language-context";
+import { useLocation } from "wouter";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<string>("");
   const { isRTL } = useLanguage();
+  const [, navigate] = useLocation();
 
   useEffect(() => {
     const sections = ["about", "tracks", "impact", "get-involved"];
@@ -34,12 +36,9 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  const scrollToTracks = useCallback(() => {
-    const tracksElement = document.getElementById("tracks");
-    if (tracksElement) {
-      tracksElement.scrollIntoView({ behavior: "smooth" });
-    }
-  }, []);
+  const navigateToPrograms = useCallback(() => {
+    navigate("/programs");
+  }, [navigate]);
 
   const scrollToAbout = useCallback(() => {
     const element = document.getElementById("about");
@@ -54,7 +53,7 @@ export default function Home() {
       
       <main>
         <Hero 
-          onExploreClick={scrollToTracks} 
+          onExploreClick={navigateToPrograms} 
           onPartnerClick={scrollToAbout}
         />
         

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
+import { useLocation, Link } from "wouter";
 import nahjLogo from "@assets/NAHJ-removebg-preview_1768490166612.png";
 
 import sectionBg from "@assets/PHOTO-2024-07-14-22-27-03_1768311299557.jpg";
@@ -7,6 +8,7 @@ import sectionBg from "@assets/PHOTO-2024-07-14-22-27-03_1768311299557.jpg";
 export function Footer() {
   const { content, isRTL } = useLanguage();
   const { footer } = content;
+  const [, navigate] = useLocation();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -49,13 +51,30 @@ export function Footer() {
             <ul className="space-y-3">
               {footer.links.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-white/70 hover:text-[#D4A847] transition-colors"
-                    data-testid={`footer-link-${link.label.toLowerCase()}`}
-                  >
-                    {link.label}
-                  </a>
+                  {link.href.startsWith("/") ? (
+                    <Link
+                      href={link.href}
+                      className="text-white/70"
+                      data-testid={`footer-link-${link.label.toLowerCase()}`}
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      className="text-white/70"
+                      data-testid={`footer-link-${link.label.toLowerCase()}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const element = document.querySelector(link.href);
+                        if (element) {
+                          element.scrollIntoView({ behavior: "smooth" });
+                        }
+                      }}
+                    >
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -67,7 +86,7 @@ export function Footer() {
             </h4>
             <a 
               href={`mailto:${footer.contact.email}`}
-              className="text-white/70 hover:text-[#D4A847] transition-colors"
+              className="text-white/70"
               data-testid="footer-email"
             >
               {footer.contact.email}

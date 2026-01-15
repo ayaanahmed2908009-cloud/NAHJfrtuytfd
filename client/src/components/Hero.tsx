@@ -93,19 +93,17 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             <Button
               size="lg"
               onClick={onExploreClick}
-              className="group px-8 py-6 text-base font-semibold bg-[#D4A847] text-[#0a2a3a] hover:bg-[#e5b952] border-0 rounded-full shadow-lg shadow-[#D4A847]/25 transition-all duration-200 hover:shadow-xl hover:shadow-[#D4A847]/30 w-full sm:w-auto"
               data-testid="button-explore-tracks"
             >
-              <span className="flex items-center gap-2">
+              <span className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
                 {hero.primaryCta.label}
-                <ArrowIcon className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowIcon className="w-4 h-4" />
               </span>
             </Button>
             <Button
               size="lg"
               variant="outline"
               onClick={onPartnerClick}
-              className="px-8 py-6 text-base font-semibold bg-white/10 text-white border-white/30 hover:bg-white/20 hover:border-white/50 rounded-full backdrop-blur-sm transition-all duration-200 w-full sm:w-auto"
               data-testid="button-partner"
             >
               {hero.secondaryCta.label}

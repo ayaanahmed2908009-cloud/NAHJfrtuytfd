@@ -2,7 +2,17 @@
 
 ## Overview
 
-Nahj is a premium landing page for a youth nonprofit organization. The site provides information about structured youth programs across three tracks: Resala (inspiration through industry talks), Badir (community service), and Nomakkin (professional opportunities). The application follows an institutional, calm, modern design philosophy with a white + light cyan-blue + muted gold color theme.
+Nahj is a premium landing page for a youth nonprofit organization. The site provides information about structured youth programs across three programs: Volunteer Programs (community service), Experience Programs (professional opportunities), and Content Programs (inspiration through industry talks). The application follows an institutional, calm, modern design philosophy with a dark teal (#0a2a3a) background with muted gold (#D4A847) accents.
+
+## Recent Changes (Jan 2026)
+
+### Programs Page Implementation
+- Added dedicated Programs page at `/programs` with Misk Foundation-style expandable sections
+- Uses Shadcn Accordion component for accessible expand/collapse semantics
+- Each program displays with background image, icon, description, details, and achievements
+- Full RTL (Arabic) support with flex-row-reverse layouts
+- Navigation from Hero CTA, Header, Footer, and TracksSection all point to /programs
+- TracksSection on homepage displays 3 programs in a grid with "View All Programs" button
 
 ## User Preferences
 

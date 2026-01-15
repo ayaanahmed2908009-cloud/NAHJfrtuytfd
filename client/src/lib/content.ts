@@ -4,7 +4,7 @@ export const siteContent = {
       logo: "نهج",
       navLinks: [
         { label: "من نحن", href: "#about" },
-        { label: "البرامج", href: "#tracks" },
+        { label: "البرامج", href: "/programs" },
         { label: "الأثر", href: "#impact" },
         { label: "تواصل معنا", href: "#get-involved" },
       ],
@@ -14,7 +14,7 @@ export const siteContent = {
     hero: {
       headline: "نمكّن الشباب. نبني المستقبل.",
       subtext: "نهج جمعية غير ربحية تهدف إلى تمكين طلاب وطالبات المملكة من استكشاف مساراتهم المهنية من عمر مبكر، وبناء وعيهم بأنفسهم وبالفرص من حولهم.",
-      primaryCta: { label: "استكشف البرامج", href: "#tracks" },
+      primaryCta: { label: "استكشف البرامج", href: "/programs" },
       secondaryCta: { label: "تعرف على نهج", href: "#about" },
     },
 
@@ -37,33 +37,47 @@ export const siteContent = {
 
     tracks: {
       title: "برامج نهج",
-      subtitle: "تنقسم برامج نهج إلى مسارين رئيسيين",
+      subtitle: "تنقسم برامج نهج إلى ثلاثة برامج رئيسية",
+      viewAllButton: "استكشف جميع البرامج",
       items: [
         {
-          id: "self-discovery",
+          id: "volunteer",
           name: "مسار استكشاف الذات",
           tagline: "البرامج التطوعية",
           description: "يركّز على البرامج التطوعية، حيث نوفر فرصًا تطوعية تمكّن الطالب من اكتشاف نفسه، وتنمية خصاله الشخصية، وفهم ميوله وقدراته من خلال التجربة.",
           icon: "heart",
+          details: "من خلال برامجنا التطوعية، نمكّن الشباب من المشاركة الفعّالة في خدمة المجتمع مع اكتشاف شغفهم ومهاراتهم. نعمل مع مختلف الجهات الخيرية والمؤسسات المجتمعية لتوفير فرص تطوعية متنوعة تناسب اهتمامات الجميع.",
+          achievements: [
+            "3,000+ متطوع نشط",
+            "50+ شراكة مع جهات خيرية",
+            "15,000+ ساعة تطوعية",
+          ],
         },
         {
-          id: "career-exploration",
-          name: "مسار استكشاف المسار المهني",
-          tagline: "التجربة والمحتوى",
-          description: "وينقسم إلى نوعين من البرامج: برامج التجربة وبرامج المحتوى.",
-          subPrograms: [
-            {
-              name: "برامج التجربة",
-              description: "فرص تدريبية وتجارب عملية واقعية تُمكّن الشباب من خوض تجربة العمل في مسارات مهنية مختلفة.",
-              icon: "briefcase",
-            },
-            {
-              name: "برامج المحتوى",
-              description: "جلسات ولقاءات تعريفية مع أشخاص يعملون في مجالات مختلفة، تساعد الطالب على فهم المسار، طبيعته، وتحدياته من خلال التجربة البشرية المباشرة.",
-              icon: "users",
-            },
+          id: "experience",
+          name: "برامج التجربة",
+          tagline: "التدريب العملي",
+          description: "فرص تدريبية وتجارب عملية واقعية تُمكّن الشباب من خوض تجربة العمل في مسارات مهنية مختلفة.",
+          icon: "briefcase",
+          details: "نوفر للشباب فرصًا للتدريب العملي في أفضل الشركات والمؤسسات، حيث يتعلمون من خبراء المجال ويكتسبون مهارات حقيقية. برامجنا التدريبية مصممة لتعطي تجربة واقعية وشاملة للحياة المهنية.",
+          achievements: [
+            "500+ فرصة تدريبية",
+            "100+ شركة شريكة",
+            "85% نسبة رضا المتدربين",
           ],
-          icon: "compass",
+        },
+        {
+          id: "content",
+          name: "برامج المحتوى",
+          tagline: "جلسات وورش العمل",
+          description: "جلسات ولقاءات تعريفية مع أشخاص يعملون في مجالات مختلفة، تساعد الطالب على فهم المسار، طبيعته، وتحدياته.",
+          icon: "users",
+          details: "نستضيف محترفين ورياديين من مختلف المجالات لمشاركة خبراتهم وتجاربهم مع شبابنا. هذه اللقاءات تفتح آفاقًا جديدة وتساعد الشباب على اتخاذ قرارات مهنية مبنية على معرفة حقيقية.",
+          achievements: [
+            "200+ جلسة تعريفية",
+            "150+ متحدث ملهم",
+            "25+ مسار مهني مغطى",
+          ],
         },
       ],
     },
@@ -96,7 +110,7 @@ export const siteContent = {
       tagline: "نمكّن الشباب من استكشاف مساراتهم المهنية",
       links: [
         { label: "من نحن", href: "#about" },
-        { label: "البرامج", href: "#tracks" },
+        { label: "البرامج", href: "/programs" },
         { label: "الأثر", href: "#impact" },
         { label: "تواصل معنا", href: "#get-involved" },
       ],
@@ -113,7 +127,7 @@ export const siteContent = {
       logo: "Nahj",
       navLinks: [
         { label: "About", href: "#about" },
-        { label: "Programs", href: "#tracks" },
+        { label: "Programs", href: "/programs" },
         { label: "Impact", href: "#impact" },
         { label: "Contact", href: "#get-involved" },
       ],
@@ -123,7 +137,7 @@ export const siteContent = {
     hero: {
       headline: "Empowering Youth. Building Futures.",
       subtext: "Nahj is a non-profit organization that aims to empower students in Saudi Arabia to explore their career paths from an early age, building self-awareness and understanding of the opportunities around them.",
-      primaryCta: { label: "Explore Programs", href: "#tracks" },
+      primaryCta: { label: "Explore Programs", href: "/programs" },
       secondaryCta: { label: "About Nahj", href: "#about" },
     },
 
@@ -146,33 +160,47 @@ export const siteContent = {
 
     tracks: {
       title: "Nahj Programs",
-      subtitle: "Our programs are divided into two main tracks",
+      subtitle: "Our programs are divided into three main tracks",
+      viewAllButton: "Explore All Programs",
       items: [
         {
-          id: "self-discovery",
+          id: "volunteer",
           name: "Self-Discovery Track",
           tagline: "Volunteer Programs",
           description: "Focuses on volunteer programs, providing opportunities that enable students to discover themselves, develop personal qualities, and understand their interests and abilities through experience.",
           icon: "heart",
+          details: "Through our volunteer programs, we empower youth to actively participate in community service while discovering their passions and skills. We work with various charitable organizations and community institutions to provide diverse volunteer opportunities that suit everyone's interests.",
+          achievements: [
+            "3,000+ Active Volunteers",
+            "50+ Charity Partnerships",
+            "15,000+ Volunteer Hours",
+          ],
         },
         {
-          id: "career-exploration",
-          name: "Career Exploration Track",
-          tagline: "Experience & Content",
-          description: "Divided into two types of programs: Experience Programs and Content Programs.",
-          subPrograms: [
-            {
-              name: "Experience Programs",
-              description: "Training opportunities and real-world practical experiences that enable youth to experience work in different career paths.",
-              icon: "briefcase",
-            },
-            {
-              name: "Content Programs",
-              description: "Sessions and meetings with people working in different fields, helping students understand the career path, its nature, and challenges through direct human experience.",
-              icon: "users",
-            },
+          id: "experience",
+          name: "Experience Programs",
+          tagline: "Hands-on Training",
+          description: "Training opportunities and real-world practical experiences that enable youth to experience work in different career paths.",
+          icon: "briefcase",
+          details: "We provide youth with opportunities for hands-on training at top companies and institutions, where they learn from industry experts and gain real skills. Our training programs are designed to give a realistic and comprehensive experience of professional life.",
+          achievements: [
+            "500+ Training Opportunities",
+            "100+ Partner Companies",
+            "85% Trainee Satisfaction",
           ],
-          icon: "compass",
+        },
+        {
+          id: "content",
+          name: "Content Programs",
+          tagline: "Sessions & Workshops",
+          description: "Sessions and meetings with people working in different fields, helping students understand the career path, its nature, and challenges.",
+          icon: "users",
+          details: "We host professionals and entrepreneurs from various fields to share their experiences with our youth. These meetings open new horizons and help young people make career decisions based on real knowledge.",
+          achievements: [
+            "200+ Information Sessions",
+            "150+ Inspiring Speakers",
+            "25+ Career Paths Covered",
+          ],
         },
       ],
     },
@@ -205,7 +233,7 @@ export const siteContent = {
       tagline: "Empowering youth to explore their career paths",
       links: [
         { label: "About", href: "#about" },
-        { label: "Programs", href: "#tracks" },
+        { label: "Programs", href: "/programs" },
         { label: "Impact", href: "#impact" },
         { label: "Contact", href: "#get-involved" },
       ],
