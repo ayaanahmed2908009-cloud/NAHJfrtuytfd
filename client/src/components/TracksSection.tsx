@@ -16,34 +16,36 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   users: Users,
 };
 
+const TRANSITION_DURATION = 0.5;
+const EASE = [0.25, 0.1, 0.25, 1];
+
 export function TracksSection() {
   const { content, isRTL, language } = useLanguage();
   const { tracks } = content;
   const [activeProgram, setActiveProgram] = useState<string | null>(null);
-  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [pendingProgram, setPendingProgram] = useState<string | null>(null);
   
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
   const handleProgramClick = useCallback((programId: string) => {
-    if (isTransitioning) return;
+    if (pendingProgram) return;
     
     if (activeProgram === programId) {
-      // Closing the same card
       setActiveProgram(null);
     } else if (activeProgram !== null) {
-      // Switching cards: close first, then open
-      setIsTransitioning(true);
+      setPendingProgram(programId);
       setActiveProgram(null);
-      
-      setTimeout(() => {
-        setActiveProgram(programId);
-        setIsTransitioning(false);
-      }, 400);
     } else {
-      // Opening a card when none is open
       setActiveProgram(programId);
     }
-  }, [activeProgram, isTransitioning]);
+  }, [activeProgram, pendingProgram]);
+
+  const handleAnimationComplete = useCallback(() => {
+    if (pendingProgram && activeProgram === null) {
+      setActiveProgram(pendingProgram);
+      setPendingProgram(null);
+    }
+  }, [pendingProgram, activeProgram]);
 
   return (
     <section 
@@ -71,7 +73,7 @@ export function TracksSection() {
 
       {/* Program Cards - Full screen immersive */}
       <motion.div 
-        className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''} min-h-[200vh] lg:min-h-screen`}
+        className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''}`}
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
@@ -81,6 +83,7 @@ export function TracksSection() {
           const Icon = iconMap[program.icon] || Heart;
           const isActive = activeProgram === program.id;
           const hasActive = activeProgram !== null;
+          const isCollapsing = pendingProgram !== null && !isActive;
           
           return (
             <motion.div
@@ -90,10 +93,14 @@ export function TracksSection() {
               animate={{
                 flex: isActive ? 2.5 : hasActive ? 0.5 : 1,
               }}
-              transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
-              className={`relative overflow-hidden cursor-pointer group ${
+              transition={{ 
+                duration: TRANSITION_DURATION, 
+                ease: EASE,
+              }}
+              onAnimationComplete={handleAnimationComplete}
+              className={`relative overflow-hidden cursor-pointer group min-h-[50vh] lg:min-h-screen ${
                 index < tracks.items.length - 1 ? 'border-b lg:border-b-0 lg:border-r' : ''
-              } ${isRTL && index < tracks.items.length - 1 ? 'lg:border-r-0 lg:border-l' : ''} border-white/20`}
+              } ${isRTL && index < tracks.items.length - 1 ? 'lg:border-r-0 lg:border-l' : ''} border-white/10`}
               onClick={() => handleProgramClick(program.id)}
               data-testid={`program-card-${program.id}`}
             >
@@ -101,38 +108,41 @@ export function TracksSection() {
               <motion.div 
                 className="absolute inset-0"
                 animate={{
-                  scale: isActive ? 1.05 : 1,
+                  scale: isActive ? 1.02 : 1,
                 }}
-                transition={{ duration: 0.8, ease: [0.32, 0.72, 0, 1] }}
+                transition={{ duration: TRANSITION_DURATION * 1.2, ease: EASE }}
               >
                 <motion.div 
-                  className="absolute inset-0 bg-cover bg-center"
+                  className="absolute inset-0 bg-cover bg-center will-change-[filter]"
                   style={{ backgroundImage: `url(${programImages[index]})` }}
                   animate={{
-                    filter: isActive ? 'blur(8px)' : 'blur(0px)',
+                    filter: isActive ? 'blur(6px)' : 'blur(0px)',
                   }}
-                  transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
+                  transition={{ duration: TRANSITION_DURATION, ease: EASE }}
                 />
                 {/* Dark tint overlay */}
-                <div className="absolute inset-0 bg-[#0a2a3a]/50" />
-                {/* Gradient overlay */}
                 <motion.div 
-                  className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a]/90 via-[#0a2a3a]/40 to-[#0a2a3a]/20"
+                  className="absolute inset-0 bg-[#0a2a3a]"
                   animate={{
-                    opacity: isActive ? 1 : 0.9,
+                    opacity: isActive ? 0.6 : 0.5,
                   }}
-                  transition={{ duration: 0.4 }}
+                  transition={{ duration: TRANSITION_DURATION * 0.8, ease: EASE }}
                 />
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a] via-[#0a2a3a]/30 to-transparent" />
               </motion.div>
               
               {/* Content */}
-              <div className={`relative z-10 h-full flex flex-col justify-end p-10 lg:p-16 pb-16 lg:pb-24 ${isRTL ? 'text-right' : 'text-left'}`}>
+              <div className={`relative z-10 h-full flex flex-col justify-end p-8 sm:p-10 lg:p-16 pb-12 sm:pb-16 lg:pb-24 ${isRTL ? 'text-right' : 'text-left'}`}>
                 
                 {/* Program Number */}
                 <motion.span
-                  className="text-white/30 text-8xl lg:text-9xl font-thin absolute top-8 right-8 select-none"
-                  animate={{ opacity: isActive ? 0 : 0.3 }}
-                  transition={{ duration: 0.3 }}
+                  className="text-white/20 text-6xl sm:text-8xl lg:text-9xl font-thin absolute top-20 lg:top-8 right-8 select-none"
+                  animate={{ 
+                    opacity: isActive ? 0 : 0.2,
+                    scale: isActive ? 0.9 : 1,
+                  }}
+                  transition={{ duration: TRANSITION_DURATION * 0.6, ease: EASE }}
                 >
                   {String(index + 1).padStart(2, '0')}
                 </motion.span>
@@ -140,23 +150,36 @@ export function TracksSection() {
                 {/* Icon & Title */}
                 <div className={`flex items-end gap-4 mb-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <motion.div 
-                    className="w-12 h-12 rounded-full border border-[#D4A847]/50 flex items-center justify-center"
-                    animate={{ scale: isActive ? 1.1 : 1 }}
-                    transition={{ duration: 0.3 }}
+                    className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-[#D4A847]/40 flex items-center justify-center backdrop-blur-sm bg-white/5"
+                    animate={{ 
+                      scale: isActive ? 1.05 : 1,
+                      borderColor: isActive ? 'rgba(212, 168, 71, 0.6)' : 'rgba(212, 168, 71, 0.4)',
+                    }}
+                    transition={{ duration: TRANSITION_DURATION * 0.6, ease: EASE }}
                   >
-                    <Icon className="w-5 h-5 text-[#D4A847]" />
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4A847]" />
                   </motion.div>
                   
                   <div>
                     <motion.span 
                       className="text-[#D4A847] text-xs uppercase tracking-[0.2em] font-medium block mb-1"
-                      animate={{ opacity: hasActive && !isActive ? 0 : 1 }}
+                      animate={{ 
+                        opacity: hasActive && !isActive ? 0 : 1,
+                        y: hasActive && !isActive ? -5 : 0,
+                      }}
+                      transition={{ duration: TRANSITION_DURATION * 0.5, ease: EASE }}
                     >
                       {program.tagline}
                     </motion.span>
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-light text-white tracking-tight">
+                    <motion.h3 
+                      className="text-xl sm:text-2xl lg:text-4xl font-light text-white tracking-tight"
+                      animate={{
+                        scale: isActive ? 1.02 : 1,
+                      }}
+                      transition={{ duration: TRANSITION_DURATION * 0.6, ease: EASE }}
+                    >
                       {program.name}
-                    </h3>
+                    </motion.h3>
                   </div>
                 </div>
 
@@ -166,9 +189,9 @@ export function TracksSection() {
                     <motion.p
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.3 }}
-                      className="text-white/70 text-sm lg:text-base leading-relaxed max-w-sm line-clamp-2 mb-6"
+                      exit={{ opacity: 0, y: -5 }}
+                      transition={{ duration: TRANSITION_DURATION * 0.5, ease: EASE }}
+                      className="text-white/60 text-sm lg:text-base leading-relaxed max-w-sm line-clamp-2 mb-6"
                     >
                       {program.description}
                     </motion.p>
@@ -179,28 +202,36 @@ export function TracksSection() {
                 <AnimatePresence mode="wait">
                   {isActive && (
                     <motion.div
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 15 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 20 }}
-                      transition={{ duration: 0.4, delay: 0.1 }}
+                      exit={{ opacity: 0, y: 10 }}
+                      transition={{ duration: TRANSITION_DURATION * 0.6, ease: EASE, delay: 0.1 }}
                       className="mt-4"
                     >
-                      <p className="text-white/90 text-base lg:text-lg leading-relaxed max-w-2xl mb-8">
+                      <p className="text-white/80 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mb-8">
                         {program.description}
                       </p>
                       
-                      <div className="grid lg:grid-cols-2 gap-8 mb-8">
-                        <div>
-                          <h4 className="text-white/50 text-xs uppercase tracking-[0.15em] mb-4">
+                      <div className="grid sm:grid-cols-2 gap-6 lg:gap-8 mb-8">
+                        <motion.div
+                          initial={{ opacity: 0, x: isRTL ? 15 : -15 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: TRANSITION_DURATION * 0.5, ease: EASE, delay: 0.15 }}
+                        >
+                          <h4 className="text-white/40 text-xs uppercase tracking-[0.15em] mb-3">
                             {language === 'ar' ? 'عن البرنامج' : 'About'}
                           </h4>
-                          <p className="text-white/80 text-sm lg:text-base leading-relaxed">
+                          <p className="text-white/70 text-sm lg:text-base leading-relaxed">
                             {program.details}
                           </p>
-                        </div>
+                        </motion.div>
                         
-                        <div>
-                          <h4 className="text-white/50 text-xs uppercase tracking-[0.15em] mb-4">
+                        <motion.div
+                          initial={{ opacity: 0, x: isRTL ? 15 : -15 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: TRANSITION_DURATION * 0.5, ease: EASE, delay: 0.2 }}
+                        >
+                          <h4 className="text-white/40 text-xs uppercase tracking-[0.15em] mb-3">
                             {language === 'ar' ? 'الإنجازات' : 'Achievements'}
                           </h4>
                           <ul className="space-y-2">
@@ -209,32 +240,38 @@ export function TracksSection() {
                                 key={idx}
                                 initial={{ opacity: 0, x: isRTL ? 10 : -10 }}
                                 animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.3, delay: 0.2 + idx * 0.05 }}
+                                transition={{ duration: 0.25, ease: EASE, delay: 0.25 + idx * 0.04 }}
                                 className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}
                               >
-                                <span className="w-1 h-1 rounded-full bg-[#D4A847]" />
-                                <span className="text-white/80 text-sm">
+                                <span className="w-1 h-1 rounded-full bg-[#D4A847]/70" />
+                                <span className="text-white/70 text-sm">
                                   {achievement}
                                 </span>
                               </motion.li>
                             ))}
                           </ul>
-                        </div>
+                        </motion.div>
                       </div>
                       
-                      <a href="#get-involved">
-                        <Button
-                          variant="outline"
-                          size="lg"
-                          className="border-white/30 text-white bg-transparent"
-                          data-testid={`program-cta-${program.id}`}
-                        >
-                          <span className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                            {language === 'ar' ? 'انضم للبرنامج' : 'Join Program'}
-                            <ArrowIcon className="w-4 h-4" />
-                          </span>
-                        </Button>
-                      </a>
+                      <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: TRANSITION_DURATION * 0.4, ease: EASE, delay: 0.3 }}
+                      >
+                        <a href="#get-involved">
+                          <Button
+                            variant="outline"
+                            size="lg"
+                            className="border-white/20 text-white bg-white/5 backdrop-blur-sm hover:bg-white/10 hover:border-white/30 transition-all duration-300"
+                            data-testid={`program-cta-${program.id}`}
+                          >
+                            <span className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                              {language === 'ar' ? 'انضم للبرنامج' : 'Join Program'}
+                              <ArrowIcon className="w-4 h-4" />
+                            </span>
+                          </Button>
+                        </a>
+                      </motion.div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -243,14 +280,15 @@ export function TracksSection() {
                 <AnimatePresence>
                   {!isActive && (
                     <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className={`absolute bottom-8 ${isRTL ? 'left-8' : 'right-8'}`}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      transition={{ duration: TRANSITION_DURATION * 0.4, ease: EASE }}
+                      className={`absolute bottom-8 sm:bottom-12 lg:bottom-16 ${isRTL ? 'left-8 sm:left-10 lg:left-16' : 'right-8 sm:right-10 lg:right-16'}`}
                       data-testid={`program-toggle-${program.id}`}
                     >
-                      <div className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center group-hover:border-white/60 transition-colors">
-                        <ArrowIcon className="w-4 h-4 text-white/60 group-hover:text-white transition-colors" />
+                      <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:border-white/40 group-hover:bg-white/5 transition-all duration-300">
+                        <ArrowIcon className="w-4 h-4 text-white/50 group-hover:text-white/80 transition-colors duration-300" />
                       </div>
                     </motion.div>
                   )}
