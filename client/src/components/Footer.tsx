@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
-import nahjLogo from "@assets/nahj-نهج_1768294965304.png";
+import nahjLogo from "@assets/WhatsApp_Image_2026-01-14_at_11.43.04_PM_1768489855754.jpeg";
 
 export function Footer() {
   const { content, isRTL } = useLanguage();
