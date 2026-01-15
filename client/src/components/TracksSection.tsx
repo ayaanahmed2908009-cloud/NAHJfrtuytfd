@@ -133,7 +133,7 @@ export function TracksSection() {
               </motion.div>
               
               {/* Content */}
-              <div className={`relative z-10 h-full flex flex-col justify-end p-8 sm:p-10 lg:p-16 pb-12 sm:pb-16 lg:pb-24 ${isRTL ? 'text-right' : 'text-left'}`}>
+              <div className={`relative z-10 h-full flex flex-col justify-end p-6 sm:p-10 lg:p-16 pb-10 sm:pb-16 lg:pb-24 ${isRTL ? 'text-right' : 'text-left'}`}>
                 
                 {/* Program Number */}
                 <motion.span
@@ -148,21 +148,21 @@ export function TracksSection() {
                 </motion.span>
 
                 {/* Icon & Title */}
-                <div className={`flex items-end gap-4 mb-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                <div className={`flex items-end gap-3 sm:gap-4 mb-5 sm:mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <motion.div 
-                    className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-[#D4A847]/40 flex items-center justify-center backdrop-blur-sm bg-white/5"
+                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#D4A847]/40 flex items-center justify-center backdrop-blur-sm bg-white/5 flex-shrink-0"
                     animate={{ 
                       scale: isActive ? 1.05 : 1,
                       borderColor: isActive ? 'rgba(212, 168, 71, 0.6)' : 'rgba(212, 168, 71, 0.4)',
                     }}
                     transition={{ duration: TRANSITION_DURATION * 0.6, ease: EASE }}
                   >
-                    <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4A847]" />
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#D4A847]" />
                   </motion.div>
                   
-                  <div>
+                  <div className="flex-1 min-w-0">
                     <motion.span 
-                      className="text-[#D4A847] text-xs uppercase tracking-[0.2em] font-medium block mb-1"
+                      className="text-[#D4A847] text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium block mb-1 sm:mb-2"
                       animate={{ 
                         opacity: hasActive && !isActive ? 0 : 1,
                         y: hasActive && !isActive ? -5 : 0,
@@ -172,7 +172,7 @@ export function TracksSection() {
                       {program.tagline}
                     </motion.span>
                     <motion.h3 
-                      className="text-xl sm:text-2xl lg:text-4xl font-light text-white tracking-tight"
+                      className="text-2xl sm:text-3xl lg:text-4xl font-light text-white tracking-tight leading-tight"
                       animate={{
                         scale: isActive ? 1.02 : 1,
                       }}
@@ -191,7 +191,7 @@ export function TracksSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -5 }}
                       transition={{ duration: TRANSITION_DURATION * 0.5, ease: EASE }}
-                      className="text-white/60 text-sm lg:text-base leading-relaxed max-w-sm line-clamp-2 mb-6"
+                      className="text-white/60 text-base sm:text-lg leading-relaxed max-w-md line-clamp-3 mb-6"
                     >
                       {program.description}
                     </motion.p>
@@ -206,22 +206,22 @@ export function TracksSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
                       transition={{ duration: TRANSITION_DURATION * 0.6, ease: EASE, delay: 0.1 }}
-                      className="mt-4"
+                      className="mt-6"
                     >
-                      <p className="text-white/80 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mb-8">
+                      <p className="text-white/80 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mb-8 sm:mb-10">
                         {program.description}
                       </p>
                       
-                      <div className="grid sm:grid-cols-2 gap-6 lg:gap-8 mb-8">
+                      <div className="space-y-8 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-8 lg:gap-10 mb-8 sm:mb-10">
                         <motion.div
                           initial={{ opacity: 0, x: isRTL ? 15 : -15 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ duration: TRANSITION_DURATION * 0.5, ease: EASE, delay: 0.15 }}
                         >
-                          <h4 className="text-white/40 text-xs uppercase tracking-[0.15em] mb-3">
+                          <h4 className="text-white/50 text-sm uppercase tracking-[0.12em] mb-4 font-medium">
                             {language === 'ar' ? 'عن البرنامج' : 'About'}
                           </h4>
-                          <p className="text-white/70 text-sm lg:text-base leading-relaxed">
+                          <p className="text-white/70 text-base sm:text-lg leading-relaxed">
                             {program.details}
                           </p>
                         </motion.div>
@@ -231,20 +231,20 @@ export function TracksSection() {
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ duration: TRANSITION_DURATION * 0.5, ease: EASE, delay: 0.2 }}
                         >
-                          <h4 className="text-white/40 text-xs uppercase tracking-[0.15em] mb-3">
+                          <h4 className="text-white/50 text-sm uppercase tracking-[0.12em] mb-4 font-medium">
                             {language === 'ar' ? 'الإنجازات' : 'Achievements'}
                           </h4>
-                          <ul className="space-y-2">
+                          <ul className="space-y-3">
                             {program.achievements?.map((achievement, idx) => (
                               <motion.li
                                 key={idx}
                                 initial={{ opacity: 0, x: isRTL ? 10 : -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.25, ease: EASE, delay: 0.25 + idx * 0.04 }}
-                                className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}
+                                className={`flex items-start gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}
                               >
-                                <span className="w-1 h-1 rounded-full bg-[#D4A847]/70" />
-                                <span className="text-white/70 text-sm">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A847]/70 mt-2 flex-shrink-0" />
+                                <span className="text-white/70 text-base leading-relaxed">
                                   {achievement}
                                 </span>
                               </motion.li>
@@ -262,7 +262,7 @@ export function TracksSection() {
                           <Button
                             variant="outline"
                             size="lg"
-                            className="border-white/20 text-white bg-white/5 backdrop-blur-sm hover:bg-white/10 hover:border-white/30 transition-all duration-300"
+                            className="border-white/20 text-white bg-white/5 backdrop-blur-sm hover:bg-white/10 hover:border-white/30 transition-all duration-300 text-base px-6 py-3"
                             data-testid={`program-cta-${program.id}`}
                           >
                             <span className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
