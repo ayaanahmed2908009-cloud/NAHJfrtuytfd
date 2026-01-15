@@ -53,8 +53,8 @@ export function TracksSection() {
       className="relative overflow-hidden bg-[#0a2a3a]"
       data-testid="tracks-section"
     >
-      {/* Section Header - Overlaid on top */}
-      <div className="absolute top-0 left-0 right-0 z-20 pt-16 pb-8 px-8 lg:px-16 pointer-events-none">
+      {/* Section Header - Static on mobile, overlaid on desktop */}
+      <div className="relative lg:absolute lg:top-0 lg:left-0 lg:right-0 z-20 pt-24 pb-8 px-6 sm:px-8 lg:px-16 lg:pointer-events-none bg-[#0a2a3a] lg:bg-transparent">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -65,7 +65,7 @@ export function TracksSection() {
           <span className="text-[#D4A847]/80 text-xs uppercase tracking-[0.4em] font-medium mb-3 block">
             {language === 'ar' ? 'اكتشف' : 'Discover'}
           </span>
-          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-extralight text-white/90 tracking-tight" data-testid="tracks-title">
+          <h2 className="text-3xl sm:text-4xl lg:text-7xl font-extralight text-white/90 tracking-tight" data-testid="tracks-title">
             {language === 'ar' ? 'مسارات نهج' : 'NAHJ Tracks'}
           </h2>
         </motion.div>
@@ -98,7 +98,7 @@ export function TracksSection() {
                 ease: EASE,
               }}
               onAnimationComplete={handleAnimationComplete}
-              className={`relative overflow-hidden cursor-pointer group min-h-[50vh] lg:min-h-screen ${
+              className={`relative overflow-hidden cursor-pointer group min-h-[60vh] lg:min-h-screen ${
                 index < tracks.items.length - 1 ? 'border-b lg:border-b-0 lg:border-r' : ''
               } ${isRTL && index < tracks.items.length - 1 ? 'lg:border-r-0 lg:border-l' : ''} border-white/10`}
               onClick={() => handleProgramClick(program.id)}
