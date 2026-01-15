@@ -26,8 +26,8 @@ export function AboutSection() {
 
       <div className="relative z-10 h-full flex items-center">
         <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
-          <div className="flex justify-end">
-            <div className="w-full lg:w-1/2 lg:pl-6">
+          <div className={`flex ${isRTL ? 'justify-start' : 'justify-end'}`}>
+            <div className={`w-full lg:w-1/2 ${isRTL ? 'lg:pr-12' : 'lg:pl-6'}`}>
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
