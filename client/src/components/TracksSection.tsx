@@ -4,7 +4,7 @@ import { useLanguage } from "@/lib/language-context";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, Heart, Briefcase, Users } from "lucide-react";
 
-import programBg1 from "@assets/IMG_1007_1768311260426.jpg";
+import programBg1 from "@assets/e4233973-f268-4750-a414-c16228f1d7d8_1768495991921.jpg";
 import programBg2 from "@assets/IMG_0241_1768312222850.jpg";
 import programBg3 from "@assets/IMG_6100_1768312217786.jpg";
 
