@@ -9,7 +9,7 @@ export function FounderSection() {
     ? "نؤمن بأن كل شاب يحمل في داخله إمكانات غير محدودة. مهمتنا في نهج هي إطلاق هذه الإمكانات وتمكين الشباب من رسم مستقبلهم المهني بثقة ووعي. نحن لا نبني برامج فحسب، بل نبني جيلاً قادراً على قيادة التغيير."
     : "We believe every young person carries unlimited potential within. Our mission at Nahj is to unlock this potential and empower youth to chart their career paths with confidence and awareness. We don't just build programs—we build a generation capable of leading change.";
 
-  const founderName = language === 'ar' ? "أحمد الفهد" : "Ahmed Al-Fahad";
+  const founderName = language === 'ar' ? "راكان العتيبي" : "Rakan Al Otaibi";
   const founderTitle = language === 'ar' ? "المؤسس والرئيس التنفيذي" : "Founder & CEO";
 
   return (
