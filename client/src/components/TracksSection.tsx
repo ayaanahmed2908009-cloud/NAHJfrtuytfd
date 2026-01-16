@@ -54,8 +54,15 @@ export function TracksSection() {
       className="relative overflow-hidden bg-[#0a2a3a]"
       data-testid="tracks-section"
     >
-      {/* Section Header - Static on mobile, overlaid on desktop */}
-      <div className="relative lg:absolute lg:top-0 lg:left-0 lg:right-0 z-20 pt-24 pb-10 px-6 sm:px-8 lg:px-16 lg:pointer-events-none bg-[#0a2a3a] lg:bg-transparent">
+      {/* Section Header - Static on mobile, hidden on desktop when card is active */}
+      <motion.div 
+        className="relative lg:absolute lg:top-0 lg:left-0 lg:right-0 z-20 pt-24 pb-10 px-6 sm:px-8 lg:px-16 lg:pointer-events-none bg-[#0a2a3a] lg:bg-transparent"
+        animate={{
+          opacity: activeProgram ? 0 : 1,
+          y: activeProgram ? -20 : 0,
+        }}
+        transition={{ duration: 0.35, ease: EASE }}
+      >
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -70,7 +77,7 @@ export function TracksSection() {
             {language === 'ar' ? 'مسارات نهج' : 'NAHJ Tracks'}
           </h2>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Program Cards - Full screen immersive */}
       <motion.div 
