@@ -1,79 +1,90 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { useLanguage } from "@/lib/language-context";
 import { Quote } from "lucide-react";
-import { siteContent } from "@/lib/content";
-import { SectionHeader } from "./SectionHeader";
 
 export function FounderSection() {
-  const { founder } = siteContent;
-  const [showMore, setShowMore] = useState(false);
+  const { language, isRTL } = useLanguage();
 
-  const initials = founder.name
-    .split(" ")
-    .map((n) => n[0])
-    .join("");
+  const founderQuote = language === 'ar' 
+    ? "نؤمن بأن كل شاب يحمل في داخله إمكانات غير محدودة. مهمتنا في نهج هي إطلاق هذه الإمكانات وتمكين الشباب من رسم مستقبلهم المهني بثقة ووعي. نحن لا نبني برامج فحسب، بل نبني جيلاً قادراً على قيادة التغيير."
+    : "We believe every young person carries unlimited potential within. Our mission at Nahj is to unlock this potential and empower youth to chart their career paths with confidence and awareness. We don't just build programs—we build a generation capable of leading change.";
+
+  const founderName = language === 'ar' ? "أحمد الفهد" : "Ahmed Al-Fahad";
+  const founderTitle = language === 'ar' ? "المؤسس والرئيس التنفيذي" : "Founder & CEO";
 
   return (
     <section 
-      id="founder" 
-      className="py-20 md:py-28 px-4 sm:px-6 lg:px-8"
+      id="founder"
+      className="relative bg-white py-20 sm:py-28 lg:py-32"
       data-testid="founder-section"
     >
-      <div className="max-w-3xl mx-auto">
-        <SectionHeader title="Founder's Message" align="center" />
+      <div className="container mx-auto px-6 sm:px-8 lg:px-16">
+        <div className={`flex flex-col lg:flex-row items-center gap-12 lg:gap-20 ${isRTL ? 'lg:flex-row-reverse' : ''}`}>
+          
+          {/* Portrait */}
+          <motion.div
+            initial={{ opacity: 0, x: isRTL ? 30 : -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.32, 0.72, 0, 1] }}
+            className="w-full lg:w-2/5 flex-shrink-0"
+          >
+            <div className="relative">
+              {/* Decorative accent */}
+              <div className={`absolute -top-4 ${isRTL ? '-right-4' : '-left-4'} w-24 h-24 bg-[#D4A847]/10 rounded-full`} />
+              <div className={`absolute -bottom-4 ${isRTL ? '-left-4' : '-right-4'} w-16 h-16 bg-[#0a2a3a]/5 rounded-full`} />
+              
+              {/* Portrait placeholder - using a professional silhouette style */}
+              <div className="relative aspect-[3/4] max-w-sm mx-auto lg:mx-0 bg-gradient-to-br from-[#0a2a3a] to-[#1a4a5a] rounded-lg overflow-hidden shadow-xl">
+                <div className="absolute inset-0 flex items-center justify-center">
+                  {/* Stylized portrait placeholder */}
+                  <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-white/10 flex items-center justify-center">
+                    <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-white/20" />
+                  </div>
+                </div>
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a]/80 via-transparent to-transparent" />
+                
+                {/* Name overlay */}
+                <div className={`absolute bottom-0 left-0 right-0 p-6 ${isRTL ? 'text-right' : 'text-left'}`}>
+                  <p className="text-white font-medium text-lg sm:text-xl">{founderName}</p>
+                  <p className="text-white/70 text-sm sm:text-base">{founderTitle}</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center"
-        >
-          <div className="relative inline-block mb-8">
-            <Avatar className="w-24 h-24 mx-auto border-4 border-[var(--color-accent)] shadow-lg">
-              <AvatarFallback className="text-2xl font-semibold bg-primary/10 text-primary">
-                {initials}
-              </AvatarFallback>
-            </Avatar>
-          </div>
-
-          <div className="relative max-w-2xl mx-auto mb-6">
-            <Quote className="absolute -left-2 -top-2 w-8 h-8 text-[var(--color-accent)] opacity-30" />
-            <blockquote className="text-xl md:text-2xl text-foreground italic leading-relaxed px-6">
-              "{founder.quote}"
+          {/* Quote */}
+          <motion.div
+            initial={{ opacity: 0, x: isRTL ? -30 : 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.32, 0.72, 0, 1], delay: 0.1 }}
+            className={`w-full lg:w-3/5 ${isRTL ? 'text-right' : 'text-left'}`}
+          >
+            {/* Quote icon */}
+            <Quote className={`w-12 h-12 sm:w-16 sm:h-16 text-[#D4A847]/30 mb-6 ${isRTL ? 'rotate-180' : ''}`} />
+            
+            {/* Section label */}
+            <span className="text-[#D4A847] text-sm uppercase tracking-[0.2em] font-medium mb-4 block">
+              {language === 'ar' ? 'رسالة المؤسس' : 'Founder\'s Message'}
+            </span>
+            
+            {/* Quote text */}
+            <blockquote className="text-[#0a2a3a] text-xl sm:text-2xl lg:text-3xl font-light leading-relaxed mb-8">
+              "{founderQuote}"
             </blockquote>
-            <Quote className="absolute -right-2 -bottom-2 w-8 h-8 text-[var(--color-accent)] opacity-30 rotate-180" />
-          </div>
-
-          <div className="mb-4">
-            <p className="font-semibold text-foreground">{founder.name}</p>
-            <p className="text-sm text-muted-foreground">{founder.title}</p>
-          </div>
-
-          <div className="h-0.5 w-16 mx-auto bg-[var(--color-accent)] mb-6" />
-
-          {!showMore ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setShowMore(true)}
-              className="text-primary"
-              data-testid="button-read-more"
-            >
-              Read more
-            </Button>
-          ) : (
-            <motion.p
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              className="text-muted-foreground max-w-xl mx-auto"
-            >
-              {founder.readMore}
-            </motion.p>
-          )}
-        </motion.div>
+            
+            {/* Signature line */}
+            <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+              <div className="w-12 h-px bg-[#D4A847]" />
+              <div>
+                <p className="text-[#0a2a3a] font-semibold text-lg">{founderName}</p>
+                <p className="text-[#0a2a3a]/60 text-sm">{founderTitle}</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

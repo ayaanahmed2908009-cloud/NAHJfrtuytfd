@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { AboutSection } from "@/components/AboutSection";
 import { TracksSection } from "@/components/TracksSection";
 import { ImpactSection } from "@/components/ImpactSection";
+import { FounderSection } from "@/components/FounderSection";
 import { GetInvolvedSection } from "@/components/GetInvolvedSection";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/lib/language-context";
@@ -63,6 +64,8 @@ export default function Home() {
         <TracksSection />
         
         <ImpactSection />
+        
+        <FounderSection />
         
         <GetInvolvedSection />
       </main>
