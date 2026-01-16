@@ -81,12 +81,23 @@ export function GetInvolvedSection() {
 
       <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className={`mb-12 ${isRTL ? 'text-right' : 'text-left'}`}>
+          {/* Featured Quote */}
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="text-[#D4A847] text-xl sm:text-2xl lg:text-3xl font-light italic mb-6"
+          >
+            {getInvolved.quote}
+          </motion.p>
+          
           <motion.h2 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4"
+            transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-5"
           >
             {getInvolved.title}
           </motion.h2>
@@ -94,8 +105,8 @@ export function GetInvolvedSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
-            className="text-lg text-white/80"
+            transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+            className="text-lg sm:text-xl text-white/80 leading-relaxed max-w-2xl"
           >
             {getInvolved.subtitle}
           </motion.p>
