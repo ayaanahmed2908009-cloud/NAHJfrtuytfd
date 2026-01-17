@@ -50,7 +50,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className={`min-h-screen bg-background ${isRTL ? 'font-arabic' : ''}`} data-testid="home-page">
+    <div className="min-h-screen bg-background" data-testid="home-page">
       <Header activeSection={activeSection} />
       
       <main>
