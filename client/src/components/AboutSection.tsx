@@ -22,7 +22,7 @@ export function AboutSection() {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${sectionBg})` }}
       />
-      <div className="absolute inset-0 bg-white/85" />
+      <div className="absolute inset-0 bg-white/95" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
