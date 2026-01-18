@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { useLocation, Link } from "wouter";
 import nahjLogo from "@assets/NAHJ-removebg-preview_1768490166612.png";
-import miskLogo from "@assets/download_1768744913793.png";
 
 import sectionBg from "@assets/PHOTO-2024-07-14-22-27-03_1768311299557.jpg";
 
@@ -40,12 +39,9 @@ export function Footer() {
             <p className="text-white/70 mb-4">
               {footer.tagline}
             </p>
-            <div className={`inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 rounded-full ${isRTL ? 'flex-row-reverse' : ''}`}>
-              <img src={miskLogo} alt="Misk Foundation" className="h-6 w-auto" />
-              <span className="text-white/80 text-sm">
-                {isRTL ? 'مطلقة من مؤسسة مسك' : 'Launched by Misk Foundation'}
-              </span>
-            </div>
+            <span className="inline-block px-3 py-1 bg-[#D4A847]/20 text-[#D4A847] text-sm rounded-full">
+              {footer.miskBadge}
+            </span>
           </div>
 
           <div>

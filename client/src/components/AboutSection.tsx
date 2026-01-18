@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 
 import aboutImage from "@assets/PHOTO-2024-07-14-22-26-30_1768311274256.jpg";
 import sectionBg from "@assets/IMG_1007_1768311260426.jpg";
+import miskLogo from "@assets/download_1768744913793.png";
 
 export function AboutSection() {
   const { content, isRTL } = useLanguage();
@@ -120,12 +121,25 @@ export function AboutSection() {
             </p>
 
             <p 
-              className="text-lg sm:text-xl text-[#0a2a3a]/60 leading-[2.1]"
+              className="text-lg sm:text-xl text-[#0a2a3a]/60 leading-[2.1] mb-8"
               style={{ maxWidth: '580px' }}
               data-testid="about-vision"
             >
               {about.vision}
             </p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className={`inline-flex items-center gap-3 px-4 py-2 bg-white rounded-full shadow-md border border-gray-100 ${isRTL ? 'flex-row-reverse' : ''}`}
+            >
+              <img src={miskLogo} alt="Misk Foundation" className="h-8 w-auto" />
+              <span className="text-[#0a2a3a] text-sm font-medium">
+                {isRTL ? 'مطلقة من مؤسسة مسك' : 'Launched by Misk Foundation'}
+              </span>
+            </motion.div>
           </motion.div>
         </div>
       </div>
