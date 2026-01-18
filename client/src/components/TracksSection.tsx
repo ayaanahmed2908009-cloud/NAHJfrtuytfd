@@ -237,11 +237,11 @@ export function TracksSection() {
                                   </h4>
                                 </div>
                               </div>
-                              <p className="text-white/70 text-base sm:text-lg leading-relaxed mb-4">
+                              <p className="text-white/70 sm:text-lg mb-4 text-[24px]">
                                 {program.description}
                               </p>
                               <div className="mb-4">
-                                <h5 className="text-white/50 text-sm uppercase tracking-[0.1em] mb-3 font-medium">
+                                <h5 className="text-white/50 uppercase tracking-[0.1em] mb-3 font-medium text-[18px]">
                                   {language === 'ar' ? 'الإنجازات' : 'Achievements'}
                                 </h5>
                                 <ul className="space-y-2">
@@ -251,7 +251,7 @@ export function TracksSection() {
                                       className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}
                                     >
                                       <span className="w-1.5 h-1.5 rounded-full bg-[#D4A847]/60 flex-shrink-0" />
-                                      <span className="text-white/60 text-sm">
+                                      <span className="text-white/60 text-[22px]">
                                         {achievement}
                                       </span>
                                     </li>
