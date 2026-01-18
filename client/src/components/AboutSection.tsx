@@ -15,7 +15,6 @@ export function AboutSection() {
       id="about" 
       className="relative py-20 sm:py-28 lg:py-36 overflow-hidden"
       dir={isRTL ? "rtl" : "ltr"}
-      style={{ fontFamily: "'Noto Sans Arabic', sans-serif" }}
       data-testid="about-section"
     >
       <div 
