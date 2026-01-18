@@ -101,6 +101,19 @@ export function AboutSection() {
 
             <div className="w-20 h-1 bg-[#D4A847] rounded-full mb-8" data-testid="about-divider" />
 
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className={`inline-flex items-center gap-3 px-4 py-2 bg-white rounded-full shadow-md border border-gray-100 mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}
+            >
+              <img src={miskLogo} alt="Misk Foundation" className="h-8 w-auto" />
+              <span className="text-[#0a2a3a] text-sm font-medium">
+                {isRTL ? 'مطلقة من مؤسسة مسك' : 'Launched by Misk Foundation'}
+              </span>
+            </motion.div>
+
             <p 
               className="text-lg sm:text-xl text-[#0a2a3a] leading-[2.1] mb-6"
               style={{ maxWidth: '580px' }}
@@ -110,25 +123,12 @@ export function AboutSection() {
             </p>
 
             <p 
-              className="text-lg sm:text-xl text-[#0a2a3a]/60 leading-[2.1] mb-8"
+              className="text-lg sm:text-xl text-[#0a2a3a]/60 leading-[2.1]"
               style={{ maxWidth: '580px' }}
               data-testid="about-vision"
             >
               {about.vision}
             </p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className={`inline-flex items-center gap-3 px-4 py-2 bg-white rounded-full shadow-md border border-gray-100 ${isRTL ? 'flex-row-reverse' : ''}`}
-            >
-              <img src={miskLogo} alt="Misk Foundation" className="h-8 w-auto" />
-              <span className="text-[#0a2a3a] text-sm font-medium">
-                {isRTL ? 'مطلقة من مؤسسة مسك' : 'Launched by Misk Foundation'}
-              </span>
-            </motion.div>
           </motion.div>
         </div>
       </div>
