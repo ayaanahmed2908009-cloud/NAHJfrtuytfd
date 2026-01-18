@@ -37,49 +37,60 @@ export const siteContent = {
 
     tracks: {
       title: "برامج نهج",
-      subtitle: "تنقسم برامج نهج إلى ثلاثة برامج رئيسية",
+      subtitle: "تنقسم برامج نهج إلى مسارين رئيسيين",
       items: [
         {
-          id: "nomakkin",
-          name: "نُمكّن",
-          tagline: "برنامج التمكين المهني",
-          description: "برنامج يُمكّن الشباب من اكتساب المهارات العملية والخبرات المهنية من خلال فرص تدريبية حقيقية في أفضل الشركات والمؤسسات.",
-          icon: "briefcase",
-          details: "نُمكّن هو برنامج التدريب العملي الرائد في نهج، حيث نوفر للشباب فرصًا للتدريب في أفضل الشركات والمؤسسات السعودية والعالمية. يتعلم المتدربون من خبراء المجال ويكتسبون مهارات حقيقية تؤهلهم لسوق العمل. نركز على توفير تجربة واقعية وشاملة للحياة المهنية.",
-          achievements: [
-            "500+ فرصة تدريبية سنوياً",
-            "100+ شركة ومؤسسة شريكة",
-            "85% نسبة رضا المتدربين",
-            "تغطية 25+ مسار مهني مختلف",
-          ],
+          id: "track-1",
+          name: "اكتشف مسارك",
+          description: "مسار يهدف إلى مساعدة الشباب في تحديد توجهاتهم المهنية من خلال برامج متخصصة.",
+          programs: [
+            {
+              id: "nahjak",
+              name: "نهجك",
+              tagline: "برنامج التمكين المهني",
+              description: "برنامج يُمكّن الشباب من اكتساب المهارات العملية والخبرات المهنية من خلال فرص تدريبية حقيقية.",
+              icon: "briefcase",
+              details: "نهجك هو برنامج التدريب العملي الرائد، حيث نوفر للشباب فرصًا للتدريب في أفضل الشركات والمؤسسات السعودية والعالمية.",
+              achievements: [
+                "500+ فرصة تدريبية سنوياً",
+                "100+ شركة ومؤسسة شريكة",
+                "85% نسبة رضا المتدربين",
+              ],
+            },
+            {
+              id: "resala",
+              name: "رسالة",
+              tagline: "برنامج الإلهام والتوعية",
+              description: "جلسات ولقاءات تعريفية مع محترفين وخبراء من مختلف المجالات، تساعد الطالب على فهم المسارات المهنية.",
+              icon: "users",
+              details: "رسالة هو برنامج المحتوى والإلهام، حيث نستضيف محترفين ورياديين وخبراء لمشاركة خبراتهم.",
+              achievements: [
+                "200+ جلسة تعريفية",
+                "150+ متحدث ملهم",
+                "آلاف الطلاب المستفيدين",
+              ],
+            }
+          ]
         },
         {
-          id: "resala",
-          name: "رسالة",
-          tagline: "برنامج الإلهام والتوعية",
-          description: "جلسات ولقاءات تعريفية مع محترفين وخبراء من مختلف المجالات، تساعد الطالب على فهم المسارات المهنية وتحدياتها وفرصها.",
-          icon: "users",
-          details: "رسالة هو برنامج المحتوى والإلهام، حيث نستضيف محترفين ورياديين وخبراء من مختلف المجالات لمشاركة خبراتهم وتجاربهم مع شبابنا. هذه اللقاءات تفتح آفاقًا جديدة وتساعد الشباب على اتخاذ قرارات مهنية مبنية على معرفة حقيقية بطبيعة العمل في كل مجال.",
-          achievements: [
-            "200+ جلسة تعريفية",
-            "150+ متحدث ملهم من مختلف المجالات",
-            "25+ مسار مهني مغطى",
-            "آلاف الطلاب المستفيدين",
-          ],
-        },
-        {
-          id: "badir",
-          name: "بادر",
-          tagline: "برنامج العمل التطوعي",
-          description: "فرص تطوعية تمكّن الطالب من اكتشاف نفسه، وتنمية خصاله الشخصية، وفهم ميوله وقدراته من خلال خدمة المجتمع.",
-          icon: "heart",
-          details: "بادر هو برنامج العمل التطوعي في نهج، حيث نمكّن الشباب من المشاركة الفعّالة في خدمة المجتمع مع اكتشاف شغفهم ومهاراتهم. نعمل مع مختلف الجهات الخيرية والمؤسسات المجتمعية لتوفير فرص تطوعية متنوعة تناسب اهتمامات الجميع وتساهم في بناء شخصياتهم.",
-          achievements: [
-            "3,000+ متطوع نشط",
-            "50+ شراكة مع جهات خيرية",
-            "15,000+ ساعة تطوعية",
-            "تأثير مباشر على المجتمع",
-          ],
+          id: "track-2",
+          name: "اكتشف ذاتك",
+          description: "مسار يركز على تنمية الشخصية واكتشاف القدرات الذاتية من خلال العمل التطوعي.",
+          programs: [
+            {
+              id: "badir",
+              name: "بادر",
+              tagline: "برنامج العمل التطوعي",
+              description: "فرص تطوعية تمكّن الطالب من اكتشاف نفسه، وتنمية خصاله الشخصية، وفهم ميوله وقدراته.",
+              icon: "heart",
+              details: "بادر هو برنامج العمل التطوعي في نهج، حيث نمكّن الشباب من المشاركة الفعّالة في خدمة المجتمع.",
+              achievements: [
+                "3,000+ متطوع نشط",
+                "15,000+ ساعة تطوعية",
+                "تأثير مباشر على المجتمع",
+              ],
+            }
+          ]
         },
       ],
     },
@@ -163,49 +174,60 @@ export const siteContent = {
 
     tracks: {
       title: "Nahj Programs",
-      subtitle: "Our programs are divided into three main tracks",
+      subtitle: "Our programs are divided into two main paths",
       items: [
         {
-          id: "nomakkin",
-          name: "Nomakkin",
-          tagline: "Career Empowerment Program",
-          description: "A program that empowers youth to gain practical skills and professional experience through real training opportunities at top companies and institutions.",
-          icon: "briefcase",
-          details: "Nomakkin is Nahj's flagship hands-on training program, where we provide youth with training opportunities at the best Saudi and international companies and institutions. Trainees learn from industry experts and gain real skills that qualify them for the job market. We focus on providing a realistic and comprehensive professional experience.",
-          achievements: [
-            "500+ Training Opportunities Annually",
-            "100+ Partner Companies & Institutions",
-            "85% Trainee Satisfaction Rate",
-            "Coverage of 25+ Different Career Paths",
-          ],
+          id: "track-1",
+          name: "Discover Your Path",
+          description: "A path focused on helping youth define their career directions through specialized programs.",
+          programs: [
+            {
+              id: "nahjak",
+              name: "Nahjak",
+              tagline: "Career Empowerment Program",
+              description: "A program that empowers youth to gain practical skills through real opportunities.",
+              icon: "briefcase",
+              details: "Nahjak is our flagship training program, providing youth with opportunities at top companies.",
+              achievements: [
+                "500+ Training Opportunities",
+                "100+ Partner Companies",
+                "85% Satisfaction Rate",
+              ],
+            },
+            {
+              id: "resala",
+              name: "Resala",
+              tagline: "Inspiration & Awareness Program",
+              description: "Sessions with professionals to help students understand various career paths.",
+              icon: "users",
+              details: "Resala is our content program, hosting professionals to share their experiences.",
+              achievements: [
+                "200+ Information Sessions",
+                "150+ Inspiring Speakers",
+                "Thousands of Students Benefited",
+              ],
+            }
+          ]
         },
         {
-          id: "resala",
-          name: "Resala",
-          tagline: "Inspiration & Awareness Program",
-          description: "Sessions and meetings with professionals and experts from various fields, helping students understand career paths, their challenges, and opportunities.",
-          icon: "users",
-          details: "Resala is our content and inspiration program, where we host professionals, entrepreneurs, and experts from various fields to share their experiences with our youth. These meetings open new horizons and help young people make career decisions based on real knowledge of what work looks like in each field.",
-          achievements: [
-            "200+ Information Sessions",
-            "150+ Inspiring Speakers from Various Fields",
-            "25+ Career Paths Covered",
-            "Thousands of Students Benefited",
-          ],
-        },
-        {
-          id: "badir",
-          name: "Badir",
-          tagline: "Volunteer Work Program",
-          description: "Volunteer opportunities that enable students to discover themselves, develop personal qualities, and understand their interests and abilities through community service.",
-          icon: "heart",
-          details: "Badir is Nahj's volunteer work program, where we empower youth to actively participate in community service while discovering their passions and skills. We work with various charitable organizations and community institutions to provide diverse volunteer opportunities that suit everyone's interests and contribute to building their characters.",
-          achievements: [
-            "3,000+ Active Volunteers",
-            "50+ Charity Partnerships",
-            "15,000+ Volunteer Hours",
-            "Direct Community Impact",
-          ],
+          id: "track-2",
+          name: "Discover Yourself",
+          description: "A path focused on personal development and self-discovery through volunteer work.",
+          programs: [
+            {
+              id: "badir",
+              name: "Badir",
+              tagline: "Volunteer Work Program",
+              description: "Volunteer opportunities that enable students to discover their interests.",
+              icon: "heart",
+              details: "Badir is our volunteer program, empowering youth to serve the community.",
+              achievements: [
+                "3,000+ Active Volunteers",
+                "15,000+ Volunteer Hours",
+                "Direct Community Impact",
+              ],
+            }
+          ]
         },
       ],
     },
