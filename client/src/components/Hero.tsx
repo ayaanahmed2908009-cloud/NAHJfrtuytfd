@@ -103,6 +103,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             <Button
               size="lg"
               variant="outline"
+              className="bg-[#ececef]"
               onClick={onPartnerClick}
               data-testid="button-partner"
             >
