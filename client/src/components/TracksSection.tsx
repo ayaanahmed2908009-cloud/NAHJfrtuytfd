@@ -72,7 +72,6 @@ export function TracksSection() {
           </p>
         </motion.div>
       </div>
-
       <motion.div 
         className={`flex flex-col lg:flex-row ${isRTL ? 'lg:flex-row-reverse' : ''}`}
         initial={{ opacity: 0 }}
@@ -129,7 +128,6 @@ export function TracksSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a] via-[#0a2a3a]/30 to-transparent" />
               </motion.div>
-              
               <div className={`relative z-10 h-full flex flex-col justify-end p-6 sm:p-10 lg:p-16 pb-10 sm:pb-16 lg:pb-24 ${isRTL ? 'text-right' : 'text-left'}`}>
                 
                 <motion.span
@@ -231,7 +229,7 @@ export function TracksSection() {
                                   <Icon className="w-5 h-5 text-[#D4A847]" />
                                 </div>
                                 <div className="flex-1">
-                                  <span className="text-[#D4A847] text-xs uppercase tracking-[0.15em] font-medium block mb-1">
+                                  <span className="text-[#D4A847] uppercase tracking-[0.15em] font-medium block mb-1 text-[14px]">
                                     {program.tagline}
                                   </span>
                                   <h4 className="text-2xl sm:text-3xl font-light text-white">
@@ -239,11 +237,9 @@ export function TracksSection() {
                                   </h4>
                                 </div>
                               </div>
-                              
                               <p className="text-white/70 text-base sm:text-lg leading-relaxed mb-4">
                                 {program.description}
                               </p>
-                              
                               <div className="mb-4">
                                 <h5 className="text-white/50 text-sm uppercase tracking-[0.1em] mb-3 font-medium">
                                   {language === 'ar' ? 'الإنجازات' : 'Achievements'}
@@ -262,7 +258,6 @@ export function TracksSection() {
                                   ))}
                                 </ul>
                               </div>
-                              
                               <a href="#get-involved">
                                 <Button
                                   variant="outline"
