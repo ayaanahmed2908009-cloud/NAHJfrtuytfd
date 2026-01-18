@@ -177,7 +177,7 @@ export function TracksSection() {
                       <p className="text-white/70 text-xl sm:text-2xl leading-relaxed max-w-lg mb-6">
                         {track.description}
                       </p>
-                      <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                      <div className={`flex items-center gap-3 mb-16 ${isRTL ? 'flex-row-reverse' : ''}`}>
                         <span className="text-white/50 text-sm">
                           {trackPrograms.length} {language === 'ar' ? 'برامج' : 'Programs'}
                         </span>
