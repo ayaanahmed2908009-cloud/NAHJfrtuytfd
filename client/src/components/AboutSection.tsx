@@ -92,17 +92,6 @@ export function AboutSection() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="order-1 lg:order-2"
           >
-            <motion.span 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="inline-block px-4 py-2 rounded-full bg-[#5BA4D9]/10 text-[#5BA4D9] text-sm font-semibold mb-6 border border-[#5BA4D9]/20"
-              data-testid="about-kicker"
-            >
-              {about.kicker}
-            </motion.span>
-
             <h2 
               className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold text-[#0a2a3a] leading-[1.4] mb-8"
               data-testid="about-title"
