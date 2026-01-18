@@ -4,6 +4,7 @@ import { Quote } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 import aboutImage from "@assets/PHOTO-2024-07-14-22-26-30_1768311274256.jpg";
+import sectionBg from "@assets/IMG_1007_1768311260426.jpg";
 
 export function AboutSection() {
   const { content, isRTL } = useLanguage();
@@ -12,13 +13,16 @@ export function AboutSection() {
   return (
     <section 
       id="about" 
-      className="relative py-20 sm:py-28 lg:py-36 bg-white overflow-hidden"
+      className="relative py-20 sm:py-28 lg:py-36 overflow-hidden"
       dir={isRTL ? "rtl" : "ltr"}
       data-testid="about-section"
     >
-      {/* Subtle decorative elements */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-[#5BA4D9]/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-64 h-64 bg-[#D4A847]/5 rounded-full translate-x-1/3 translate-y-1/3" />
+      {/* Background image with light overlay */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${sectionBg})` }}
+      />
+      <div className="absolute inset-0 bg-white/85" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">

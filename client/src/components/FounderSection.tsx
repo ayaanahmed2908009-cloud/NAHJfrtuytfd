@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { Quote } from "lucide-react";
 import founderPortrait from "@assets/B78A1104_copy_1768594317287.jpg";
+import sectionBg from "@assets/IMG_6100_1768312217786.jpg";
 
 export function FounderSection() {
   const { language, isRTL } = useLanguage();
@@ -16,10 +17,17 @@ export function FounderSection() {
   return (
     <section 
       id="founder"
-      className="relative bg-white py-20 sm:py-28 lg:py-32"
+      className="relative py-20 sm:py-28 lg:py-32 overflow-hidden"
       data-testid="founder-section"
     >
-      <div className="container mx-auto px-6 sm:px-8 lg:px-16">
+      {/* Background image with light overlay */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${sectionBg})` }}
+      />
+      <div className="absolute inset-0 bg-white/90" />
+      
+      <div className="relative z-10 container mx-auto px-6 sm:px-8 lg:px-16">
         <div className={`flex flex-col lg:flex-row items-center gap-12 lg:gap-20 ${isRTL ? 'lg:flex-row-reverse' : ''}`}>
           
           {/* Portrait */}
