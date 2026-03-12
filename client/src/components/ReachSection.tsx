@@ -107,6 +107,16 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
     if (!ready) return;
     const globe = globeRef.current as unknown as GlobeMethods | null;
     if (!globe) return;
+
+    // Boost scene lights to lighten the dark texture without changing it
+    const scene = (globe as unknown as { scene?: () => { traverse: (fn: (obj: Record<string, unknown>) => void) => void } }).scene?.();
+    if (scene) {
+      scene.traverse((obj) => {
+        if (obj.isAmbientLight) (obj as { intensity: number }).intensity = 2.2;
+        if (obj.isDirectionalLight) (obj as { intensity: number }).intensity = 1.4;
+      });
+    }
+
     const ctrl = globe.controls();
     ctrl.autoRotate = false;
     ctrl.enableZoom = false;
@@ -130,9 +140,9 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
           width={size}
           height={size}
           backgroundColor="rgba(0,0,0,0)"
-          globeImageUrl="//unpkg.com/three-globe/example/img/earth-day.jpg"
-          atmosphereColor="#a8d4e8"
-          atmosphereAltitude={0.15}
+          globeImageUrl="//unpkg.com/three-globe/example/img/earth-dark.jpg"
+          atmosphereColor="#2BB9D6"
+          atmosphereAltitude={0.18}
           onGlobeReady={() => setReady(true)}
           pointsData={pointsData}
           pointLat="lat"
@@ -155,7 +165,7 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
   );
 }
 
-function LocationMarkdownList({ locations }: { locations: { name: string; country: string }[] }) {
+function LocationBadges({ locations }: { locations: { name: string; country: string }[] }) {
   const grouped: Record<string, string[]> = {};
   for (const loc of locations) {
     if (!grouped[loc.country]) grouped[loc.country] = [];
@@ -168,25 +178,28 @@ function LocationMarkdownList({ locations }: { locations: { name: string; countr
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: 0.4 }}
-      className="flex flex-wrap justify-center gap-x-16 gap-y-8 mt-10 sm:mt-14 border-t border-white/5 pt-10"
+      className="mt-10 sm:mt-14 border-t border-white/5 pt-10"
       data-testid="reach-locations-list"
     >
-      {Object.entries(grouped).map(([country, cities], gi) => (
-        <div key={country} className="min-w-[110px]" data-testid={`reach-country-${gi}`}>
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg leading-none">{COUNTRY_FLAGS[country] ?? "🌍"}</span>
-            <span className="text-[#D4A847] text-xs font-semibold tracking-wider uppercase">{country}</span>
-          </div>
-          <ul className="space-y-1.5 ps-1">
-            {cities.map((city) => (
-              <li key={city} className="flex items-center gap-2.5 text-white/60 text-sm" data-testid={`reach-location-${city}`}>
-                <span className="w-1 h-1 rounded-full bg-white/25 shrink-0" />
-                {city}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <div className="flex flex-wrap justify-center gap-2.5">
+        {Object.entries(grouped).map(([country, cities], gi) =>
+          cities.map((city, ci) => (
+            <div
+              key={`${country}-${city}`}
+              className="group relative flex items-center gap-2 px-3 py-2 bg-white/[0.04] border border-white/10 rounded-md hover:border-[#D4A847]/40 hover:bg-[#D4A847]/5 transition-colors duration-200"
+              data-testid={`reach-location-${gi}-${ci}`}
+            >
+              {ci === 0 && (
+                <span className="text-sm leading-none">{COUNTRY_FLAGS[country] ?? "🌍"}</span>
+              )}
+              {ci > 0 && (
+                <span className="w-1.5 h-1.5 rounded-sm bg-white/15" />
+              )}
+              <span className="text-white/70 text-sm group-hover:text-white/90 transition-colors">{city}</span>
+            </div>
+          ))
+        )}
+      </div>
     </motion.div>
   );
 }
@@ -229,7 +242,7 @@ export function ReachSection() {
           />
         </GlobeErrorBoundary>
 
-        <LocationMarkdownList locations={reach.locations} />
+        <LocationBadges locations={reach.locations} />
       </div>
     </section>
   );
