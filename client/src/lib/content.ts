@@ -105,7 +105,7 @@ export const siteContent = {
         { name: "الرياض", country: "السعودية" },
         { name: "جدة", country: "السعودية" },
         { name: "المنطقة الشرقية", country: "السعودية" },
-        { name: "مدينة الكويت", country: "الكويت" },
+        { name: "الكويت", country: "الكويت" },
         { name: "برلين", country: "ألمانيا" },
         { name: "دبي", country: "الإمارات" },
       ],

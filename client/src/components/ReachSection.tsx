@@ -112,8 +112,8 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
     const scene = (globe as unknown as { scene?: () => { traverse: (fn: (obj: Record<string, unknown>) => void) => void } }).scene?.();
     if (scene) {
       scene.traverse((obj) => {
-        if (obj.isAmbientLight) (obj as { intensity: number }).intensity = 0.8;
-        if (obj.isDirectionalLight) (obj as { intensity: number }).intensity = 0.6;
+        if (obj.isAmbientLight) (obj as { intensity: number }).intensity = isMobile ? 1.2 : 0.8;
+        if (obj.isDirectionalLight) (obj as { intensity: number }).intensity = isMobile ? 0.95 : 0.6;
       });
     }
 
@@ -147,7 +147,7 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
           pointsData={pointsData}
           pointLat="lat"
           pointLng="lng"
-          pointColor={() => "#D4A847"}
+          pointColor={() => "#FFD700"}
           pointAltitude={0.05}
           pointRadius={0.55}
           pointLabel={(d: object) => {

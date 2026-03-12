@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -30,6 +30,10 @@ function toArabicNumeral(n: number): string {
 export default function Members() {
   const [activeTab, setActiveTab] = useState<"board" | "general">("board");
   const members = activeTab === "board" ? boardMembers : generalMembers;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <div className="min-h-screen bg-white" dir="rtl" data-testid="members-page">
