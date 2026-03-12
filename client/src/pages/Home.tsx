@@ -5,7 +5,6 @@ import { AboutSection } from "@/components/AboutSection";
 import { TracksSection } from "@/components/TracksSection";
 import { ImpactSection } from "@/components/ImpactSection";
 import { FounderSection } from "@/components/FounderSection";
-import { MembersSection } from "@/components/MembersSection";
 import { GetInvolvedSection } from "@/components/GetInvolvedSection";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/lib/language-context";
@@ -67,8 +66,6 @@ export default function Home() {
         <ImpactSection />
         
         <FounderSection />
-        
-        <MembersSection />
         
         <GetInvolvedSection />
       </main>

@@ -5,11 +5,13 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/lib/language-context";
 import Home from "@/pages/Home";
+import Members from "@/pages/Members";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/members" component={Members} />
       <Route path="/:rest*">
         <Redirect to="/" />
       </Route>
