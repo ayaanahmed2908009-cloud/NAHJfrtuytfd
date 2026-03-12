@@ -5,6 +5,13 @@ import type { ReactNode } from "react";
 
 const GlobeLazy = lazy(() => import("react-globe.gl"));
 
+interface LocationPoint {
+  lat: number;
+  lng: number;
+  name: string;
+  country: string;
+}
+
 const coordinates = [
   { lat: 24.7136, lng: 46.6753 },
   { lat: 21.5433, lng: 39.1728 },
@@ -14,16 +21,13 @@ const coordinates = [
   { lat: 25.2048, lng: 55.2708 },
 ];
 
-const arcsData = [
-  { startLat: 24.7136, startLng: 46.6753, endLat: 29.3759, endLng: 47.9774 },
-  { startLat: 24.7136, startLng: 46.6753, endLat: 25.2048, endLng: 55.2708 },
-  { startLat: 24.7136, startLng: 46.6753, endLat: 52.5200, endLng: 13.4050 },
-  { startLat: 24.7136, startLng: 46.6753, endLat: 21.5433, endLng: 39.1728 },
-  { startLat: 24.7136, startLng: 46.6753, endLat: 26.4207, endLng: 50.0888 },
-];
+interface ErrorBoundaryProps {
+  children: ReactNode;
+  fallback: ReactNode;
+}
 
-class GlobeErrorBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { hasError: boolean }> {
-  constructor(props: { children: ReactNode; fallback: ReactNode }) {
+class GlobeErrorBoundary extends Component<ErrorBoundaryProps, { hasError: boolean }> {
+  constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false };
   }
@@ -51,12 +55,13 @@ function StaticFallback({ count, label }: { count: string; label: string }) {
 }
 
 function GlobeView({ locationData, fallbackCount, fallbackLabel }: { locationData: { name: string; country: string }[]; fallbackCount: string; fallbackLabel: string }) {
-  const globeRef = useRef<any>(null);
+  const globeRef = useRef<{ controls: () => { autoRotate: boolean; autoRotateSpeed: number; enableZoom: boolean }; pointOfView: (pov: { lat: number; lng: number; altitude: number }, ms: number) => void } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [globeSize, setGlobeSize] = useState({ width: 600, height: 600 });
   const [webglSupported, setWebglSupported] = useState(true);
+  const [tappedPoint, setTappedPoint] = useState<LocationPoint | null>(null);
 
-  const pointsData = locationData.map((loc, i) => ({
+  const pointsData: LocationPoint[] = locationData.map((loc, i) => ({
     ...coordinates[i],
     name: loc.name,
     country: loc.country,
@@ -99,13 +104,37 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: { locationDat
     }
   }, [webglSupported]);
 
+  const handlePointClick = useCallback((point: object) => {
+    const p = point as LocationPoint;
+    setTappedPoint(prev => (prev?.name === p.name ? null : p));
+  }, []);
+
+  const buildTooltip = useCallback((d: object) => {
+    const point = d as LocationPoint;
+    return `
+      <div style="
+        background: rgba(10,42,58,0.95);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(212,168,71,0.4);
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-family: Cairo, sans-serif;
+        text-align: center;
+        min-width: 100px;
+      ">
+        <div style="color: #D4A847; font-weight: 700; font-size: 15px; margin-bottom: 2px;">${point.name}</div>
+        <div style="color: rgba(255,255,255,0.5); font-size: 12px;">${point.country}</div>
+      </div>
+    `;
+  }, []);
+
   if (!webglSupported) return <StaticFallback count={fallbackCount} label={fallbackLabel} />;
 
   return (
-    <div ref={containerRef} className="flex justify-center items-center" data-testid="globe-container">
+    <div ref={containerRef} className="flex flex-col items-center" data-testid="globe-container">
       <Suspense fallback={<StaticFallback count={fallbackCount} label={fallbackLabel} />}>
         <GlobeLazy
-          ref={globeRef}
+          ref={globeRef as React.MutableRefObject<null>}
           width={globeSize.width}
           height={globeSize.height}
           backgroundColor="rgba(0,0,0,0)"
@@ -118,30 +147,20 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: { locationDat
           pointColor={() => "#D4A847"}
           pointAltitude={0.06}
           pointRadius={0.5}
-          pointLabel={(d: any) => `
-            <div style="
-              background: rgba(10,42,58,0.95);
-              backdrop-filter: blur(8px);
-              border: 1px solid rgba(212,168,71,0.4);
-              border-radius: 10px;
-              padding: 10px 16px;
-              font-family: Cairo, sans-serif;
-              text-align: center;
-              min-width: 100px;
-            ">
-              <div style="color: #D4A847; font-weight: 700; font-size: 15px; margin-bottom: 2px;">${d.name}</div>
-              <div style="color: rgba(255,255,255,0.5); font-size: 12px;">${d.country}</div>
-            </div>
-          `}
-          arcsData={arcsData}
-          arcColor={() => ["rgba(212,168,71,0.3)", "rgba(43,185,214,0.3)"]}
-          arcDashLength={0.4}
-          arcDashGap={0.2}
-          arcDashAnimateTime={2000}
-          arcStroke={0.5}
-          arcsTransitionDuration={0}
+          pointLabel={buildTooltip}
+          onPointClick={handlePointClick}
         />
       </Suspense>
+
+      {tappedPoint && (
+        <div
+          className="mt-4 px-5 py-3 rounded-xl bg-[#0a2a3a]/95 border border-[#D4A847]/40 text-center"
+          data-testid="tapped-tooltip"
+        >
+          <p className="text-[#D4A847] font-bold text-base">{tappedPoint.name}</p>
+          <p className="text-white/50 text-xs">{tappedPoint.country}</p>
+        </div>
+      )}
     </div>
   );
 }
