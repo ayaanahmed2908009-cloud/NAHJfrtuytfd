@@ -165,6 +165,18 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
   );
 }
 
+const badgeContainer = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.07, delayChildren: 0.3 },
+  },
+};
+
+const badgeItem = {
+  hidden: { opacity: 0, scale: 0.8, y: 10 },
+  show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 22 } },
+};
+
 function LocationBadges({ locations }: { locations: { name: string; country: string }[] }) {
   const grouped: Record<string, string[]> = {};
   for (const loc of locations) {
@@ -172,35 +184,55 @@ function LocationBadges({ locations }: { locations: { name: string; country: str
     grouped[loc.country].push(loc.name);
   }
 
+  const allBadges: { country: string; city: string; ci: number; gi: number }[] = [];
+  Object.entries(grouped).forEach(([country, cities], gi) =>
+    cities.forEach((city, ci) => allBadges.push({ country, city, ci, gi }))
+  );
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: 0.4 }}
-      className="mt-10 sm:mt-14 border-t border-white/5 pt-10"
-      data-testid="reach-locations-list"
-    >
-      <div className="flex flex-wrap justify-center gap-2.5">
-        {Object.entries(grouped).map(([country, cities], gi) =>
-          cities.map((city, ci) => (
-            <div
-              key={`${country}-${city}`}
-              className="group relative flex items-center gap-2 px-3 py-2 bg-white/[0.04] border border-white/10 rounded-md hover:border-[#D4A847]/40 hover:bg-[#D4A847]/5 transition-colors duration-200"
-              data-testid={`reach-location-${gi}-${ci}`}
-            >
-              {ci === 0 && (
-                <span className="text-sm leading-none">{COUNTRY_FLAGS[country] ?? "🌍"}</span>
-              )}
-              {ci > 0 && (
-                <span className="w-1.5 h-1.5 rounded-sm bg-white/15" />
-              )}
-              <span className="text-white/70 text-sm group-hover:text-white/90 transition-colors">{city}</span>
-            </div>
-          ))
-        )}
-      </div>
-    </motion.div>
+    <div className="mt-10 sm:mt-14 border-t border-white/5 pt-10" data-testid="reach-locations-list">
+      <motion.div
+        variants={badgeContainer}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true }}
+        className="flex flex-wrap justify-center gap-2.5"
+      >
+        {allBadges.map(({ country, city, ci, gi }) => (
+          <motion.div
+            key={`${country}-${city}`}
+            variants={badgeItem}
+            whileHover={{ scale: 1.06, y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            data-testid={`reach-location-${gi}-${ci}`}
+            style={{ originX: 0.5, originY: 1 }}
+            className="relative flex items-center gap-2 px-3 py-2 bg-white/[0.04] border border-white/10 rounded-md cursor-default overflow-hidden"
+          >
+            {/* Gold shimmer on hover */}
+            <motion.div
+              className="absolute inset-0 rounded-md opacity-0"
+              style={{ background: "linear-gradient(135deg,rgba(212,168,71,0.12),rgba(212,168,71,0.04))", border: "1px solid rgba(212,168,71,0.35)" }}
+              whileHover={{ opacity: 1 }}
+              transition={{ duration: 0.2 }}
+            />
+
+            {ci === 0 ? (
+              <motion.span
+                className="text-sm leading-none relative z-10"
+                animate={{ scale: [1, 1.15, 1] }}
+                transition={{ duration: 2.8, repeat: Infinity, repeatDelay: gi * 1.1, ease: "easeInOut" }}
+              >
+                {COUNTRY_FLAGS[country] ?? "🌍"}
+              </motion.span>
+            ) : (
+              <span className="w-1.5 h-1.5 rounded-sm bg-[#D4A847]/30 relative z-10" />
+            )}
+
+            <span className="text-white/65 text-sm relative z-10 leading-none">{city}</span>
+          </motion.div>
+        ))}
+      </motion.div>
+    </div>
   );
 }
 
