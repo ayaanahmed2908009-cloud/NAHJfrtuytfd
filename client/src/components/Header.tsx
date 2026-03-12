@@ -30,9 +30,20 @@ export function Header({ activeSection }: HeaderProps) {
     if (href.startsWith("/")) {
       navigate(href);
     } else {
+      // Hash link (e.g., "#about")
       const element = document.querySelector(href);
       if (element) {
         element.scrollIntoView({ behavior: "smooth" });
+      } else {
+        // Element doesn't exist on current page, navigate to home first
+        navigate("/");
+        // Scroll to element after navigation
+        setTimeout(() => {
+          const targetElement = document.querySelector(href);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: "smooth" });
+          }
+        }, 100);
       }
     }
   };
