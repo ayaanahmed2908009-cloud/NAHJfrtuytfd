@@ -137,31 +137,18 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
           pointsData={pointsData}
           pointLat="lat"
           pointLng="lng"
-          pointColor={() => "#c0392b"}
+          pointColor={() => "#D4A847"}
           pointAltitude={0.05}
           pointRadius={0.55}
           pointLabel={(d: object) => {
             const p = d as LocationPoint;
-            return `<div style="background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border:1px solid rgba(192,57,43,0.3);border-radius:10px;padding:8px 14px;font-family:Cairo,sans-serif;text-align:center;min-width:90px;box-shadow:0 4px 16px rgba(0,0,0,0.15)"><div style="color:#c0392b;font-weight:700;font-size:14px;margin-bottom:2px">${p.name}</div><div style="color:rgba(0,0,0,0.45);font-size:11px">${p.country}</div></div>`;
+            return `<div style="background:rgba(10,42,58,0.95);backdrop-filter:blur(8px);border:1px solid rgba(212,168,71,0.4);border-radius:10px;padding:8px 14px;font-family:Cairo,sans-serif;text-align:center;min-width:90px;box-shadow:0 4px 16px rgba(0,0,0,0.3)"><div style="color:#D4A847;font-weight:700;font-size:14px;margin-bottom:2px">${p.name}</div><div style="color:rgba(255,255,255,0.5);font-size:11px">${p.country}</div></div>`;
           }}
           onPointClick={(point: object) => {
             const p = point as LocationPoint;
             const globe = globeRef.current as unknown as GlobeMethods | null;
             if (globe) globe.pointOfView({ lat: p.lat, lng: p.lng, altitude }, 600);
           }}
-          {...(!isMobile ? {
-            htmlElementsData: pointsData,
-            htmlLat: "lat",
-            htmlLng: "lng",
-            htmlAltitude: 0.07,
-            htmlElement: (d: object) => {
-              const p = d as LocationPoint;
-              const el = document.createElement("div");
-              el.style.cssText = "font-family:Cairo,sans-serif;text-align:center;pointer-events:none;transform:translate(-50%,-110%);white-space:nowrap;";
-              el.innerHTML = `<div style="color:#1a1a1a;font-weight:700;font-size:11px;background:rgba(255,255,255,0.85);padding:2px 6px;border-radius:4px;text-shadow:none">${p.name}</div>`;
-              return el;
-            },
-          } : {})}
         />
       </Suspense>
     </div>
@@ -181,19 +168,19 @@ function LocationMarkdownList({ locations }: { locations: { name: string; countr
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: 0.4 }}
-      className="flex flex-wrap justify-center gap-x-12 gap-y-6 mt-10 sm:mt-14"
+      className="flex flex-wrap justify-center gap-x-16 gap-y-8 mt-10 sm:mt-14 border-t border-white/5 pt-10"
       data-testid="reach-locations-list"
     >
       {Object.entries(grouped).map(([country, cities], gi) => (
-        <div key={country} className="text-start" data-testid={`reach-country-${gi}`}>
-          <p className="text-white/50 text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-1.5">
-            <span>{COUNTRY_FLAGS[country] ?? "🌍"}</span>
-            <span>{country}</span>
-          </p>
-          <ul className="space-y-1">
+        <div key={country} className="min-w-[110px]" data-testid={`reach-country-${gi}`}>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-lg leading-none">{COUNTRY_FLAGS[country] ?? "🌍"}</span>
+            <span className="text-[#D4A847] text-xs font-semibold tracking-wider uppercase">{country}</span>
+          </div>
+          <ul className="space-y-1.5 ps-1">
             {cities.map((city) => (
-              <li key={city} className="flex items-center gap-2 text-white/80 text-sm" data-testid={`reach-location-${city}`}>
-                <span className="text-[#D4A847] font-bold text-xs">—</span>
+              <li key={city} className="flex items-center gap-2.5 text-white/60 text-sm" data-testid={`reach-location-${city}`}>
+                <span className="w-1 h-1 rounded-full bg-white/25 shrink-0" />
                 {city}
               </li>
             ))}
