@@ -2,7 +2,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { useLocation } from "wouter";
 
 const boardMembers = [
   { name: "عثمان ناصر عبدالحميد المعمر", role: "رئيس المجلس" },
@@ -33,20 +32,18 @@ export default function Members() {
   const members = activeTab === "board" ? boardMembers : generalMembers;
 
   return (
-    <div className="min-h-screen bg-[#060f14]" dir="rtl" data-testid="members-page">
+    <div className="min-h-screen bg-white" dir="rtl" data-testid="members-page">
       <Header />
 
       <main>
         {/* Hero */}
         <section className="relative pt-48 pb-24 overflow-hidden">
-          {/* Background texture */}
           <div className="absolute inset-0"
             style={{
-              background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,71,0.08) 0%, transparent 70%)"
+              background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,71,0.06) 0%, transparent 70%)"
             }}
           />
-          {/* Decorative line pattern */}
-          <div className="absolute inset-0 opacity-[0.04]"
+          <div className="absolute inset-0 opacity-[0.025]"
             style={{
               backgroundImage: "repeating-linear-gradient(0deg, #D4A847, #D4A847 1px, transparent 1px, transparent 80px), repeating-linear-gradient(90deg, #D4A847, #D4A847 1px, transparent 1px, transparent 80px)"
             }}
@@ -65,7 +62,7 @@ export default function Members() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-5xl sm:text-6xl md:text-7xl font-bold text-white mb-6 leading-[1.2]"
+              className="text-5xl sm:text-6xl md:text-7xl font-bold text-[#0a2a3a] mb-6 leading-[1.2]"
             >
               أعضاء الجمعية
             </motion.h1>
@@ -79,7 +76,7 @@ export default function Members() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-white/40 text-lg"
+              className="text-[#0a2a3a]/40 text-lg"
             >
               القائمون على تحقيق رسالة نهج وصون قيمها
             </motion.p>
@@ -92,13 +89,13 @@ export default function Members() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.5 }}
-            className="flex gap-0 border-b border-white/10"
+            className="flex gap-0 border-b border-[#0a2a3a]/10"
           >
             <button
               onClick={() => setActiveTab("board")}
               data-testid="tab-board"
               className={`relative pb-4 px-2 ml-10 text-base font-semibold transition-colors duration-300 ${
-                activeTab === "board" ? "text-[#D4A847]" : "text-white/30 hover:text-white/60"
+                activeTab === "board" ? "text-[#D4A847]" : "text-[#0a2a3a]/30 hover:text-[#0a2a3a]/60"
               }`}
             >
               مجلس الإدارة
@@ -113,7 +110,7 @@ export default function Members() {
               onClick={() => setActiveTab("general")}
               data-testid="tab-general"
               className={`relative pb-4 px-2 text-base font-semibold transition-colors duration-300 ${
-                activeTab === "general" ? "text-[#D4A847]" : "text-white/30 hover:text-white/60"
+                activeTab === "general" ? "text-[#D4A847]" : "text-[#0a2a3a]/30 hover:text-[#0a2a3a]/60"
               }`}
             >
               الجمعية العمومية
@@ -144,22 +141,22 @@ export default function Members() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.45, delay: index * 0.06 }}
                   data-testid={`member-row-${index}`}
-                  className="group flex items-center justify-between py-7 border-b border-white/[0.07] hover:border-[#D4A847]/30 transition-all duration-500 cursor-default"
+                  className="group flex items-center justify-between py-7 border-b border-[#0a2a3a]/[0.07] hover:border-[#D4A847]/40 transition-all duration-500 cursor-default"
                 >
                   <div className="flex items-center gap-8">
-                    <span className="text-[#D4A847]/40 text-sm font-mono w-8 text-left select-none group-hover:text-[#D4A847]/70 transition-colors duration-300">
+                    <span className="text-[#D4A847]/50 text-sm font-mono w-8 text-left select-none group-hover:text-[#D4A847] transition-colors duration-300">
                       {toArabicNumeral(index + 1)}
                     </span>
                     <div>
-                      <p className="text-white/80 text-xl font-medium group-hover:text-white transition-colors duration-300 leading-snug">
+                      <p className="text-[#0a2a3a]/70 text-xl font-medium group-hover:text-[#0a2a3a] transition-colors duration-300 leading-snug">
                         {member.name}
                       </p>
                       {member.role && (
-                        <p className="text-[#D4A847]/70 text-sm mt-1">{member.role}</p>
+                        <p className="text-[#D4A847] text-sm mt-1">{member.role}</p>
                       )}
                     </div>
                   </div>
-                  <span className="w-6 h-px bg-white/10 group-hover:bg-[#D4A847]/40 group-hover:w-12 transition-all duration-500" />
+                  <span className="w-6 h-px bg-[#0a2a3a]/10 group-hover:bg-[#D4A847]/50 group-hover:w-12 transition-all duration-500" />
                 </motion.div>
               ))}
 
@@ -167,7 +164,7 @@ export default function Members() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: members.length * 0.06 + 0.2 }}
-                className="text-white/20 text-sm mt-10 text-left"
+                className="text-[#0a2a3a]/20 text-sm mt-10 text-left"
               >
                 {toArabicNumeral(members.length)} عضو
               </motion.p>
