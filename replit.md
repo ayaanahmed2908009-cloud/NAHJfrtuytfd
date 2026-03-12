@@ -6,13 +6,13 @@ Nahj is a premium landing page for a youth nonprofit organization. The site prov
 
 ## Recent Changes (Mar 2026)
 
-### 2D SVG World Map Reach Section
-- ReachSection replaced 3D globe (react-globe.gl removed) with a lightweight SVG map
-- Uses d3-geo (geoNaturalEarth1 projection) + world-atlas topojson CDN — no WebGL, no canvas
-- 6 gold pin markers with always-visible city name + country labels (no hover needed)
-- Locations: Riyadh, Jeddah, Eastern Province (Saudi Arabia), Kuwait City, Berlin, Dubai
-- Per-marker label offsets prevent overlap for nearby Saudi cities
-- Static map (no zoom/pan), fully responsive via SVG viewBox scaling
+### Location Cards Reach Section
+- ReachSection replaced 3D globe with simple location cards grouped by country
+- 4 cards (Saudi Arabia, Kuwait, UAE, Germany) with flag emoji, country name, and city pins
+- MapPin icon + city name for each location, always visible, no interaction needed
+- Summary stat (٦ / 6 locations) displayed below the cards
+- Zero dependencies on WebGL, canvas, or map libraries — works perfectly on mobile
+- Fully responsive: 1 column mobile, 2 columns tablet, 4 columns desktop
 - Placed after ImpactSection on home page
 
 ### Members Page (/members)
