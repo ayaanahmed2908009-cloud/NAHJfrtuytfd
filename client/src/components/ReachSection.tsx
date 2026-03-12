@@ -12,6 +12,11 @@ interface LocationPoint {
   country: string;
 }
 
+interface GlobeMethods {
+  controls: () => { autoRotate: boolean; autoRotateSpeed: number; enableZoom: boolean };
+  pointOfView: (pov: { lat: number; lng: number; altitude: number }, ms: number) => void;
+}
+
 const coordinates = [
   { lat: 24.7136, lng: 46.6753 },
   { lat: 21.5433, lng: 39.1728 },
@@ -55,7 +60,7 @@ function StaticFallback({ count, label }: { count: string; label: string }) {
 }
 
 function GlobeView({ locationData, fallbackCount, fallbackLabel }: { locationData: { name: string; country: string }[]; fallbackCount: string; fallbackLabel: string }) {
-  const globeRef = useRef<{ controls: () => { autoRotate: boolean; autoRotateSpeed: number; enableZoom: boolean }; pointOfView: (pov: { lat: number; lng: number; altitude: number }, ms: number) => void } | null>(null);
+  const globeRef = useRef<Record<string, never>>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [globeSize, setGlobeSize] = useState({ width: 600, height: 600 });
   const [webglSupported, setWebglSupported] = useState(true);
@@ -95,12 +100,13 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: { locationDat
   }, [updateSize]);
 
   useEffect(() => {
-    if (globeRef.current && webglSupported) {
-      const controls = globeRef.current.controls();
+    const globe = globeRef.current as unknown as GlobeMethods | null;
+    if (globe && webglSupported) {
+      const controls = globe.controls();
       controls.autoRotate = true;
       controls.autoRotateSpeed = 0.8;
       controls.enableZoom = false;
-      globeRef.current.pointOfView({ lat: 26, lng: 44, altitude: 2.2 }, 0);
+      globe.pointOfView({ lat: 26, lng: 44, altitude: 2.2 }, 0);
     }
   }, [webglSupported]);
 
@@ -134,7 +140,7 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: { locationDat
     <div ref={containerRef} className="flex flex-col items-center" data-testid="globe-container">
       <Suspense fallback={<StaticFallback count={fallbackCount} label={fallbackLabel} />}>
         <GlobeLazy
-          ref={globeRef as React.MutableRefObject<null>}
+          ref={globeRef}
           width={globeSize.width}
           height={globeSize.height}
           backgroundColor="rgba(0,0,0,0)"
