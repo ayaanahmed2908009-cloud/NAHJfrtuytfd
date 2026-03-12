@@ -96,6 +96,21 @@ export const siteContent = {
       ],
     },
 
+    reach: {
+      title: "أين وصلت نهج",
+      subtitle: "نفخر بتواجدنا في عدة مناطق ودول لتمكين الشباب",
+      fallbackCount: "٦",
+      fallbackLabel: "مواقع حول العالم",
+      locations: [
+        { name: "الرياض", country: "السعودية" },
+        { name: "جدة", country: "السعودية" },
+        { name: "المنطقة الشرقية", country: "السعودية" },
+        { name: "الكويت", country: "الكويت" },
+        { name: "ألمانيا", country: "ألمانيا" },
+        { name: "الإمارات", country: "الإمارات" },
+      ],
+    },
+
     impact: {
       title: "أثرنا",
       subtitle: "أرقام تحكي قصة التمكين",
@@ -231,6 +246,21 @@ export const siteContent = {
             }
           ]
         },
+      ],
+    },
+
+    reach: {
+      title: "Where Nahj Has Reached",
+      subtitle: "Proudly present in multiple regions and countries to empower youth",
+      fallbackCount: "6",
+      fallbackLabel: "locations worldwide",
+      locations: [
+        { name: "Riyadh", country: "Saudi Arabia" },
+        { name: "Jeddah", country: "Saudi Arabia" },
+        { name: "Eastern Province", country: "Saudi Arabia" },
+        { name: "Kuwait", country: "Kuwait" },
+        { name: "Germany", country: "Germany" },
+        { name: "UAE", country: "UAE" },
       ],
     },
 

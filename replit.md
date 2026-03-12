@@ -4,7 +4,21 @@
 
 Nahj is a premium landing page for a youth nonprofit organization. The site provides information about structured youth programs across three programs: Volunteer Programs (community service), Experience Programs (professional opportunities), and Content Programs (inspiration through industry talks). The application follows an institutional, calm, modern design philosophy with a dark teal (#0a2a3a) background with muted gold (#D4A847) accents.
 
-## Recent Changes (Jan 2026)
+## Recent Changes (Mar 2026)
+
+### Interactive 3D Globe Reach Section
+- Added ReachSection with react-globe.gl showing 6 locations where Nahj operates
+- Locations: Riyadh, Jeddah, Eastern Province (Saudi Arabia), Kuwait, Germany, UAE
+- Interactive: mouse drag/touch to rotate, auto-rotation, animated arcs from Riyadh
+- Graceful fallback (error boundary + WebGL detection) for unsupported browsers
+- Placed after ImpactSection on home page
+
+### Members Page (/members)
+- Dedicated page at /members route with two tabs: مجلس الإدارة (Board) and الجمعية العمومية (General Assembly)
+- 14 members total (6 board, 8 general assembly) displayed as elegant list with Arabic numerals
+- White background, classic editorial design with gold accents
+- Header navigation updated to include "الأعضاء" link pointing to /members
+- Header handleNavClick updated to navigate home first when clicking hash links from non-home pages
 
 ### Programs Section Implementation (Nomakkin, Resala, Badir)
 - Integrated expandable Misk Foundation-style accordion programs directly on landing page
@@ -85,6 +99,10 @@ The application implements a strict design system defined in `design_guidelines.
 - React Hook Form for form state management
 - Zod for schema validation
 - drizzle-zod for generating Zod schemas from database tables
+
+### 3D Visualization
+- react-globe.gl for interactive 3D globe (Three.js-based)
+- Graceful fallback for environments without WebGL support
 
 ### Animation
 - Framer Motion for scroll animations and transitions

@@ -5,6 +5,7 @@ import { AboutSection } from "@/components/AboutSection";
 import { TracksSection } from "@/components/TracksSection";
 import { ImpactSection } from "@/components/ImpactSection";
 import { FounderSection } from "@/components/FounderSection";
+import { ReachSection } from "@/components/ReachSection";
 import { GetInvolvedSection } from "@/components/GetInvolvedSection";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/lib/language-context";
@@ -14,7 +15,7 @@ export default function Home() {
   const { isRTL } = useLanguage();
 
   useEffect(() => {
-    const sections = ["about", "tracks", "impact", "get-involved"];
+    const sections = ["about", "tracks", "impact", "reach", "get-involved"];
     
     const observer = new IntersectionObserver(
       (entries) => {
@@ -64,6 +65,8 @@ export default function Home() {
         <TracksSection />
         
         <ImpactSection />
+        
+        <ReachSection />
         
         <FounderSection />
         
