@@ -1,210 +1,153 @@
-import { Component, useEffect, useRef, useState, useCallback, lazy, Suspense } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
-import type { ReactNode } from "react";
+import { geoNaturalEarth1, geoPath } from "d3-geo";
+import { feature } from "topojson-client";
+import type { Topology, GeometryCollection } from "topojson-specification";
 
-const GlobeLazy = lazy(() => import("react-globe.gl"));
+const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
-interface LocationPoint {
-  lat: number;
-  lng: number;
+const VIEWBOX_W = 960;
+const VIEWBOX_H = 500;
+
+const coordinates: [number, number][] = [
+  [46.6753, 24.7136],  // Riyadh
+  [39.1728, 21.5433],  // Jeddah
+  [50.0888, 26.4207],  // Eastern Province
+  [47.9774, 29.3759],  // Kuwait City
+  [13.4050, 52.5200],  // Berlin
+  [55.2708, 25.2048],  // Dubai
+];
+
+// Label offset [dx, dy] per marker to avoid geographic overlap
+const labelOffsets: [number, number][] = [
+  [0, -14],    // Riyadh — above
+  [-12, -14],  // Jeddah — above-left
+  [12, -14],   // Eastern Province — above-right
+  [0, -14],    // Kuwait City — above
+  [0, -14],    // Berlin — above
+  [0, -14],    // Dubai — above
+];
+
+interface Location {
   name: string;
   country: string;
 }
 
-interface GlobeMethods {
-  controls: () => { autoRotate: boolean; autoRotateSpeed: number; enableZoom: boolean };
-  pointOfView: (pov: { lat: number; lng: number; altitude: number }, ms: number) => void;
+interface WorldAtlas extends Topology {
+  objects: {
+    countries: GeometryCollection;
+    land: GeometryCollection;
+  };
 }
 
-const coordinates = [
-  { lat: 24.7136, lng: 46.6753 },
-  { lat: 21.5433, lng: 39.1728 },
-  { lat: 26.4207, lng: 50.0888 },
-  { lat: 29.3759, lng: 47.9774 },
-  { lat: 52.5200, lng: 13.4050 },
-  { lat: 25.2048, lng: 55.2708 },
-];
+function WorldMap({ locations }: { locations: Location[] }) {
+  const [paths, setPaths] = useState<string[]>([]);
+  const [markerPositions, setMarkerPositions] = useState<{ x: number; y: number }[]>([]);
+  const svgRef = useRef<SVGSVGElement>(null);
 
-interface ErrorBoundaryProps {
-  children: ReactNode;
-  fallback: ReactNode;
-}
+  useEffect(() => {
+    const projection = geoNaturalEarth1()
+      .scale(153)
+      .translate([VIEWBOX_W / 2, VIEWBOX_H / 2]);
 
-class GlobeErrorBoundary extends Component<ErrorBoundaryProps, { hasError: boolean }> {
-  constructor(props: ErrorBoundaryProps) {
-    super(props);
-    this.state = { hasError: false };
-  }
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-  render() {
-    if (this.state.hasError) return this.props.fallback;
-    return this.props.children;
-  }
-}
+    const pathGen = geoPath(projection);
 
-function StaticFallback({ count, label }: { count: string; label: string }) {
-  return (
-    <div className="flex flex-col items-center justify-center py-12" data-testid="globe-fallback">
-      <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-white/10 bg-gradient-to-br from-[#0a2a3a] to-[#0d3548] flex items-center justify-center shadow-2xl">
-        <div className="absolute inset-4 rounded-full border border-dashed border-white/10" />
-        <div className="text-center">
-          <p className="text-[#D4A847] text-4xl font-bold mb-2">{count}</p>
-          <p className="text-white/50 text-sm">{label}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
+    fetch(GEO_URL)
+      .then((r) => r.json())
+      .then((topology: WorldAtlas) => {
+        const countries = feature(topology, topology.objects.countries);
+        const countryPaths: string[] = [];
+        if ("features" in countries) {
+          for (const f of countries.features) {
+            const d = pathGen(f);
+            if (d) countryPaths.push(d);
+          }
+        }
+        setPaths(countryPaths);
 
-function GlobeView({ locationData, fallbackCount, fallbackLabel }: { locationData: { name: string; country: string }[]; fallbackCount: string; fallbackLabel: string }) {
-  const globeRef = useRef<Record<string, never>>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [globeSize, setGlobeSize] = useState({ width: 600, height: 600 });
-  const [webglSupported, setWebglSupported] = useState(true);
-  const [tappedPoint, setTappedPoint] = useState<LocationPoint | null>(null);
+        const positions = coordinates.map(([lng, lat]) => {
+          const proj = projection([lng, lat]);
+          return proj ? { x: proj[0], y: proj[1] } : { x: 0, y: 0 };
+        });
+        setMarkerPositions(positions);
+      })
+      .catch(() => {});
+  }, []);
 
-  const pointsData: LocationPoint[] = locationData.map((loc, i) => ({
-    ...coordinates[i],
-    name: loc.name,
-    country: loc.country,
+  const points = locations.map((loc, i) => ({
+    ...loc,
+    pos: markerPositions[i] ?? { x: 0, y: 0 },
+    offset: labelOffsets[i] ?? [0, -14],
   }));
 
-  const updateSize = useCallback(() => {
-    if (containerRef.current) {
-      const w = containerRef.current.offsetWidth;
-      const isMobile = w < 640;
-      const size = isMobile ? Math.min(w - 32, 400) : Math.min(w * 0.7, 650);
-      setGlobeSize({ width: size, height: size });
-    }
-  }, []);
-
-  useEffect(() => {
-    try {
-      const canvas = document.createElement("canvas");
-      const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-      if (!gl) {
-        setWebglSupported(false);
-        return;
-      }
-    } catch {
-      setWebglSupported(false);
-      return;
-    }
-
-    updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, [updateSize]);
-
-  useEffect(() => {
-    const globe = globeRef.current as unknown as GlobeMethods | null;
-    if (globe && webglSupported) {
-      const controls = globe.controls();
-      controls.autoRotate = true;
-      controls.autoRotateSpeed = 0.8;
-      controls.enableZoom = false;
-      globe.pointOfView({ lat: 26, lng: 44, altitude: 2.2 }, 0);
-    }
-  }, [webglSupported]);
-
-  const handlePointClick = useCallback((point: object) => {
-    const p = point as LocationPoint;
-    setTappedPoint(prev => (prev?.name === p.name ? null : p));
-  }, []);
-
-  const buildTooltip = useCallback((d: object) => {
-    const point = d as LocationPoint;
-    return `
-      <div style="
-        background: rgba(10,42,58,0.95);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(212,168,71,0.4);
-        border-radius: 10px;
-        padding: 10px 16px;
-        font-family: Cairo, sans-serif;
-        text-align: center;
-        min-width: 100px;
-      ">
-        <div style="color: #D4A847; font-weight: 700; font-size: 15px; margin-bottom: 2px;">${point.name}</div>
-        <div style="color: rgba(255,255,255,0.5); font-size: 12px;">${point.country}</div>
-      </div>
-    `;
-  }, []);
-
-  if (!webglSupported) return <StaticFallback count={fallbackCount} label={fallbackLabel} />;
-
   return (
-    <div ref={containerRef} className="flex flex-col items-center" data-testid="globe-container">
-      <Suspense fallback={<StaticFallback count={fallbackCount} label={fallbackLabel} />}>
-        <GlobeLazy
-          ref={globeRef}
-          width={globeSize.width}
-          height={globeSize.height}
-          backgroundColor="rgba(0,0,0,0)"
-          globeImageUrl="//unpkg.com/three-globe/example/img/earth-dark.jpg"
-          atmosphereColor="#2BB9D6"
-          atmosphereAltitude={0.2}
-          pointsData={pointsData}
-          pointLat="lat"
-          pointLng="lng"
-          pointColor={() => "#D4A847"}
-          pointAltitude={0.06}
-          pointRadius={0.5}
-          pointLabel={buildTooltip}
-          onPointClick={handlePointClick}
+    <svg
+      ref={svgRef}
+      viewBox={`0 0 ${VIEWBOX_W} ${VIEWBOX_H}`}
+      style={{ width: "100%", height: "auto", display: "block" }}
+      data-testid="reach-map"
+    >
+      <rect width={VIEWBOX_W} height={VIEWBOX_H} fill="#071520" rx={12} />
+
+      {paths.map((d, i) => (
+        <path
+          key={i}
+          d={d}
+          fill="#0d2f42"
+          stroke="#1a4a62"
+          strokeWidth={0.5}
         />
-      </Suspense>
+      ))}
 
-      {tappedPoint && (
-        <div
-          className="mt-4 px-5 py-3 rounded-xl bg-[#0a2a3a]/95 border border-[#D4A847]/40 text-center"
-          data-testid="tapped-tooltip"
-        >
-          <p className="text-[#D4A847] font-bold text-base">{tappedPoint.name}</p>
-          <p className="text-white/50 text-xs">{tappedPoint.country}</p>
-        </div>
-      )}
-    </div>
+      {markerPositions.length > 0 &&
+        points.map(({ name, country, pos, offset }) => (
+          <g key={name} transform={`translate(${pos.x}, ${pos.y})`}>
+            <circle r={10} fill="#D4A847" opacity={0.15} />
+            <circle r={5} fill="#D4A847" stroke="#fff" strokeWidth={0.8} />
+            <text
+              x={offset[0]}
+              y={offset[1]}
+              textAnchor="middle"
+              fontFamily="Cairo, sans-serif"
+              fontSize={10}
+              fontWeight="700"
+              fill="#D4A847"
+            >
+              {name}
+            </text>
+            <text
+              x={offset[0]}
+              y={offset[1] + 10}
+              textAnchor="middle"
+              fontFamily="Cairo, sans-serif"
+              fontSize={7.5}
+              fill="rgba(255,255,255,0.45)"
+            >
+              {country}
+            </text>
+          </g>
+        ))}
+    </svg>
   );
-}
-
-function useInView(threshold = 0.1) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setInView(true); },
-      { threshold, rootMargin: "200px 0px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [threshold]);
-
-  return { ref, inView };
 }
 
 export function ReachSection() {
   const { content, isRTL } = useLanguage();
   const { reach } = content;
-  const { ref: sectionRef, inView } = useInView();
 
   return (
     <section
       id="reach"
-      ref={sectionRef}
       className="relative py-20 sm:py-28 lg:py-36 bg-[#060e14] overflow-hidden"
       dir={isRTL ? "rtl" : "ltr"}
       data-testid="reach-section"
     >
-      <div className="absolute inset-0 opacity-20"
+      <div
+        className="absolute inset-0 opacity-20"
         style={{
-          background: "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(43,185,214,0.15) 0%, transparent 70%)"
+          background:
+            "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(43,185,214,0.15) 0%, transparent 70%)",
         }}
       />
 
@@ -216,22 +159,25 @@ export function ReachSection() {
           transition={{ duration: 0.7 }}
           className="text-center mb-8 sm:mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4" data-testid="reach-title">
+          <h2
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4"
+            data-testid="reach-title"
+          >
             {reach.title}
           </h2>
           <div className="w-20 h-1 bg-[#D4A847] rounded-full mx-auto mb-6" />
-          <p className="text-white/40 text-lg max-w-xl mx-auto">
-            {reach.subtitle}
-          </p>
+          <p className="text-white/40 text-lg max-w-xl mx-auto">{reach.subtitle}</p>
         </motion.div>
 
-        <GlobeErrorBoundary fallback={<StaticFallback count={reach.fallbackCount} label={reach.fallbackLabel} />}>
-          {inView ? (
-            <GlobeView locationData={reach.locations} fallbackCount={reach.fallbackCount} fallbackLabel={reach.fallbackLabel} />
-          ) : (
-            <StaticFallback count={reach.fallbackCount} label={reach.fallbackLabel} />
-          )}
-        </GlobeErrorBoundary>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="rounded-2xl overflow-hidden border border-white/5"
+        >
+          <WorldMap locations={reach.locations} />
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
