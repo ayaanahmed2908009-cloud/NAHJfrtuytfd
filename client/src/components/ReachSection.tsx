@@ -1,187 +1,224 @@
-import { useState } from "react";
+import { Component, useEffect, useRef, useState, lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
+import type { ReactNode } from "react";
 
-const LOCATION_META = [
-  { flag: "🇸🇦", lat: "24°43'N", lng: "46°40'E", color: "#D4A847" },
-  { flag: "🇸🇦", lat: "21°33'N", lng: "39°10'E", color: "#D4A847" },
-  { flag: "🇸🇦", lat: "26°25'N", lng: "50°05'E", color: "#D4A847" },
-  { flag: "🇰🇼", lat: "29°22'N", lng: "47°58'E", color: "#2BB9D6" },
-  { flag: "🇩🇪", lat: "52°31'N", lng: "13°24'E", color: "#2BB9D6" },
-  { flag: "🇦🇪", lat: "25°12'N", lng: "55°16'E", color: "#2BB9D6" },
+const GlobeLazy = lazy(() => import("react-globe.gl"));
+
+interface LocationPoint {
+  lat: number;
+  lng: number;
+  name: string;
+  country: string;
+}
+
+interface GlobeMethods {
+  controls: () => {
+    autoRotate: boolean;
+    enableZoom: boolean;
+    minDistance: number;
+    maxDistance: number;
+  };
+  pointOfView: (pov: { lat: number; lng: number; altitude: number }, ms: number) => void;
+}
+
+const COORDINATES: [number, number][] = [
+  [24.7136, 46.6753],
+  [21.5433, 39.1728],
+  [26.4207, 50.0888],
+  [29.3759, 47.9774],
+  [52.5200, 13.4050],
+  [25.2048, 55.2708],
 ];
 
-interface Location { name: string; country: string }
+interface ErrorBoundaryProps { children: ReactNode; fallback: ReactNode }
 
-function RadarPulse({ color }: { color: string }) {
+class GlobeErrorBoundary extends Component<ErrorBoundaryProps, { hasError: boolean }> {
+  constructor(props: ErrorBoundaryProps) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() { return { hasError: true }; }
+  render() {
+    return this.state.hasError ? this.props.fallback : this.props.children;
+  }
+}
+
+function StaticFallback({ count, label }: { count: string; label: string }) {
   return (
-    <span className="relative flex h-3 w-3">
-      <span
-        className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60"
-        style={{ backgroundColor: color }}
-      />
-      <span
-        className="relative inline-flex rounded-full h-3 w-3"
-        style={{ backgroundColor: color }}
-      />
-    </span>
+    <div className="flex flex-col items-center justify-center py-16" data-testid="globe-fallback">
+      <div className="relative w-56 h-56 sm:w-72 sm:h-72 rounded-full border border-white/10 bg-gradient-to-br from-[#0a2a3a] to-[#0d3548] flex items-center justify-center shadow-2xl">
+        <div className="absolute inset-4 rounded-full border border-dashed border-white/10" />
+        <div className="text-center">
+          <p className="text-[#D4A847] text-5xl font-bold mb-2">{count}</p>
+          <p className="text-white/50 text-sm">{label}</p>
+        </div>
+      </div>
+    </div>
   );
 }
 
-function LocationCard({
-  loc,
-  meta,
-  index,
-  active,
-  onHover,
-}: {
-  loc: Location;
-  meta: (typeof LOCATION_META)[0];
-  index: number;
-  active: number | null;
-  onHover: (i: number | null) => void;
+function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
+  locationData: { name: string; country: string }[];
+  fallbackCount: string;
+  fallbackLabel: string;
 }) {
-  const isActive = active === index;
+  const globeRef = useRef<Record<string, never>>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  const [webgl, setWebgl] = useState(true);
+  const [size, setSize] = useState(600);
+
+  const pointsData: LocationPoint[] = locationData.map((loc, i) => ({
+    lat: COORDINATES[i][0],
+    lng: COORDINATES[i][1],
+    name: loc.name,
+    country: loc.country,
+  }));
+
+  // Only show floating HTML labels on larger screens where they fit
+  const showLabels = size >= 480;
+
+  useEffect(() => {
+    try {
+      const canvas = document.createElement("canvas");
+      const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+      if (!gl) { setWebgl(false); return; }
+    } catch { setWebgl(false); return; }
+
+    const update = () => {
+      if (!containerRef.current) return;
+      const w = containerRef.current.offsetWidth;
+      setSize(w < 640 ? Math.min(w, 380) : Math.min(w * 0.78, 680));
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    const globe = globeRef.current as unknown as GlobeMethods | null;
+    if (!globe) return;
+    const ctrl = globe.controls();
+    ctrl.autoRotate = false;
+    ctrl.enableZoom = false;
+    const d = 280;
+    ctrl.minDistance = d;
+    ctrl.maxDistance = d;
+    globe.pointOfView({ lat: 28, lng: 42, altitude: 1.6 }, 0);
+  }, [ready]);
+
+  if (!webgl) return <StaticFallback count={fallbackCount} label={fallbackLabel} />;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      onMouseEnter={() => onHover(index)}
-      onMouseLeave={() => onHover(null)}
-      onTouchStart={() => onHover(isActive ? null : index)}
-      className="relative group cursor-default"
-      data-testid={`reach-location-${index}`}
+    <div
+      ref={containerRef}
+      className="flex flex-col items-center"
+      style={{ overflow: "hidden" }}
+      data-testid="globe-container"
     >
-      <div
-        className="relative rounded-2xl border p-5 transition-all duration-300 overflow-hidden"
-        style={{
-          background: isActive
-            ? `linear-gradient(135deg, rgba(${meta.color === "#D4A847" ? "212,168,71" : "43,185,214"},0.08) 0%, rgba(10,42,58,0.6) 100%)`
-            : "rgba(255,255,255,0.02)",
-          borderColor: isActive ? meta.color + "55" : "rgba(255,255,255,0.07)",
-          boxShadow: isActive ? `0 0 32px ${meta.color}18` : "none",
-          transform: isActive ? "translateY(-3px)" : "translateY(0)",
-        }}
-      >
-        {/* subtle scan line on hover */}
-        {isActive && (
-          <motion.div
-            initial={{ top: "0%" }}
-            animate={{ top: "110%" }}
-            transition={{ duration: 0.8, ease: "linear" }}
-            className="absolute inset-x-0 h-px opacity-30 pointer-events-none z-10"
-            style={{ background: `linear-gradient(90deg, transparent, ${meta.color}, transparent)` }}
-          />
-        )}
-
-        <div className="flex items-start justify-between mb-4">
-          <span className="text-3xl">{meta.flag}</span>
-          <RadarPulse color={meta.color} />
-        </div>
-
-        <p className="text-white font-bold text-lg leading-tight mb-1">{loc.name}</p>
-        <p className="text-white/45 text-sm mb-4">{loc.country}</p>
-
-        <div className="flex items-center gap-2 flex-wrap">
-          <span
-            className="text-xs font-mono px-2 py-0.5 rounded"
-            style={{
-              color: meta.color,
-              background: meta.color + "15",
-            }}
-          >
-            {meta.lat}
-          </span>
-          <span
-            className="text-xs font-mono px-2 py-0.5 rounded"
-            style={{
-              color: meta.color,
-              background: meta.color + "15",
-            }}
-          >
-            {meta.lng}
-          </span>
-        </div>
-      </div>
-    </motion.div>
+      <Suspense fallback={<StaticFallback count={fallbackCount} label={fallbackLabel} />}>
+        <GlobeLazy
+          ref={globeRef as React.MutableRefObject<null>}
+          width={size}
+          height={size}
+          backgroundColor="rgba(0,0,0,0)"
+          globeImageUrl="//unpkg.com/three-globe/example/img/earth-dark.jpg"
+          atmosphereColor="#2BB9D6"
+          atmosphereAltitude={0.18}
+          onGlobeReady={() => setReady(true)}
+          pointsData={pointsData}
+          pointLat="lat"
+          pointLng="lng"
+          pointColor={() => "#D4A847"}
+          pointAltitude={0.04}
+          pointRadius={0.5}
+          pointLabel={(d: object) => {
+            const p = d as LocationPoint;
+            return `<div style="background:rgba(10,42,58,0.95);backdrop-filter:blur(8px);border:1px solid rgba(212,168,71,0.4);border-radius:10px;padding:8px 14px;font-family:Cairo,sans-serif;text-align:center;min-width:90px"><div style="color:#D4A847;font-weight:700;font-size:14px;margin-bottom:2px">${p.name}</div><div style="color:rgba(255,255,255,0.5);font-size:11px">${p.country}</div></div>`;
+          }}
+          onPointClick={(point: object) => {
+            const p = point as LocationPoint;
+            const globe = globeRef.current as unknown as GlobeMethods | null;
+            if (globe) globe.pointOfView({ lat: p.lat, lng: p.lng, altitude: 1.6 }, 600);
+          }}
+          {...(showLabels ? {
+            htmlElementsData: pointsData,
+            htmlLat: "lat",
+            htmlLng: "lng",
+            htmlAltitude: 0.07,
+            htmlElement: (d: object) => {
+              const p = d as LocationPoint;
+              const el = document.createElement("div");
+              el.style.cssText = "font-family:Cairo,sans-serif;text-align:center;pointer-events:none;transform:translate(-50%,-110%);white-space:nowrap;";
+              el.innerHTML = `<div style="color:#D4A847;font-weight:700;font-size:11px;text-shadow:0 1px 4px rgba(0,0,0,0.9),0 0 8px rgba(0,0,0,0.9)">${p.name}</div>`;
+              return el;
+            },
+          } : {})}
+        />
+      </Suspense>
+    </div>
   );
 }
 
 export function ReachSection() {
   const { content, isRTL } = useLanguage();
   const { reach } = content;
-  const [activeCard, setActiveCard] = useState<number | null>(null);
 
   return (
     <section
       id="reach"
-      className="relative py-20 sm:py-28 lg:py-32 bg-[#060e14] overflow-hidden"
+      className="relative py-20 sm:py-28 lg:py-36 bg-[#060e14] overflow-hidden"
       dir={isRTL ? "rtl" : "ltr"}
       data-testid="reach-section"
     >
-      {/* Background grid */}
-      <div
-        className="absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(43,185,214,1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(43,185,214,1) 1px, transparent 1px)
-          `,
-          backgroundSize: "60px 60px",
-        }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background: "radial-gradient(ellipse 70% 70% at 50% 50%, transparent 30%, #060e14 100%)"
-        }}
-      />
+      <div className="absolute inset-0 opacity-20" style={{
+        background: "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(43,185,214,0.15) 0%, transparent 70%)"
+      }} />
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="text-center mb-14"
+          className="text-center mb-8 sm:mb-12"
         >
-          <div className="inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full border border-[#D4A847]/20 bg-[#D4A847]/5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D4A847] animate-pulse" />
-            <span className="text-[#D4A847] text-xs font-mono tracking-widest uppercase">
-              {reach.fallbackCount} {reach.fallbackLabel}
-            </span>
-          </div>
-
-          <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4"
-            data-testid="reach-title"
-          >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4" data-testid="reach-title">
             {reach.title}
           </h2>
-          <div className="w-20 h-1 bg-[#D4A847] rounded-full mx-auto mb-5" />
+          <div className="w-20 h-1 bg-[#D4A847] rounded-full mx-auto mb-6" />
           <p className="text-white/40 text-lg max-w-xl mx-auto">{reach.subtitle}</p>
         </motion.div>
 
-        {/* Cards grid */}
-        <div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        <GlobeErrorBoundary fallback={<StaticFallback count={reach.fallbackCount} label={reach.fallbackLabel} />}>
+          <GlobeView
+            locationData={reach.locations}
+            fallbackCount={reach.fallbackCount}
+            fallbackLabel={reach.fallbackLabel}
+          />
+        </GlobeErrorBoundary>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="flex flex-wrap justify-center gap-3 mt-8 sm:mt-12"
           data-testid="reach-locations-list"
         >
           {reach.locations.map((loc, i) => (
-            <LocationCard
-              key={loc.name}
-              loc={loc}
-              meta={LOCATION_META[i]}
-              index={i}
-              active={activeCard}
-              onHover={setActiveCard}
-            />
+            <div
+              key={i}
+              className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/70 text-sm"
+              data-testid={`reach-location-${i}`}
+            >
+              <span className="w-2 h-2 rounded-full bg-[#D4A847]" />
+              {loc.name}
+            </div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
