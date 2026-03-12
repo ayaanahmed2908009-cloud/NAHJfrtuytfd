@@ -112,8 +112,8 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
     const scene = (globe as unknown as { scene?: () => { traverse: (fn: (obj: Record<string, unknown>) => void) => void } }).scene?.();
     if (scene) {
       scene.traverse((obj) => {
-        if (obj.isAmbientLight) (obj as { intensity: number }).intensity = 2.2;
-        if (obj.isDirectionalLight) (obj as { intensity: number }).intensity = 1.4;
+        if (obj.isAmbientLight) (obj as { intensity: number }).intensity = 0.8;
+        if (obj.isDirectionalLight) (obj as { intensity: number }).intensity = 0.6;
       });
     }
 
@@ -140,7 +140,7 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
           width={size}
           height={size}
           backgroundColor="rgba(0,0,0,0)"
-          globeImageUrl="//unpkg.com/three-globe/example/img/earth-dark.jpg"
+          globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
           atmosphereColor="#2BB9D6"
           atmosphereAltitude={0.18}
           onGlobeReady={() => setReady(true)}
