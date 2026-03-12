@@ -31,6 +31,13 @@ const COORDINATES: [number, number][] = [
   [25.2048, 55.2708],
 ];
 
+const COUNTRY_FLAGS: Record<string, string> = {
+  "السعودية": "🇸🇦", "Saudi Arabia": "🇸🇦",
+  "الكويت": "🇰🇼",   "Kuwait": "🇰🇼",
+  "ألمانيا": "🇩🇪",   "Germany": "🇩🇪",
+  "الإمارات": "🇦🇪",  "UAE": "🇦🇪",
+};
+
 interface ErrorBoundaryProps { children: ReactNode; fallback: ReactNode }
 
 class GlobeErrorBoundary extends Component<ErrorBoundaryProps, { hasError: boolean }> {
@@ -69,15 +76,15 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
   const [webgl, setWebgl] = useState(true);
   const [size, setSize] = useState(600);
 
+  const isMobile = size < 480;
+  const altitude = isMobile ? 1.1 : 1.6;
+
   const pointsData: LocationPoint[] = locationData.map((loc, i) => ({
     lat: COORDINATES[i][0],
     lng: COORDINATES[i][1],
     name: loc.name,
     country: loc.country,
   }));
-
-  // Only show floating HTML labels on larger screens where they fit
-  const showLabels = size >= 480;
 
   useEffect(() => {
     try {
@@ -103,11 +110,10 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
     const ctrl = globe.controls();
     ctrl.autoRotate = false;
     ctrl.enableZoom = false;
-    const d = 280;
-    ctrl.minDistance = d;
-    ctrl.maxDistance = d;
-    globe.pointOfView({ lat: 28, lng: 42, altitude: 1.6 }, 0);
-  }, [ready]);
+    ctrl.minDistance = 280;
+    ctrl.maxDistance = 280;
+    globe.pointOfView({ lat: 28, lng: 42, altitude }, 0);
+  }, [ready, altitude]);
 
   if (!webgl) return <StaticFallback count={fallbackCount} label={fallbackLabel} />;
 
@@ -124,26 +130,26 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
           width={size}
           height={size}
           backgroundColor="rgba(0,0,0,0)"
-          globeImageUrl="//unpkg.com/three-globe/example/img/earth-dark.jpg"
-          atmosphereColor="#2BB9D6"
-          atmosphereAltitude={0.18}
+          globeImageUrl="//unpkg.com/three-globe/example/img/earth-day.jpg"
+          atmosphereColor="#a8d4e8"
+          atmosphereAltitude={0.15}
           onGlobeReady={() => setReady(true)}
           pointsData={pointsData}
           pointLat="lat"
           pointLng="lng"
-          pointColor={() => "#D4A847"}
-          pointAltitude={0.04}
-          pointRadius={0.5}
+          pointColor={() => "#c0392b"}
+          pointAltitude={0.05}
+          pointRadius={0.55}
           pointLabel={(d: object) => {
             const p = d as LocationPoint;
-            return `<div style="background:rgba(10,42,58,0.95);backdrop-filter:blur(8px);border:1px solid rgba(212,168,71,0.4);border-radius:10px;padding:8px 14px;font-family:Cairo,sans-serif;text-align:center;min-width:90px"><div style="color:#D4A847;font-weight:700;font-size:14px;margin-bottom:2px">${p.name}</div><div style="color:rgba(255,255,255,0.5);font-size:11px">${p.country}</div></div>`;
+            return `<div style="background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border:1px solid rgba(192,57,43,0.3);border-radius:10px;padding:8px 14px;font-family:Cairo,sans-serif;text-align:center;min-width:90px;box-shadow:0 4px 16px rgba(0,0,0,0.15)"><div style="color:#c0392b;font-weight:700;font-size:14px;margin-bottom:2px">${p.name}</div><div style="color:rgba(0,0,0,0.45);font-size:11px">${p.country}</div></div>`;
           }}
           onPointClick={(point: object) => {
             const p = point as LocationPoint;
             const globe = globeRef.current as unknown as GlobeMethods | null;
-            if (globe) globe.pointOfView({ lat: p.lat, lng: p.lng, altitude: 1.6 }, 600);
+            if (globe) globe.pointOfView({ lat: p.lat, lng: p.lng, altitude }, 600);
           }}
-          {...(showLabels ? {
+          {...(!isMobile ? {
             htmlElementsData: pointsData,
             htmlLat: "lat",
             htmlLng: "lng",
@@ -152,13 +158,49 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
               const p = d as LocationPoint;
               const el = document.createElement("div");
               el.style.cssText = "font-family:Cairo,sans-serif;text-align:center;pointer-events:none;transform:translate(-50%,-110%);white-space:nowrap;";
-              el.innerHTML = `<div style="color:#D4A847;font-weight:700;font-size:11px;text-shadow:0 1px 4px rgba(0,0,0,0.9),0 0 8px rgba(0,0,0,0.9)">${p.name}</div>`;
+              el.innerHTML = `<div style="color:#1a1a1a;font-weight:700;font-size:11px;background:rgba(255,255,255,0.85);padding:2px 6px;border-radius:4px;text-shadow:none">${p.name}</div>`;
               return el;
             },
           } : {})}
         />
       </Suspense>
     </div>
+  );
+}
+
+function LocationMarkdownList({ locations }: { locations: { name: string; country: string }[] }) {
+  const grouped: Record<string, string[]> = {};
+  for (const loc of locations) {
+    if (!grouped[loc.country]) grouped[loc.country] = [];
+    grouped[loc.country].push(loc.name);
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: 0.4 }}
+      className="flex flex-wrap justify-center gap-x-12 gap-y-6 mt-10 sm:mt-14"
+      data-testid="reach-locations-list"
+    >
+      {Object.entries(grouped).map(([country, cities], gi) => (
+        <div key={country} className="text-start" data-testid={`reach-country-${gi}`}>
+          <p className="text-white/50 text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-1.5">
+            <span>{COUNTRY_FLAGS[country] ?? "🌍"}</span>
+            <span>{country}</span>
+          </p>
+          <ul className="space-y-1">
+            {cities.map((city) => (
+              <li key={city} className="flex items-center gap-2 text-white/80 text-sm" data-testid={`reach-location-${city}`}>
+                <span className="text-[#D4A847] font-bold text-xs">—</span>
+                {city}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </motion.div>
   );
 }
 
@@ -200,25 +242,7 @@ export function ReachSection() {
           />
         </GlobeErrorBoundary>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-wrap justify-center gap-3 mt-8 sm:mt-12"
-          data-testid="reach-locations-list"
-        >
-          {reach.locations.map((loc, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/70 text-sm"
-              data-testid={`reach-location-${i}`}
-            >
-              <span className="w-2 h-2 rounded-full bg-[#D4A847]" />
-              {loc.name}
-            </div>
-          ))}
-        </motion.div>
+        <LocationMarkdownList locations={reach.locations} />
       </div>
     </section>
   );
