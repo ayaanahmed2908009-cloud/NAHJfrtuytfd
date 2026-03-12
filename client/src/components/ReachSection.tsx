@@ -136,15 +136,25 @@ function GlobeView({ locationData, fallbackCount, fallbackLabel }: {
             const globe = globeRef.current as unknown as GlobeMethods | null;
             if (globe) globe.pointOfView({ lat: p.lat, lng: p.lng, altitude: 1.6 }, 600);
           }}
-          labelsData={pointsData}
-          labelLat="lat"
-          labelLng="lng"
-          labelText="name"
-          labelAltitude={0.06}
-          labelSize={1.2}
-          labelColor={() => "#D4A847"}
-          labelResolution={3}
-          labelDotRadius={0}
+          htmlElementsData={pointsData}
+          htmlLat="lat"
+          htmlLng="lng"
+          htmlAltitude={0.07}
+          htmlElement={(d: object) => {
+            const p = d as LocationPoint;
+            const el = document.createElement("div");
+            el.style.cssText = `
+              font-family: Cairo, sans-serif;
+              text-align: center;
+              pointer-events: none;
+              transform: translate(-50%, -100%);
+            `;
+            el.innerHTML = `
+              <div style="color:#D4A847;font-weight:700;font-size:12px;line-height:1.2;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,0.8)">${p.name}</div>
+              <div style="color:rgba(255,255,255,0.55);font-size:9px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,0.8)">${p.country}</div>
+            `;
+            return el;
+          }}
         />
       </Suspense>
     </div>
