@@ -107,7 +107,7 @@ export const siteContent = {
         { name: "المنطقة الشرقية", country: "السعودية" },
         { name: "الكويت", country: "الكويت" },
         { name: "برلين", country: "ألمانيا" },
-        { name: "دبي", country: "الإمارات" },
+        { name: "أبو ظبي", country: "الإمارات" },
       ],
     },
 
@@ -262,7 +262,7 @@ export const siteContent = {
         { name: "Eastern Province", country: "Saudi Arabia" },
         { name: "Kuwait City", country: "Kuwait" },
         { name: "Berlin", country: "Germany" },
-        { name: "Dubai", country: "UAE" },
+        { name: "Abu Dhabi", country: "UAE" },
       ],
     },
 

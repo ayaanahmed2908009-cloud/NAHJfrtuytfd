@@ -28,7 +28,7 @@ const COORDINATES: [number, number][] = [
   [26.4207, 50.0888],
   [29.3759, 47.9774],
   [52.5200, 13.4050],
-  [25.2048, 55.2708],
+  [24.4539, 54.3773],
 ];
 
 const COUNTRY_FLAGS: Record<string, string> = {
