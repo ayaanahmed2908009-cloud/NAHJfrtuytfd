@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
-import { Users, Clock, Compass } from "lucide-react";
+import { Users, Clock, Compass, Briefcase, BookOpen } from "lucide-react";
 
 import sectionBg from "@assets/IMG_6100_1768312217786.jpg";
 
@@ -8,7 +8,7 @@ export function ImpactSection() {
   const { content, isRTL } = useLanguage();
   const { impact } = content;
 
-  const icons = [Users, Clock, Compass];
+  const icons = [Users, Clock, Compass, Briefcase, BookOpen];
 
   return (
     <section 

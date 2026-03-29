@@ -118,6 +118,8 @@ export const siteContent = {
         { value: "10,000+", label: "طالب وطالبة", description: "استفادوا من برامج نهج خلال آخر سنتين" },
         { value: "30,000+", label: "ساعة", description: "من التوعية والإرشاد المهني" },
         { value: "25+", label: "مسار مهني", description: "تغطية عبر مختلف برامج نهج" },
+        { value: "40+", label: "شركة شريكة", description: "من أفضل الشركات المحلية والعالمية" },
+        { value: "70+", label: "مدرسة وجامعة", description: "في جميع أنحاء المملكة والمنطقة" },
       ],
     },
 
@@ -271,6 +273,8 @@ export const siteContent = {
         { value: "10,000+", label: "Students", description: "benefited from Nahj programs in the last two years" },
         { value: "30,000+", label: "Hours", description: "of career awareness and guidance" },
         { value: "25+", label: "Career Paths", description: "covered across various Nahj programs" },
+        { value: "40+", label: "Partner Companies", description: "from top local and international organizations" },
+        { value: "70+", label: "Schools & Universities", description: "across the Kingdom and the region" },
       ],
     },
 
