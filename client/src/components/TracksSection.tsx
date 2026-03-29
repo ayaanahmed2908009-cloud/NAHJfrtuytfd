@@ -248,7 +248,7 @@ export function TracksSection() {
                                   data-testid={`program-cta-${program.id}`}
                                 >
                                   <span className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                                    {language === 'ar' ? 'سجّل الآن' : 'Register Now'}
+                                    {language === 'ar' ? 'انضم إلينا' : 'Join Us'}
                                     <ArrowIcon className="w-3.5 h-3.5" />
                                   </span>
                                 </Button>
