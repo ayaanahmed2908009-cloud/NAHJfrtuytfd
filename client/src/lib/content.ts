@@ -146,6 +146,7 @@ export const siteContent = {
         { label: "البرامج", href: "#tracks" },
         { label: "الأثر", href: "#impact" },
         { label: "تواصل معنا", href: "#get-involved" },
+        { label: "الرخص", href: "" },
       ],
       contact: {
         email: "info@nahj.org.sa",
@@ -302,6 +303,7 @@ export const siteContent = {
         { label: "Programs", href: "#tracks" },
         { label: "Impact", href: "#impact" },
         { label: "Contact", href: "#get-involved" },
+        { label: "Licences", href: "" },
       ],
       contact: {
         email: "info@nahj.org.sa",
