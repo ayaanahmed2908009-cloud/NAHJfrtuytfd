@@ -128,7 +128,7 @@ export const siteContent = {
       title: "انضم إلينا",
       subtitle: "ابدأ رحلتك اليوم وسجّل كمستكشف في نهج، بخطوات بسيطة ومعلومات أساسية، لتكون جزءًا من رحلة اكتشافك لذاتك ومسارك المهني.",
       quote: "نهج… حيث يلتقي مسارك بالهدف.",
-      cta: "انضم إلينا",
+      cta: "كن عضوًا",
       formFields: {
         name: { label: "الاسم الكامل", placeholder: "أدخل اسمك" },
         email: { label: "البريد الإلكتروني", placeholder: "example@email.com" },
@@ -285,7 +285,7 @@ export const siteContent = {
       title: "Join Us",
       subtitle: "Start your journey today and register as an explorer at Nahj. With simple steps and basic information, become part of the journey to discover yourself and your career path.",
       quote: "Nahj... where your path meets your purpose.",
-      cta: "Join Us",
+      cta: "Become a Member",
       formFields: {
         name: { label: "Full Name", placeholder: "Enter your name" },
         email: { label: "Email Address", placeholder: "you@example.com" },
