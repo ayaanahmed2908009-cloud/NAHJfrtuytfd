@@ -35,3 +35,26 @@ export const insertContactSchema = createInsertSchema(contacts).pick({
 
 export type InsertContact = z.infer<typeof insertContactSchema>;
 export type Contact = typeof contacts.$inferSelect;
+
+export const publications = pgTable("publications", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  titleAr: text("title_ar").notNull(),
+  titleEn: text("title_en").notNull(),
+  descriptionAr: text("description_ar"),
+  descriptionEn: text("description_en"),
+  date: text("date").notNull(),
+  link: text("link").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertPublicationSchema = createInsertSchema(publications).pick({
+  titleAr: true,
+  titleEn: true,
+  descriptionAr: true,
+  descriptionEn: true,
+  date: true,
+  link: true,
+});
+
+export type InsertPublication = z.infer<typeof insertPublicationSchema>;
+export type Publication = typeof publications.$inferSelect;

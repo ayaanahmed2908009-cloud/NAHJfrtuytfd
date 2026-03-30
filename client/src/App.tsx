@@ -7,6 +7,7 @@ import { LanguageProvider } from "@/lib/language-context";
 import Home from "@/pages/Home";
 import Members from "@/pages/Members";
 import Publications from "@/pages/Publications";
+import Admin from "@/pages/Admin";
 
 function Router() {
   return (
@@ -14,6 +15,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/members" component={Members} />
       <Route path="/publications" component={Publications} />
+      <Route path="/admin" component={Admin} />
       <Route path="/:rest*">
         <Redirect to="/" />
       </Route>

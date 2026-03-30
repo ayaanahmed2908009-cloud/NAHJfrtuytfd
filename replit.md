@@ -4,6 +4,19 @@
 
 Nahj is a premium landing page for a youth nonprofit organization. The site provides information about structured youth programs across three programs: Volunteer Programs (community service), Experience Programs (professional opportunities), and Content Programs (inspiration through industry talks). The application follows an institutional, calm, modern design philosophy with a dark teal (#0a2a3a) background with muted gold (#D4A847) accents.
 
+## Admin Dashboard (/admin)
+- Password-protected admin page at `/admin` route
+- Default password: `nahj-admin-2024` (override with `ADMIN_PASSWORD` environment variable)
+- Two tabs: Publications management and Form Registrations viewer
+- Publications tab: Add new publications (title AR/EN, description AR/EN, date, URL) and delete existing ones
+- Contacts tab: View all form registrations from the Get Involved section in a table
+- Admin API endpoints protected with `x-admin-password` header:
+  - `GET /api/publications` — public, loads publications on the publications page
+  - `POST /api/admin/publications` — create publication (admin)
+  - `DELETE /api/admin/publications/:id` — delete publication (admin)
+  - `GET /api/admin/contacts` — view form submissions (admin)
+- Publications page (`/publications`) now loads dynamically from the database
+
 ## Recent Changes (Mar 2026)
 
 ### Location Cards Reach Section
