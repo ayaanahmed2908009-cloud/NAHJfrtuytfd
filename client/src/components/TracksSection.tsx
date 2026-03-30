@@ -217,7 +217,7 @@ export function TracksSection() {
                                 </div>
                               </div>
 
-                              <p className="text-white/65 text-sm sm:text-base leading-relaxed mb-3">
+                              <p className="text-white/65 text-base sm:text-lg leading-relaxed mb-3">
                                 {program.description}
                               </p>
 
@@ -232,7 +232,7 @@ export function TracksSection() {
                                       className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}
                                     >
                                       <span className="w-1.5 h-1.5 rounded-full bg-[#D4A847]/60 flex-shrink-0" />
-                                      <span className="text-white/60 text-xs sm:text-sm leading-snug">
+                                      <span className="text-white/60 text-sm sm:text-base leading-snug">
                                         {achievement}
                                       </span>
                                     </li>
@@ -270,7 +270,7 @@ export function TracksSection() {
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.12, ease: EASE_OUT } }}
                       transition={{ duration: 0.25, ease: EASE }}
-                      whileHover={{ scale: 1.12, y: -2 }}
+                      whileHover={{ scale: 1.12, y: -2, rotate: 15 }}
                       className={`absolute bottom-8 sm:bottom-12 lg:bottom-16 ${isRTL ? 'left-8 sm:left-10 lg:left-16' : 'right-8 sm:right-10 lg:right-16'}`}
                       data-testid={`track-toggle-${track.id}`}
                     >

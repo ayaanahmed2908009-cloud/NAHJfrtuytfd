@@ -9,7 +9,7 @@ function requireAdmin(req: Request, res: Response, next: NextFunction) {
   if (!ADMIN_PASSWORD) {
     return res.status(503).json({ error: "Admin access not configured" });
   }
-  const password = req.headers["x-admin-password"] || req.query.adminPassword;
+  const password = req.headers["x-admin-password"];
   if (password !== ADMIN_PASSWORD) {
     return res.status(401).json({ error: "Unauthorized" });
   }
