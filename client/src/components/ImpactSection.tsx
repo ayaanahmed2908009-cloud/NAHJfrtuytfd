@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { Users, Clock, Compass, Briefcase, BookOpen } from "lucide-react";
 
-import sectionBg from "@assets/Screenshot_1447-10-11_at_3.44.57_pm_1774874770473.png";
+import sectionBg from "@assets/IMG_6100_1768312217786.jpg";
 
 export function ImpactSection() {
   const { content, isRTL } = useLanguage();
