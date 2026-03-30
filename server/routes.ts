@@ -3,9 +3,12 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactSchema, insertPublicationSchema } from "@shared/schema";
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "nahj-admin-2024";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 function requireAdmin(req: Request, res: Response, next: NextFunction) {
+  if (!ADMIN_PASSWORD) {
+    return res.status(503).json({ error: "Admin access not configured" });
+  }
   const password = req.headers["x-admin-password"] || req.query.adminPassword;
   if (password !== ADMIN_PASSWORD) {
     return res.status(401).json({ error: "Unauthorized" });
