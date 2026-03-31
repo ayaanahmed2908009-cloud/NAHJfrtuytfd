@@ -1,4 +1,5 @@
 import { Switch, Route, Redirect } from "wouter";
+import { motion, useReducedMotion } from "framer-motion";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -9,17 +10,52 @@ import Members from "@/pages/Members";
 import Publications from "@/pages/Publications";
 import Admin from "@/pages/Admin";
 
-function Router() {
+function AnimatedRoutes() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const pageTransition = shouldReduceMotion
+    ? { duration: 0.01 }
+    : { type: "spring" as const, stiffness: 80, damping: 20, mass: 0.9 };
+
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/members" component={Members} />
-      <Route path="/publications" component={Publications} />
-      <Route path="/admin" component={Admin} />
-      <Route path="/:rest*">
-        <Redirect to="/" />
-      </Route>
-    </Switch>
+    <>
+      <Switch>
+        <Route path="/">
+          <motion.div
+            key="home"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={pageTransition}
+          >
+            <Home />
+          </motion.div>
+        </Route>
+        <Route path="/members">
+          <motion.div
+            key="members"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={pageTransition}
+          >
+            <Members />
+          </motion.div>
+        </Route>
+        <Route path="/publications">
+          <motion.div
+            key="publications"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={pageTransition}
+          >
+            <Publications />
+          </motion.div>
+        </Route>
+        <Route path="/admin" component={Admin} />
+        <Route path="/:rest*">
+          <Redirect to="/" />
+        </Route>
+      </Switch>
+    </>
   );
 }
 
@@ -29,7 +65,7 @@ function App() {
       <TooltipProvider>
         <LanguageProvider>
           <Toaster />
-          <Router />
+          <AnimatedRoutes />
         </LanguageProvider>
       </TooltipProvider>
     </QueryClientProvider>

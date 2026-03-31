@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -8,6 +8,29 @@ import { Search, MapPin, Clock, Building } from "lucide-react";
 import { siteContent } from "@/lib/content";
 import { SectionHeader } from "./SectionHeader";
 
+const SPRING = { type: "spring" as const, stiffness: 90, damping: 20, mass: 0.8 };
+const CARD_SPRING = { type: "spring" as const, stiffness: 100, damping: 18, mass: 0.7 };
+
+const resultsContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const resultCardVariants = {
+  hidden: { opacity: 0, x: -24, scale: 0.97 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    transition: CARD_SPRING,
+  },
+};
+
 export function OpportunityMatcher() {
   const { opportunityMatcher } = siteContent;
   const [interest, setInterest] = useState("");
@@ -15,10 +38,11 @@ export function OpportunityMatcher() {
   const [location, setLocation] = useState("");
   const [showResults, setShowResults] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const handleSearch = () => {
     if (!interest || !availability || !location) return;
-    
+
     setIsSearching(true);
     setTimeout(() => {
       setIsSearching(false);
@@ -29,15 +53,15 @@ export function OpportunityMatcher() {
   const canSearch = interest && availability && location;
 
   return (
-    <section 
-      id="matcher" 
+    <section
+      id="matcher"
       className="py-20 md:py-28 px-4 sm:px-6 lg:px-8"
       data-testid="matcher-section"
     >
       <div className="max-w-4xl mx-auto">
-        <SectionHeader 
-          title={opportunityMatcher.title} 
-          subtitle={opportunityMatcher.subtitle} 
+        <SectionHeader
+          title={opportunityMatcher.title}
+          subtitle={opportunityMatcher.subtitle}
         />
 
         <Card className="mb-8">
@@ -99,7 +123,7 @@ export function OpportunityMatcher() {
             </div>
 
             <div className="flex justify-center">
-              <Button 
+              <Button
                 onClick={handleSearch}
                 disabled={!canSearch || isSearching}
                 className="min-w-[180px]"
@@ -121,22 +145,23 @@ export function OpportunityMatcher() {
           </CardContent>
         </Card>
 
-        <AnimatePresence>
+        <AnimatePresence mode="wait">
           {showResults && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              key="results"
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -16 }}
+              transition={shouldReduceMotion ? { duration: 0.01 } : SPRING}
             >
               <div className="text-center mb-6" data-testid="matcher-results">
-                <h3 
+                <h3
                   className="text-xl font-semibold text-foreground mb-2"
                   data-testid="matcher-results-title"
                 >
                   Matched Opportunities
                 </h3>
-                <p 
+                <p
                   className="text-sm text-muted-foreground"
                   data-testid="matcher-results-disclaimer"
                 >
@@ -144,27 +169,40 @@ export function OpportunityMatcher() {
                 </p>
               </div>
 
-              <div className="grid gap-4">
+              <motion.div
+                className="grid gap-4"
+                variants={shouldReduceMotion ? undefined : resultsContainerVariants}
+                initial={shouldReduceMotion ? undefined : "hidden"}
+                animate={shouldReduceMotion ? undefined : "visible"}
+              >
                 {opportunityMatcher.results.map((result, index) => (
                   <motion.div
                     key={result.title}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.1 }}
+                    variants={shouldReduceMotion ? undefined : resultCardVariants}
+                    whileHover={
+                      !shouldReduceMotion
+                        ? {
+                            y: -3,
+                            scale: 1.01,
+                            boxShadow: "0 12px 32px -8px rgba(0,0,0,0.1)",
+                            transition: { type: "spring", stiffness: 300, damping: 22 },
+                          }
+                        : undefined
+                    }
                   >
                     <Card className="hover-elevate" data-testid={`matcher-result-card-${index}`}>
                       <CardContent className="p-5">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-2">
-                              <h4 
+                              <h4
                                 className="font-semibold text-foreground"
                                 data-testid={`matcher-result-title-${index}`}
                               >
                                 {result.title}
                               </h4>
-                              <Badge 
-                                variant="secondary" 
+                              <Badge
+                                variant="secondary"
                                 className="bg-primary/10 text-primary border-0"
                                 data-testid={`matcher-result-match-${index}`}
                               >
@@ -194,7 +232,7 @@ export function OpportunityMatcher() {
                     </Card>
                   </motion.div>
                 ))}
-              </div>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>

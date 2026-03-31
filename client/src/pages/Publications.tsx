@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -7,8 +7,11 @@ import { useLanguage } from "@/lib/language-context";
 import { ExternalLink } from "lucide-react";
 import type { Publication } from "@shared/schema";
 
+const SPRING = { type: "spring" as const, stiffness: 85, damping: 18, mass: 0.9 };
+
 export default function Publications() {
   const { isRTL, language } = useLanguage();
+  const shouldReduceMotion = useReducedMotion();
 
   const { data: publications = [], isLoading } = useQuery<Publication[]>({
     queryKey: ["/api/publications"],
@@ -19,17 +22,26 @@ export default function Publications() {
   }, []);
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.1 },
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.05,
+      },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+    hidden: { opacity: 0, y: 32, scale: 0.97 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: SPRING,
+    },
   };
+
+  const heroSpring = { ...SPRING, stiffness: 90 };
 
   return (
     <div className="min-h-screen bg-white" dir={isRTL ? "rtl" : "ltr"} data-testid="publications-page">
@@ -55,7 +67,7 @@ export default function Publications() {
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={shouldReduceMotion ? { duration: 0.01 } : { ...heroSpring, delay: 0 }}
               className="text-sm font-semibold text-[#D4A847] mb-6 uppercase tracking-widest"
               data-testid="publications-kicker"
             >
@@ -63,9 +75,9 @@ export default function Publications() {
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
+              transition={shouldReduceMotion ? { duration: 0.01 } : { ...heroSpring, delay: 0.08 }}
               className="text-5xl md:text-6xl font-bold text-black mb-6 leading-tight"
               data-testid="publications-title"
             >
@@ -75,7 +87,7 @@ export default function Publications() {
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
+              transition={shouldReduceMotion ? { duration: 0.01 } : { ...heroSpring, delay: 0.16 }}
               className="text-xl text-black/60 max-w-3xl mx-auto"
               data-testid="publications-subtitle"
             >
@@ -108,16 +120,27 @@ export default function Publications() {
               </div>
             ) : (
               <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
+                variants={shouldReduceMotion ? undefined : containerVariants}
+                initial={shouldReduceMotion ? undefined : "hidden"}
+                animate={shouldReduceMotion ? undefined : "visible"}
                 className="grid gap-8"
               >
                 {publications.map((pub) => (
                   <motion.article
                     key={pub.id}
-                    variants={itemVariants}
-                    className="group p-8 border border-black/10 rounded-lg hover:border-[#D4A847] transition-all duration-300 hover:shadow-lg"
+                    variants={shouldReduceMotion ? undefined : itemVariants}
+                    whileHover={
+                      !shouldReduceMotion
+                        ? {
+                            y: -4,
+                            scale: 1.01,
+                            boxShadow: "0 16px 40px -12px rgba(0,0,0,0.12)",
+                            transition: { type: "spring", stiffness: 280, damping: 22 },
+                          }
+                        : undefined
+                    }
+                    whileTap={!shouldReduceMotion ? { scale: 0.99, y: -1 } : undefined}
+                    className="group p-8 border border-black/10 rounded-lg hover:border-[#D4A847] transition-colors duration-300"
                     data-testid={`publication-card-${pub.id}`}
                   >
                     <div className="flex items-start gap-6">
