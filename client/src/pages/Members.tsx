@@ -2,25 +2,26 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { useLanguage } from "@/lib/language-context";
 
 const boardMembers = [
-  { name: "عثمان ناصر عبدالحميد المعمر", role: "رئيس المجلس" },
-  { name: "راكان بدر صقر العتيبي", role: "نائب رئيس مجلس الإدارة" },
-  { name: "لولو طارق عبدالرحمن القرعاوي", role: "" },
-  { name: "ساره فهد عيسى المشاري", role: "" },
-  { name: "سديم محمد بن حسن الهزاني", role: "" },
-  { name: "لمى نبيل محمد القاضي", role: "" },
+  { nameAr: "عثمان ناصر عبدالحميد المعمر", nameEn: "Othman Nasser Al-Muammar", roleAr: "رئيس المجلس", roleEn: "Board Chairman" },
+  { nameAr: "راكان بدر صقر العتيبي", nameEn: "Rakan Badr Al-Otaibi", roleAr: "نائب رئيس مجلس الإدارة", roleEn: "Vice Chairman" },
+  { nameAr: "لولو طارق عبدالرحمن القرعاوي", nameEn: "Lulu Tariq Al-Qur'awi", roleAr: "", roleEn: "" },
+  { nameAr: "ساره فهد عيسى المشاري", nameEn: "Sara Fahad Al-Mashari", roleAr: "", roleEn: "" },
+  { nameAr: "سديم محمد بن حسن الهزاني", nameEn: "Sudaim Mohammed Al-Hazani", roleAr: "", roleEn: "" },
+  { nameAr: "لمى نبيل محمد القاضي", nameEn: "Lama Nabil Al-Qadi", roleAr: "", roleEn: "" },
 ];
 
 const generalMembers = [
-  { name: "ماجد إبراهيم محمد الدبيكل", role: "" },
-  { name: "بدر صقر مسعود العتيبي", role: "" },
-  { name: "عبدالله عبدالرحمن صالح جبدل", role: "" },
-  { name: "رزان رفيق علي البنوي", role: "" },
-  { name: "نوف عبدالرحمن ناصر الربيعه", role: "" },
-  { name: "عبدالرحمن علي بن صالح الغامدي", role: "" },
-  { name: "تركي عبدالرحمن احمد السجان", role: "" },
-  { name: "طوبي اوزلم تونجاي خليل تركلي", role: "" },
+  { nameAr: "ماجد إبراهيم محمد الدبيكل", nameEn: "Majed Ibrahim Al-Dubaikil", roleAr: "", roleEn: "" },
+  { nameAr: "بدر صقر مسعود العتيبي", nameEn: "Badr Saqr Al-Otaibi", roleAr: "", roleEn: "" },
+  { nameAr: "عبدالله عبدالرحمن صالح جبدل", nameEn: "Abdullah Abdulrahman Jabdal", roleAr: "", roleEn: "" },
+  { nameAr: "رزان رفيق علي البنوي", nameEn: "Razan Rafiq Al-Banawi", roleAr: "", roleEn: "" },
+  { nameAr: "نوف عبدالرحمن ناصر الربيعه", nameEn: "Nouf Abdulrahman Al-Rubaie", roleAr: "", roleEn: "" },
+  { nameAr: "عبدالرحمن علي بن صالح الغامدي", nameEn: "Abdulrahman Ali Al-Ghamdi", roleAr: "", roleEn: "" },
+  { nameAr: "تركي عبدالرحمن احمد السجان", nameEn: "Turki Abdulrahman Al-Sajjan", roleAr: "", roleEn: "" },
+  { nameAr: "طوبي اوزلم تونجاي خليل تركلي", nameEn: "Tobi Özlem Tuncay Khalil Turkeli", roleAr: "", roleEn: "" },
 ];
 
 function toArabicNumeral(n: number): string {
@@ -29,41 +30,21 @@ function toArabicNumeral(n: number): string {
 
 const containerVariants = {
   hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.055,
-      delayChildren: 0.02,
-    },
-  },
-  exit: {
-    transition: {
-      staggerChildren: 0.03,
-      staggerDirection: -1,
-    },
-  },
+  visible: { transition: { staggerChildren: 0.055, delayChildren: 0.02 } },
+  exit: { transition: { staggerChildren: 0.03, staggerDirection: -1 as const } },
 };
 
 const rowVariants = {
   hidden: { opacity: 0, x: 24, scale: 0.98 },
   visible: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-    transition: {
-      type: "spring" as const,
-      stiffness: 90,
-      damping: 18,
-      mass: 0.8,
-    },
+    opacity: 1, x: 0, scale: 1,
+    transition: { type: "spring" as const, stiffness: 90, damping: 18, mass: 0.8 },
   },
-  exit: {
-    opacity: 0,
-    x: -12,
-    transition: { duration: 0.18 },
-  },
+  exit: { opacity: 0, x: -12, transition: { duration: 0.18 } },
 };
 
 export default function Members() {
+  const { language, isRTL } = useLanguage();
   const [activeTab, setActiveTab] = useState<"board" | "general">("board");
   const [direction, setDirection] = useState(1);
   const members = activeTab === "board" ? boardMembers : generalMembers;
@@ -79,10 +60,23 @@ export default function Members() {
   };
 
   const springEntry = { type: "spring" as const, stiffness: 90, damping: 18, mass: 0.8 };
-  const transition = shouldReduceMotion ? { duration: 0.01 } : springEntry;
+
+  const t = {
+    kicker: language === "ar" ? "— نهج —" : "— Nahj —",
+    title: language === "ar" ? "أعضاء الجمعية" : "Association Members",
+    subtitle: language === "ar"
+      ? "القائمون على تحقيق رسالة نهج وصون قيمها"
+      : "Those who uphold Nahj's mission and values",
+    board: language === "ar" ? "مجلس الإدارة" : "Board of Directors",
+    general: language === "ar" ? "الجمعية العمومية" : "General Assembly",
+    memberCount: (n: number) =>
+      language === "ar"
+        ? `${toArabicNumeral(n)} عضو`
+        : `${n} member${n !== 1 ? "s" : ""}`,
+  };
 
   return (
-    <div className="min-h-screen bg-white" dir="rtl" data-testid="members-page">
+    <div className="min-h-screen bg-white" dir={isRTL ? "rtl" : "ltr"} data-testid="members-page">
       <Header />
 
       <main>
@@ -108,15 +102,16 @@ export default function Members() {
               transition={shouldReduceMotion ? { duration: 0.01 } : { ...springEntry, delay: 0 }}
               className="text-[#D4A847] text-sm tracking-[0.3em] uppercase font-medium mb-6"
             >
-              — نهج —
+              {t.kicker}
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={shouldReduceMotion ? { duration: 0.01 } : { ...springEntry, delay: 0.08 }}
               className="text-5xl sm:text-6xl md:text-7xl font-bold text-[#0a2a3a] mb-6 leading-[1.2]"
+              data-testid="members-title"
             >
-              أعضاء الجمعية
+              {t.title}
             </motion.h1>
             <motion.div
               initial={{ scaleX: 0 }}
@@ -133,8 +128,9 @@ export default function Members() {
               animate={{ opacity: 1 }}
               transition={shouldReduceMotion ? { duration: 0.01 } : { ...springEntry, delay: 0.28 }}
               className="text-[#0a2a3a]/40 text-lg"
+              data-testid="members-subtitle"
             >
-              القائمون على تحقيق رسالة نهج وصون قيمها
+              {t.subtitle}
             </motion.p>
           </div>
         </section>
@@ -149,11 +145,11 @@ export default function Members() {
             <button
               onClick={() => handleTabChange("board")}
               data-testid="tab-board"
-              className={`relative pb-4 px-2 ml-10 text-base font-semibold transition-colors duration-300 ${
+              className={`relative pb-4 px-2 ${isRTL ? 'ml-10' : 'mr-10'} text-base font-semibold transition-colors duration-300 ${
                 activeTab === "board" ? "text-[#D4A847]" : "text-[#0a2a3a]/30 hover:text-[#0a2a3a]/60"
               }`}
             >
-              مجلس الإدارة
+              {t.board}
               {activeTab === "board" && (
                 <motion.span
                   layoutId="tab-indicator"
@@ -169,7 +165,7 @@ export default function Members() {
                 activeTab === "general" ? "text-[#D4A847]" : "text-[#0a2a3a]/30 hover:text-[#0a2a3a]/60"
               }`}
             >
-              الجمعية العمومية
+              {t.general}
               {activeTab === "general" && (
                 <motion.span
                   layoutId="tab-indicator"
@@ -197,21 +193,23 @@ export default function Members() {
               >
                 {members.map((member, index) => (
                   <motion.div
-                    key={member.name}
+                    key={member.nameAr}
                     variants={shouldReduceMotion ? undefined : rowVariants}
                     data-testid={`member-row-${index}`}
                     className="group flex items-center justify-between py-7 border-b border-[#0a2a3a]/[0.07] hover:border-[#D4A847]/40 transition-all duration-500 cursor-default"
                   >
-                    <div className="flex items-center gap-8">
+                    <div className={`flex items-center gap-8 ${isRTL ? '' : 'flex-row'}`}>
                       <span className="text-[#D4A847]/50 text-sm font-mono w-8 text-left select-none group-hover:text-[#D4A847] transition-colors duration-300">
-                        {toArabicNumeral(index + 1)}
+                        {isRTL ? toArabicNumeral(index + 1) : index + 1}
                       </span>
                       <div>
                         <p className="text-[#0a2a3a]/70 text-xl font-medium group-hover:text-[#0a2a3a] transition-colors duration-300 leading-snug">
-                          {member.name}
+                          {language === "ar" ? member.nameAr : member.nameEn}
                         </p>
-                        {member.role && (
-                          <p className="text-[#D4A847] text-sm mt-1">{member.role}</p>
+                        {(language === "ar" ? member.roleAr : member.roleEn) && (
+                          <p className="text-[#D4A847] text-sm mt-1">
+                            {language === "ar" ? member.roleAr : member.roleEn}
+                          </p>
                         )}
                       </div>
                     </div>
@@ -228,9 +226,10 @@ export default function Members() {
                     ? { duration: 0.01 }
                     : { delay: members.length * 0.055 + 0.15, duration: 0.5 }
                 }
-                className="text-[#0a2a3a]/20 text-sm mt-10 text-left"
+                className={`text-[#0a2a3a]/20 text-sm mt-10 ${isRTL ? 'text-right' : 'text-left'}`}
+                data-testid="members-count"
               >
-                {toArabicNumeral(members.length)} عضو
+                {t.memberCount(members.length)}
               </motion.p>
             </motion.div>
           </AnimatePresence>
