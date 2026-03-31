@@ -5,12 +5,12 @@ import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/lib/language-context";
 
 const boardMembers = [
-  { nameAr: "عثمان ناصر عبدالحميد المعمر", nameEn: "Othman Nasser Al-Muammar", roleAr: "رئيس المجلس", roleEn: "Board Chairman" },
-  { nameAr: "راكان بدر صقر العتيبي", nameEn: "Rakan Badr Al-Otaibi", roleAr: "نائب رئيس مجلس الإدارة", roleEn: "Vice Chairman" },
-  { nameAr: "لولو طارق عبدالرحمن القرعاوي", nameEn: "Lulu Tariq Al-Qur'awi", roleAr: "", roleEn: "" },
-  { nameAr: "ساره فهد عيسى المشاري", nameEn: "Sara Fahad Al-Mashari", roleAr: "", roleEn: "" },
-  { nameAr: "سديم محمد بن حسن الهزاني", nameEn: "Sudaim Mohammed Al-Hazani", roleAr: "", roleEn: "" },
-  { nameAr: "لمى نبيل محمد القاضي", nameEn: "Lama Nabil Al-Qadi", roleAr: "", roleEn: "" },
+  { nameAr: "عثمان ناصر عبدالحميد المعمر", nameEn: "Othman Nasser Al-Muammar", roleAr: "رئيس المجلس", roleEn: "Board Chairman", photo: undefined as string | undefined },
+  { nameAr: "راكان بدر صقر العتيبي", nameEn: "Rakan Badr Al-Otaibi", roleAr: "نائب رئيس مجلس الإدارة", roleEn: "Vice Chairman", photo: undefined as string | undefined },
+  { nameAr: "لولو طارق عبدالرحمن القرعاوي", nameEn: "Lulu Tariq Al-Qur'awi", roleAr: "", roleEn: "", photo: undefined as string | undefined },
+  { nameAr: "ساره فهد عيسى المشاري", nameEn: "Sara Fahad Al-Mashari", roleAr: "", roleEn: "", photo: undefined as string | undefined },
+  { nameAr: "سديم محمد بن حسن الهزاني", nameEn: "Sudaim Mohammed Al-Hazani", roleAr: "", roleEn: "", photo: undefined as string | undefined },
+  { nameAr: "لمى نبيل محمد القاضي", nameEn: "Lama Nabil Al-Qadi", roleAr: "", roleEn: "", photo: undefined as string | undefined },
 ];
 
 const generalMembers = [
@@ -198,10 +198,29 @@ export default function Members() {
                     data-testid={`member-row-${index}`}
                     className="group flex items-center justify-between py-7 border-b border-[#0a2a3a]/[0.07] hover:border-[#D4A847]/40 transition-all duration-500 cursor-default"
                   >
-                    <div className={`flex items-center gap-8 ${isRTL ? '' : 'flex-row'}`}>
+                    <div className={`flex items-center gap-6 ${isRTL ? '' : 'flex-row'}`}>
                       <span className="text-[#D4A847]/50 text-sm font-mono w-8 text-left select-none group-hover:text-[#D4A847] transition-colors duration-300">
                         {isRTL ? toArabicNumeral(index + 1) : index + 1}
                       </span>
+
+                      {'photo' in member && (
+                        <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#D4A847]/20 group-hover:border-[#D4A847]/50 transition-colors duration-300 shrink-0 bg-[#0a2a3a]/5">
+                          {(member as typeof boardMembers[0]).photo ? (
+                            <img
+                              src={(member as typeof boardMembers[0]).photo}
+                              alt={language === "ar" ? member.nameAr : member.nameEn}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center bg-[#0a2a3a]/5 group-hover:bg-[#D4A847]/10 transition-colors duration-300">
+                              <span className="text-[#0a2a3a]/40 group-hover:text-[#D4A847] text-sm font-semibold transition-colors duration-300 select-none">
+                                {member.nameAr.charAt(0)}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
                       <div>
                         <p className="text-[#0a2a3a]/70 text-xl font-medium group-hover:text-[#0a2a3a] transition-colors duration-300 leading-snug">
                           {language === "ar" ? member.nameAr : member.nameEn}
