@@ -51,7 +51,7 @@ export function Footer() {
             <ul className="space-y-3">
               {footer.links.map((link) => (
                 <li key={link.label}>
-                  {link.href.startsWith("/") ? (
+                  {link.href.startsWith("/") && !link.href.endsWith(".pdf") ? (
                     <Link
                       href={link.href}
                       className="text-white/70"
@@ -59,6 +59,16 @@ export function Footer() {
                     >
                       {link.label}
                     </Link>
+                  ) : link.href.endsWith(".pdf") ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/70"
+                      data-testid={`footer-link-${link.label.toLowerCase()}`}
+                    >
+                      {link.label}
+                    </a>
                   ) : (
                     <a
                       href={link.href}
