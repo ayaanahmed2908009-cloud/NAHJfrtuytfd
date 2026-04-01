@@ -3,6 +3,12 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/lib/language-context";
+import photoBader from "@assets/PHOTO-2026-03-31-14-52-37_1775069619028.jpg";
+import photoTuba from "@assets/PHOTO-2026-03-31-14-53-04_1775069653624.jpg";
+import photoMajed from "@assets/PHOTO-2026-03-31-14-54-07_1775069715598.jpg";
+import photoTurki from "@assets/PHOTO-2026-03-31-15-03-36_1775069766484.jpg";
+import photoRazan from "@assets/PHOTO-2026-03-31-15-06-30_1775069777176.jpg";
+import photoAbdulrahman from "@assets/PHOTO-2026-03-31-15-08-11_1775069804404.jpg";
 
 const boardMembers = [
   { nameAr: "عثمان ناصر عبدالحميد المعمر", nameEn: "Othman Nasser Al-Muammar", roleAr: "رئيس المجلس", roleEn: "Board Chairman", photo: undefined as string | undefined },
@@ -14,14 +20,14 @@ const boardMembers = [
 ];
 
 const generalMembers = [
-  { nameAr: "ماجد إبراهيم محمد الدبيكل", nameEn: "Majed Ibrahim Al-Dubaikil", roleAr: "", roleEn: "" },
-  { nameAr: "بدر صقر مسعود العتيبي", nameEn: "Badr Saqr Al-Otaibi", roleAr: "", roleEn: "" },
-  { nameAr: "عبدالله عبدالرحمن صالح جبدل", nameEn: "Abdullah Abdulrahman Jabdal", roleAr: "", roleEn: "" },
-  { nameAr: "رزان رفيق علي البنوي", nameEn: "Razan Rafiq Al-Banawi", roleAr: "", roleEn: "" },
-  { nameAr: "نوف عبدالرحمن ناصر الربيعه", nameEn: "Nouf Abdulrahman Al-Rubaie", roleAr: "", roleEn: "" },
-  { nameAr: "عبدالرحمن علي بن صالح الغامدي", nameEn: "Abdulrahman Ali Al-Ghamdi", roleAr: "", roleEn: "" },
-  { nameAr: "تركي عبدالرحمن احمد السجان", nameEn: "Turki Abdulrahman Al-Sajjan", roleAr: "", roleEn: "" },
-  { nameAr: "طوبي اوزلم تونجاي خليل تركلي", nameEn: "Tobi Özlem Tuncay Khalil Turkeli", roleAr: "", roleEn: "" },
+  { nameAr: "ماجد إبراهيم محمد الدبيكل", nameEn: "Majed Ibrahim Al-Dubaikil", roleAr: "", roleEn: "", photo: photoMajed as string | undefined },
+  { nameAr: "بدر صقر مسعود العتيبي", nameEn: "Badr Saqr Al-Otaibi", roleAr: "", roleEn: "", photo: photoBader as string | undefined },
+  { nameAr: "عبدالله عبدالرحمن صالح جبدل", nameEn: "Abdullah Abdulrahman Jabdal", roleAr: "", roleEn: "", photo: undefined as string | undefined },
+  { nameAr: "رزان رفيق علي البنوي", nameEn: "Razan Rafiq Al-Banawi", roleAr: "", roleEn: "", photo: photoRazan as string | undefined },
+  { nameAr: "نوف عبدالرحمن ناصر الربيعه", nameEn: "Nouf Abdulrahman Al-Rubaie", roleAr: "", roleEn: "", photo: undefined as string | undefined },
+  { nameAr: "عبدالرحمن علي بن صالح الغامدي", nameEn: "Abdulrahman Ali Al-Ghamdi", roleAr: "", roleEn: "", photo: photoAbdulrahman as string | undefined },
+  { nameAr: "تركي عبدالرحمن احمد السجان", nameEn: "Turki Abdulrahman Al-Sajjan", roleAr: "", roleEn: "", photo: photoTurki as string | undefined },
+  { nameAr: "طوبا أوزلم تونجاي خليل تركلي", nameEn: "Tuba Özlem Tuncay Khalil Turkeli", roleAr: "", roleEn: "", photo: photoTuba as string | undefined },
 ];
 
 function toArabicNumeral(n: number): string {
