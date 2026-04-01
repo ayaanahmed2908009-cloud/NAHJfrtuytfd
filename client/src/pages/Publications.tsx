@@ -162,16 +162,25 @@ export default function Publications() {
                           {pub.date}
                         </p>
 
-                        <a
-                          href={pub.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-6 py-3 bg-[#D4A847] text-white font-semibold rounded-lg hover:bg-[#c1941e] transition-colors duration-300"
-                          data-testid={`publication-link-${pub.id}`}
-                        >
-                          {language === "ar" ? "اقرأ المنشور" : "Read Publication"}
-                          <ExternalLink className="w-4 h-4" />
-                        </a>
+                        {pub.link && pub.link !== "#" ? (
+                          <a
+                            href={pub.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-6 py-3 bg-[#D4A847] text-white font-semibold rounded-lg hover:bg-[#c1941e] transition-colors duration-300"
+                            data-testid={`publication-link-${pub.id}`}
+                          >
+                            {language === "ar" ? "اقرأ المنشور" : "Read Publication"}
+                            <ExternalLink className="w-4 h-4" />
+                          </a>
+                        ) : (
+                          <span
+                            className="inline-flex items-center gap-2 px-6 py-3 bg-black/10 text-black/40 font-semibold rounded-lg cursor-default select-none"
+                            data-testid={`publication-link-${pub.id}`}
+                          >
+                            {language === "ar" ? "قريبًا" : "Coming Soon"}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </motion.article>
