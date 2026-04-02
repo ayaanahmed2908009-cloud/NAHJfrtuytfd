@@ -62,11 +62,10 @@ export function ImpactSection() {
     >
       {/* Background — very darkened so it's barely felt */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.07]"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.22]"
         style={{ backgroundImage: `url(${sectionBg})` }}
       />
-      <div className="absolute inset-0 bg-[#060e14]" style={{ mixBlendMode: "multiply" }} />
-      <div className="absolute inset-0 bg-[#060e14]/95" />
+      <div className="absolute inset-0 bg-[#060e14]/80" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
 
