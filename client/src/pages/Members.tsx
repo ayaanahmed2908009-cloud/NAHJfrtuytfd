@@ -9,14 +9,17 @@ import photoMajed from "@assets/PHOTO-2026-03-31-14-54-07_1775069715598.jpg";
 import photoTurki from "@assets/PHOTO-2026-03-31-15-03-36_1775069766484.jpg";
 import photoRazan from "@assets/PHOTO-2026-03-31-15-06-30_1775069777176.jpg";
 import photoAbdulrahman from "@assets/PHOTO-2026-03-31-15-08-11_1775069804404.jpg";
+import photoSara from "@assets/62e9bca9-b599-4591-a249-2abd0b2f21bb_1775123586245.jpeg";
+import photoLama from "@assets/08338603-0a4d-4e8f-9839-7755a7771cbb_1775123586245.jpeg";
+import photoOthman from "@assets/f5346d8f-a517-4db7-8a8c-ceb5a4d57d66_1775123586245.jpeg";
 
 const boardMembers = [
-  { nameAr: "عثمان ناصر عبدالحميد المعمر", nameEn: "Othman Nasser Al-Muammar", roleAr: "رئيس المجلس", roleEn: "Board Chairman", photo: undefined as string | undefined },
+  { nameAr: "عثمان ناصر عبدالحميد المعمر", nameEn: "Othman Nasser Al-Muammar", roleAr: "رئيس المجلس", roleEn: "Board Chairman", photo: photoOthman as string | undefined },
   { nameAr: "راكان بدر صقر العتيبي", nameEn: "Rakan Badr Al-Otaibi", roleAr: "نائب رئيس مجلس الإدارة", roleEn: "Vice Chairman", photo: undefined as string | undefined },
   { nameAr: "لولو طارق عبدالرحمن القرعاوي", nameEn: "Lulu Tariq Al-Qur'awi", roleAr: "", roleEn: "", photo: undefined as string | undefined },
-  { nameAr: "ساره فهد عيسى المشاري", nameEn: "Sara Fahad Al-Mashari", roleAr: "", roleEn: "", photo: undefined as string | undefined },
+  { nameAr: "ساره فهد عيسى المشاري", nameEn: "Sara Fahad Al-Mashari", roleAr: "", roleEn: "", photo: photoSara as string | undefined },
   { nameAr: "سديم محمد بن حسن الهزاني", nameEn: "Sudaim Mohammed Al-Hazani", roleAr: "", roleEn: "", photo: undefined as string | undefined },
-  { nameAr: "لمى نبيل محمد القاضي", nameEn: "Lama Nabil Al-Qadi", roleAr: "", roleEn: "", photo: undefined as string | undefined },
+  { nameAr: "لمى نبيل محمد القاضي", nameEn: "Lama Nabil Al-Qadi", roleAr: "", roleEn: "", photo: photoLama as string | undefined },
 ];
 
 const generalMembers = [
