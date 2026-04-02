@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
-import { Clock, Users, Heart, Mic, Award, Briefcase, Compass, Star, BookOpen } from "lucide-react";
+import { Clock, Users, Heart, Mic, Award, Briefcase, Compass, BookOpen, HandHeart } from "lucide-react";
 
 import sectionBg from "@assets/Screenshot_1447-10-11_at_3.44.57_pm_1774874770473.png";
 
@@ -12,10 +12,11 @@ const programs = [
     taglineAr: "التطوع المجتمعي",
     taglineEn: "Community Volunteering",
     color: "#2BB9D6",
+    HeaderIcon: HandHeart,
     metrics: [
-      { value: "15,000+", labelEn: "Hours of Volunteering", labelAr: "ساعة تطوع", Icon: Clock },
-      { value: "800+",    labelEn: "Volunteers",            labelAr: "متطوع",      Icon: Users },
-      { value: "5,000+",  labelEn: "Beneficiaries",        labelAr: "مستفيد",     Icon: Heart },
+      { value: "15,000+", labelEn: "Hours of Volunteering",  labelAr: "ساعة تطوع",   Icon: Clock    },
+      { value: "800+",    labelEn: "Volunteers",             labelAr: "متطوع",        Icon: Users    },
+      { value: "5,000+",  labelEn: "Beneficiaries",         labelAr: "مستفيد",       Icon: Heart    },
     ],
   },
   {
@@ -25,10 +26,11 @@ const programs = [
     taglineAr: "الإلهام المهني",
     taglineEn: "Professional Inspiration",
     color: "#D4A847",
+    HeaderIcon: Mic,
     metrics: [
-      { value: "400+",   labelEn: "Attendees",        labelAr: "حاضر",         Icon: Users },
-      { value: "20+",    labelEn: "Speakers",         labelAr: "متحدث",        Icon: Mic },
-      { value: "1,500+", labelEn: "Hours of Panels",  labelAr: "ساعة نقاش",   Icon: BookOpen },
+      { value: "400+",   labelEn: "Attendees",       labelAr: "حاضر",       Icon: Users    },
+      { value: "20+",    labelEn: "Speakers",        labelAr: "متحدث",      Icon: Mic      },
+      { value: "1,500+", labelEn: "Hours of Panels", labelAr: "ساعة نقاش", Icon: BookOpen },
     ],
   },
   {
@@ -37,32 +39,15 @@ const programs = [
     nameEn: "Nommakin",
     taglineAr: "التمكين المهني",
     taglineEn: "Career Empowerment",
-    color: "#7C9E6B",
+    color: "#6BBF8E",
+    HeaderIcon: Briefcase,
     metrics: [
       { value: "200+",    labelEn: "Internships",          labelAr: "تدريب",         Icon: Briefcase },
-      { value: "250+",    labelEn: "Certifications Given",  labelAr: "شهادة ممنوحة", Icon: Award },
-      { value: "10,000+", labelEn: "Hours of Exploration", labelAr: "ساعة استكشاف", Icon: Compass },
+      { value: "250+",    labelEn: "Certifications Given", labelAr: "شهادة ممنوحة", Icon: Award     },
+      { value: "10,000+", labelEn: "Hours of Exploration", labelAr: "ساعة استكشاف", Icon: Compass   },
     ],
   },
 ];
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring" as const, stiffness: 70, damping: 18, delay: i * 0.15 },
-  }),
-};
-
-const metricVariants = {
-  hidden: { opacity: 0, x: -16 },
-  visible: (i: number) => ({
-    opacity: 1,
-    x: 0,
-    transition: { type: "spring" as const, stiffness: 90, damping: 18, delay: 0.1 + i * 0.08 },
-  }),
-};
 
 export function ImpactSection() {
   const { content, language, isRTL } = useLanguage();
@@ -72,100 +57,104 @@ export function ImpactSection() {
   return (
     <section
       id="impact"
-      className="relative py-20 sm:py-28 lg:py-36 overflow-hidden"
+      className="relative py-24 sm:py-32 overflow-hidden"
       data-testid="impact-section"
     >
+      {/* Background — very darkened so it's barely felt */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.07]"
         style={{ backgroundImage: `url(${sectionBg})` }}
       />
-      <div className="absolute inset-0 bg-[#0a2a3a]/92" />
+      <div className="absolute inset-0 bg-[#060e14]" style={{ mixBlendMode: "multiply" }} />
+      <div className="absolute inset-0 bg-[#060e14]/95" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className={`mb-14 sm:mb-18 lg:mb-20 ${isRTL ? "text-right" : "text-left"}`}>
+
+        {/* Header */}
+        <div className={`mb-16 ${isRTL ? "text-right" : "text-left"}`}>
           <motion.span
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={shouldReduceMotion ? { duration: 0.01 } : { type: "spring", stiffness: 90, damping: 18 }}
-            className="inline-block px-4 py-2 rounded-full bg-[#D4A847]/15 text-[#D4A847] text-sm font-semibold mb-5 border border-[#D4A847]/25"
+            transition={shouldReduceMotion ? { duration: 0.01 } : { duration: 0.5 }}
+            className="inline-block px-4 py-1.5 rounded-full bg-[#D4A847]/12 text-[#D4A847] text-xs font-semibold tracking-widest uppercase mb-5 border border-[#D4A847]/20"
           >
             {impact.title}
           </motion.span>
 
           <motion.h2
-            initial={{ opacity: 0, y: 35 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={shouldReduceMotion ? { duration: 0.01 } : { type: "spring", stiffness: 75, damping: 18, delay: 0.08 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4"
+            transition={shouldReduceMotion ? { duration: 0.01 } : { duration: 0.55, delay: 0.07 }}
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-white"
           >
             {impact.subtitle}
           </motion.h2>
-
-          <div className="w-16 h-1 bg-[#D4A847] rounded-full" />
+          <div className="w-12 h-[3px] bg-[#D4A847] rounded-full mt-4" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {programs.map((program, cardIdx) => (
-            <motion.div
-              key={program.id}
-              custom={cardIdx}
-              variants={shouldReduceMotion ? undefined : cardVariants}
-              initial={shouldReduceMotion ? undefined : "hidden"}
-              whileInView={shouldReduceMotion ? undefined : "visible"}
-              viewport={{ once: true, margin: "-60px" }}
-              data-testid={`impact-program-${program.id}`}
-              className="group relative rounded-2xl overflow-hidden border border-white/8 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all duration-500 hover:border-white/15"
-            >
-              <div
-                className="absolute inset-x-0 top-0 h-1 rounded-t-2xl"
-                style={{ background: `linear-gradient(90deg, ${program.color}, ${program.color}88)` }}
-              />
-
-              <div className={`p-7 sm:p-8 ${isRTL ? "text-right" : "text-left"}`}>
-                <div className={`flex items-center gap-3 mb-8 ${isRTL ? "flex-row-reverse" : ""}`}>
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: `${program.color}22`, border: `1px solid ${program.color}44` }}
-                  >
-                    <Star className="w-5 h-5" style={{ color: program.color }} />
-                  </div>
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">
-                      {language === "ar" ? program.nameAr : program.nameEn}
-                    </h3>
-                    <p className="text-xs font-medium mt-0.5" style={{ color: `${program.color}cc` }}>
+        {/* Program cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.06] rounded-2xl overflow-hidden border border-white/[0.06]">
+          {programs.map((program, cardIdx) => {
+            const HIcon = program.HeaderIcon;
+            return (
+              <motion.div
+                key={program.id}
+                initial={shouldReduceMotion ? undefined : { opacity: 0, y: 32 }}
+                whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={shouldReduceMotion ? { duration: 0.01 } : { duration: 0.55, delay: cardIdx * 0.12 }}
+                data-testid={`impact-program-${program.id}`}
+                className="bg-[#0a1a24] p-8 sm:p-10"
+              >
+                {/* Program label */}
+                <div className={`flex items-center gap-3 mb-10 ${isRTL ? "flex-row-reverse" : ""}`}>
+                  <HIcon
+                    className="w-6 h-6 shrink-0"
+                    style={{ color: program.color }}
+                    strokeWidth={2.5}
+                  />
+                  <div className={isRTL ? "text-right" : "text-left"}>
+                    <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-white/35 leading-none mb-1">
                       {language === "ar" ? program.taglineAr : program.taglineEn}
                     </p>
+                    <h3
+                      className="text-xl font-bold leading-none"
+                      style={{ color: program.color }}
+                    >
+                      {language === "ar" ? program.nameAr : program.nameEn}
+                    </h3>
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-5">
+                {/* Metrics */}
+                <div className="flex flex-col gap-0 divide-y divide-white/[0.06]">
                   {program.metrics.map((metric, metricIdx) => {
                     const Icon = metric.Icon;
                     return (
                       <motion.div
                         key={metricIdx}
-                        custom={metricIdx}
-                        variants={shouldReduceMotion ? undefined : metricVariants}
-                        initial={shouldReduceMotion ? undefined : "hidden"}
-                        whileInView={shouldReduceMotion ? undefined : "visible"}
-                        viewport={{ once: true, margin: "-40px" }}
+                        initial={shouldReduceMotion ? undefined : { opacity: 0 }}
+                        whileInView={shouldReduceMotion ? undefined : { opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={shouldReduceMotion ? { duration: 0.01 } : { duration: 0.4, delay: 0.2 + cardIdx * 0.12 + metricIdx * 0.08 }}
                         data-testid={`impact-metric-${program.id}-${metricIdx}`}
-                        className={`flex items-center gap-4 ${isRTL ? "flex-row-reverse" : ""}`}
+                        className={`py-6 flex items-center gap-5 ${isRTL ? "flex-row-reverse" : ""}`}
                       >
-                        <div
-                          className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                          style={{ background: `${program.color}18` }}
-                        >
-                          <Icon className="w-4 h-4" style={{ color: program.color }} />
-                        </div>
+                        {/* Icon — bold, no container */}
+                        <Icon
+                          className="w-6 h-6 shrink-0 opacity-80"
+                          style={{ color: program.color }}
+                          strokeWidth={2.5}
+                        />
+
+                        {/* Text */}
                         <div className={isRTL ? "text-right" : "text-left"}>
-                          <div className="text-2xl sm:text-3xl font-bold text-white leading-none mb-0.5">
+                          <div className="text-4xl sm:text-5xl font-black text-white tracking-tight leading-none">
                             {metric.value}
                           </div>
-                          <div className="text-xs sm:text-sm text-white/50 font-medium">
+                          <div className="text-sm text-white/45 font-medium mt-1.5 leading-tight">
                             {language === "ar" ? metric.labelAr : metric.labelEn}
                           </div>
                         </div>
@@ -173,27 +162,9 @@ export function ImpactSection() {
                     );
                   })}
                 </div>
-
-                <div
-                  className="mt-8 h-px w-full opacity-20 rounded-full"
-                  style={{ background: `linear-gradient(90deg, transparent, ${program.color}, transparent)` }}
-                />
-
-                <div className="mt-5 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  {[0, 1, 2].map((dot) => (
-                    <div
-                      key={dot}
-                      className="w-1.5 h-1.5 rounded-full"
-                      style={{
-                        background: program.color,
-                        opacity: dot === 0 ? 1 : dot === 1 ? 0.6 : 0.3,
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
