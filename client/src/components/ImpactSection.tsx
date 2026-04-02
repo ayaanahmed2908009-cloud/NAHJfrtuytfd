@@ -93,8 +93,8 @@ export function ImpactSection() {
           <div className="w-12 h-[3px] bg-[#D4A847] rounded-full mt-4" />
         </div>
 
-        {/* Program cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.06] rounded-2xl overflow-hidden border border-white/[0.06]">
+        {/* Program columns */}
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/15">
           {programs.map((program, cardIdx) => {
             const HIcon = program.HeaderIcon;
             return (
@@ -105,30 +105,27 @@ export function ImpactSection() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={shouldReduceMotion ? { duration: 0.01 } : { duration: 0.55, delay: cardIdx * 0.12 }}
                 data-testid={`impact-program-${program.id}`}
-                className="bg-[#0a1a24] p-8 sm:p-10"
+                className="px-0 md:px-10 py-10 md:py-0 first:md:pl-0 last:md:pr-0"
               >
                 {/* Program label */}
                 <div className={`flex items-center gap-3 mb-10 ${isRTL ? "flex-row-reverse" : ""}`}>
                   <HIcon
-                    className="w-6 h-6 shrink-0"
-                    style={{ color: program.color }}
+                    className="w-7 h-7 shrink-0"
+                    style={{ color: "#D4A847" }}
                     strokeWidth={2.5}
                   />
                   <div className={isRTL ? "text-right" : "text-left"}>
-                    <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-white/35 leading-none mb-1">
+                    <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-white/40 leading-none mb-1">
                       {language === "ar" ? program.taglineAr : program.taglineEn}
                     </p>
-                    <h3
-                      className="text-xl font-bold leading-none"
-                      style={{ color: program.color }}
-                    >
+                    <h3 className="text-xl font-bold text-white leading-none">
                       {language === "ar" ? program.nameAr : program.nameEn}
                     </h3>
                   </div>
                 </div>
 
                 {/* Metrics */}
-                <div className="flex flex-col gap-0 divide-y divide-white/[0.06]">
+                <div className="flex flex-col gap-0 divide-y divide-white/10">
                   {program.metrics.map((metric, metricIdx) => {
                     const Icon = metric.Icon;
                     return (
@@ -141,19 +138,16 @@ export function ImpactSection() {
                         data-testid={`impact-metric-${program.id}-${metricIdx}`}
                         className={`py-6 flex items-center gap-5 ${isRTL ? "flex-row-reverse" : ""}`}
                       >
-                        {/* Icon — bold, no container */}
                         <Icon
-                          className="w-6 h-6 shrink-0 opacity-80"
-                          style={{ color: program.color }}
+                          className="w-6 h-6 shrink-0"
+                          style={{ color: "#D4A847" }}
                           strokeWidth={2.5}
                         />
-
-                        {/* Text */}
                         <div className={isRTL ? "text-right" : "text-left"}>
                           <div className="text-4xl sm:text-5xl font-black text-white tracking-tight leading-none">
                             {metric.value}
                           </div>
-                          <div className="text-sm text-white/45 font-medium mt-1.5 leading-tight">
+                          <div className="text-sm text-white/55 font-medium mt-1.5 leading-tight">
                             {language === "ar" ? metric.labelAr : metric.labelEn}
                           </div>
                         </div>
