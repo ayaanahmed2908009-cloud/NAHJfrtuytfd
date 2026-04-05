@@ -1,13 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight, Heart, Briefcase, Users } from "lucide-react";
-
-import programBg1 from "@assets/e4233973-f268-4750-a414-c16228f1d7d8_1768495991921.jpg";
-import programBg2 from "@assets/IMG_0241_1768312222850.jpg";
-
-const trackImages = [programBg1, programBg2];
+import { Heart, Briefcase, Users, ChevronDown, ChevronUp } from "lucide-react";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   heart: Heart,
@@ -15,207 +9,212 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   users: Users,
 };
 
-const programColors: Record<string, string> = {
-  nahjak:  "#EAB308",
-  resala:  "#2BB9D6",
-  badir:   "#8B5CF6",
+const programColors: Record<string, { primary: string; bg: string; border: string; tag: string }> = {
+  nahjak: { primary: "#EAB308", bg: "rgba(234,179,8,0.08)", border: "rgba(234,179,8,0.25)", tag: "rgba(234,179,8,0.15)" },
+  resala: { primary: "#2BB9D6", bg: "rgba(43,185,214,0.08)", border: "rgba(43,185,214,0.25)", tag: "rgba(43,185,214,0.15)" },
+  badir:  { primary: "#8B5CF6", bg: "rgba(139,92,246,0.08)",  border: "rgba(139,92,246,0.25)",  tag: "rgba(139,92,246,0.15)"  },
 };
 
-const SPRING = { type: "spring" as const, stiffness: 80, damping: 20, mass: 0.9 };
-const FAST_SPRING = { type: "spring" as const, stiffness: 120, damping: 22, mass: 0.7 };
+const trackColors: Record<string, { primary: string; light: string }> = {
+  "track-1": { primary: "#EAB308", light: "rgba(234,179,8,0.12)" },
+  "track-2": { primary: "#8B5CF6", light: "rgba(139,92,246,0.12)" },
+};
+
 const EASE = [0.32, 0.72, 0, 1] as const;
-const EASE_OUT = [0, 0, 0.2, 1] as const;
-const TRANSITION_DURATION = 0.42;
 
 export function TracksSection() {
   const { content, isRTL, language } = useLanguage();
   const { tracks } = content;
   const [activeTrack, setActiveTrack] = useState<string | null>(null);
-  const [expandDirection, setExpandDirection] = useState(1);
   const shouldReduceMotion = useReducedMotion();
 
-  const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
-
-  const handleTrackClick = (trackId: string) => {
-    const newIndex = tracks.items.findIndex((t: any) => t.id === trackId);
-    const prevIndex = activeTrack ? tracks.items.findIndex((t: any) => t.id === activeTrack) : -1;
-    setExpandDirection(newIndex > prevIndex ? 1 : -1);
-    setActiveTrack((prev) => (prev === trackId ? null : trackId));
-  };
+  const toggle = (id: string) => setActiveTrack(prev => prev === id ? null : id);
 
   return (
     <section
       id="tracks"
-      className="relative overflow-hidden bg-[#0a2a3a]"
+      className="bg-[#060e14] py-20 sm:py-28"
       data-testid="tracks-section"
     >
-      <div className="relative lg:absolute lg:top-0 lg:left-0 lg:right-0 z-20 pt-24 pb-10 px-6 sm:px-8 lg:px-16 lg:pointer-events-none bg-[#0a2a3a] lg:bg-transparent">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16">
+
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 35 }}
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={shouldReduceMotion ? { duration: 0.01 } : SPRING}
-          className={isRTL ? "text-right" : "text-left"}
+          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.6, ease: EASE }}
+          className={`mb-16 ${isRTL ? "text-right" : "text-left"}`}
         >
-          <span className="text-[#D4A847] text-sm sm:text-base uppercase tracking-[0.3em] font-medium mb-4 block">
+          <span className="text-[#D4A847] text-xs sm:text-sm uppercase tracking-[0.3em] font-semibold mb-4 block">
             {language === "ar" ? "اكتشف" : "Discover"}
           </span>
-          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-extralight text-white tracking-tight" data-testid="tracks-title">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight mb-4" data-testid="tracks-title">
             {tracks.title}
           </h2>
-          <p className="mt-4 text-white/60 text-lg lg:text-xl max-w-2xl">
+          <p className="text-white/50 text-lg max-w-xl">
             {tracks.subtitle}
           </p>
         </motion.div>
-      </div>
 
-      <motion.div
-        className={`flex flex-col lg:flex-row ${isRTL ? "lg:flex-row-reverse" : ""}`}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={shouldReduceMotion ? { duration: 0.01 } : { duration: 0.6 }}
-      >
-        {tracks.items.map((track: any, index: number) => {
-          const isActive = activeTrack === track.id;
-          const hasActive = activeTrack !== null;
-          const trackPrograms = track.programs || [];
+        {/* Accordion tracks */}
+        <div className="space-y-px">
+          {tracks.items.map((track: any, index: number) => {
+            const isOpen = activeTrack === track.id;
+            const tc = trackColors[track.id] || { primary: "#D4A847", light: "rgba(212,168,71,0.12)" };
+            const trackPrograms: any[] = track.programs || [];
 
-          return (
-            <motion.div
-              key={track.id}
-              layout="position"
-              initial={false}
-              animate={{
-                flex: isActive ? 2.5 : hasActive ? 0.5 : 1,
-              }}
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0.01 }
-                  : {
-                      duration: TRANSITION_DURATION,
-                      ease: EASE,
-                      layout: { duration: TRANSITION_DURATION * 0.8 },
-                    }
-              }
-              whileHover={
-                !shouldReduceMotion && !isActive
-                  ? { scale: 1.005, transition: { type: "spring", stiffness: 200, damping: 25 } }
-                  : undefined
-              }
-              whileTap={!shouldReduceMotion && !isActive ? { scale: 0.998 } : undefined}
-              className={`relative overflow-hidden cursor-pointer group min-h-[60vh] lg:min-h-screen ${
-                index < tracks.items.length - 1 ? "border-b lg:border-b-0 lg:border-r" : ""
-              } ${isRTL && index < tracks.items.length - 1 ? "lg:border-r-0 lg:border-l" : ""} border-white/10`}
-              onClick={() => handleTrackClick(track.id)}
-              data-testid={`track-card-${track.id}`}
-            >
+            return (
               <motion.div
-                className="absolute inset-0"
-                animate={{ scale: isActive ? 1.03 : 1 }}
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0.01 }
-                    : { duration: TRANSITION_DURATION * 1.5, ease: EASE }
-                }
+                key={track.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.5, delay: index * 0.1, ease: EASE }}
               >
-                <motion.div
-                  className="absolute inset-0 bg-cover bg-center will-change-[filter,transform]"
-                  style={{ backgroundImage: `url(${trackImages[index % trackImages.length]})` }}
-                  animate={{ filter: isActive ? "blur(4px)" : "blur(0px)" }}
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0.01 }
-                      : { duration: TRANSITION_DURATION * 0.8, ease: EASE }
-                  }
-                />
-                <motion.div
-                  className="absolute inset-0 bg-[#0a2a3a]"
-                  animate={{ opacity: isActive ? 0.65 : 0.5 }}
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0.01 }
-                      : { duration: TRANSITION_DURATION, ease: EASE }
-                  }
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a] via-[#0a2a3a]/30 to-transparent" />
-              </motion.div>
-
-              <div
-                className={`relative z-10 h-full flex flex-col justify-end p-6 sm:p-10 lg:p-16 pb-10 sm:pb-16 lg:pb-24 ${isRTL ? "text-right" : "text-left"}`}
-              >
-                <motion.span
-                  className={`text-white/20 text-6xl sm:text-8xl lg:text-9xl font-thin absolute top-20 lg:top-8 ${isRTL ? "left-8" : "right-8"} select-none`}
-                  animate={{ opacity: isActive ? 0 : 0.2, scale: isActive ? 0.95 : 1 }}
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0.01 }
-                      : { duration: 0.35, ease: EASE }
-                  }
+                {/* Track header row */}
+                <button
+                  onClick={() => toggle(track.id)}
+                  data-testid={`track-card-${track.id}`}
+                  className={`w-full group relative overflow-hidden rounded-2xl transition-all duration-300 ${
+                    isOpen ? "rounded-b-none" : ""
+                  }`}
+                  style={{
+                    background: isOpen ? tc.light : "rgba(255,255,255,0.03)",
+                    border: `1px solid ${isOpen ? tc.primary + "40" : "rgba(255,255,255,0.07)"}`,
+                    borderBottom: isOpen ? "none" : undefined,
+                  }}
                 >
-                  {String(index + 1).padStart(2, "0")}
-                </motion.span>
+                  {/* Colored top accent bar when open */}
+                  {isOpen && (
+                    <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: tc.primary }} />
+                  )}
 
-                <div className="mb-5 sm:mb-6">
-                  <motion.span
-                    className="text-[#D4A847] text-sm sm:text-base uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium block mb-2"
-                    animate={{
-                      opacity: hasActive && !isActive ? 0 : 1,
-                      y: hasActive && !isActive ? -4 : 0,
-                    }}
-                    transition={
-                      shouldReduceMotion
-                        ? { duration: 0.01 }
-                        : { duration: 0.28, ease: EASE }
-                    }
-                  >
-                    {language === "ar" ? "المسار" : "Track"} {index + 1}
-                  </motion.span>
-                  <motion.h3
-                    className="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-tight"
-                    animate={{ scale: isActive ? 1.01 : 1 }}
-                    transition={
-                      shouldReduceMotion
-                        ? { duration: 0.01 }
-                        : { duration: 0.4, ease: EASE }
-                    }
-                  >
-                    {track.name}
-                  </motion.h3>
-                </div>
+                  <div className={`flex items-center justify-between px-8 py-7 ${isRTL ? "flex-row-reverse" : ""}`}>
+                    <div className={`flex items-center gap-6 ${isRTL ? "flex-row-reverse" : ""}`}>
+                      {/* Number */}
+                      <span
+                        className="text-5xl sm:text-6xl font-thin tabular-nums leading-none select-none transition-colors duration-300"
+                        style={{ color: isOpen ? tc.primary : "rgba(255,255,255,0.15)" }}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
 
-                <AnimatePresence mode="popLayout">
-                  {!hasActive && (
-                    <motion.div
-                      key="collapsed-content"
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 8, transition: { duration: 0.15, ease: EASE_OUT } }}
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0.01 }
-                          : { duration: 0.28, ease: EASE }
-                      }
-                    >
-                      <p className="text-white/70 text-base sm:text-lg leading-relaxed max-w-lg mb-6">
-                        {track.description}
-                      </p>
-                      <div className={`flex items-center gap-3 mb-16 ${isRTL ? "flex-row-reverse" : ""}`}>
-                        <span className="text-white/50 text-sm">
-                          {trackPrograms.length} {language === "ar" ? "برامج" : "Programs"}
+                      <div className={isRTL ? "text-right" : "text-left"}>
+                        <p className="text-white/40 text-xs uppercase tracking-widest mb-1 font-medium">
+                          {language === "ar" ? "المسار" : "Track"} {index + 1}
+                        </p>
+                        <h3 className="text-2xl sm:text-3xl font-light text-white">{track.name}</h3>
+                      </div>
+                    </div>
+
+                    <div className={`flex items-center gap-4 ${isRTL ? "flex-row-reverse" : ""}`}>
+                      {/* Program count pill */}
+                      {!isOpen && (
+                        <span className="hidden sm:inline-flex items-center gap-1.5 text-white/40 text-sm border border-white/10 rounded-full px-3 py-1">
+                          {trackPrograms.length} {language === "ar" ? "برامج" : "programs"}
                         </span>
-                        <div className={`flex gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>
-                          {trackPrograms.map((prog: any) => {
-                            const Icon = iconMap[prog.icon] || Heart;
-                            const color = programColors[prog.id] || "#D4A847";
+                      )}
+
+                      {/* Arrow */}
+                      <div
+                        className="w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-300"
+                        style={{
+                          borderColor: isOpen ? tc.primary + "60" : "rgba(255,255,255,0.12)",
+                          background: isOpen ? tc.primary + "15" : "transparent",
+                        }}
+                      >
+                        {isOpen
+                          ? <ChevronUp className="w-4 h-4" style={{ color: tc.primary }} />
+                          : <ChevronDown className="w-4 h-4 text-white/40" />
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </button>
+
+                {/* Expanded content */}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="content"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.42, ease: EASE }}
+                      style={{ overflow: "hidden" }}
+                    >
+                      <div
+                        className="rounded-b-2xl px-8 pt-2 pb-8"
+                        style={{
+                          background: tc.light,
+                          border: `1px solid ${tc.primary}40`,
+                          borderTop: "none",
+                        }}
+                      >
+                        <p className={`text-white/55 text-base sm:text-lg leading-relaxed max-w-2xl mb-8 ${isRTL ? "text-right" : "text-left"}`}>
+                          {track.description}
+                        </p>
+
+                        <div className={`grid gap-4 ${trackPrograms.length === 1 ? "sm:grid-cols-1 max-w-2xl" : "sm:grid-cols-2"}`}>
+                          {trackPrograms.map((program: any, pi: number) => {
+                            const Icon = iconMap[program.icon] || Heart;
+                            const pc = programColors[program.id] || programColors.nahjak;
+
                             return (
-                              <div
-                                key={prog.id}
-                                className="w-8 h-8 rounded-full flex items-center justify-center bg-white/5"
-                                style={{ border: `1px solid ${color}50` }}
+                              <motion.div
+                                key={program.id}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.35, delay: pi * 0.08, ease: EASE }}
+                                className="rounded-xl p-6 flex flex-col"
+                                style={{ background: pc.bg, border: `1px solid ${pc.border}` }}
+                                data-testid={`program-card-${program.id}`}
                               >
-                                <Icon className="w-4 h-4" style={{ color: `${color}bb` }} />
-                              </div>
+                                {/* Icon + name row */}
+                                <div className={`flex items-center gap-3 mb-4 ${isRTL ? "flex-row-reverse" : ""}`}>
+                                  <div
+                                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                                    style={{ background: pc.tag, border: `1px solid ${pc.border}` }}
+                                  >
+                                    <Icon className="w-5 h-5" style={{ color: pc.primary }} />
+                                  </div>
+                                  <div className={isRTL ? "text-right" : "text-left"}>
+                                    <span className="text-[10px] uppercase tracking-[0.2em] font-semibold block mb-0.5" style={{ color: pc.primary }}>
+                                      {program.tagline}
+                                    </span>
+                                    <h4 className="text-lg sm:text-xl font-medium text-white leading-tight">{program.name}</h4>
+                                  </div>
+                                </div>
+
+                                {/* Description */}
+                                <p className={`text-white/60 text-sm sm:text-base leading-relaxed mb-5 flex-1 ${isRTL ? "text-right" : "text-left"}`}>
+                                  {program.description}
+                                </p>
+
+                                {/* Achievements */}
+                                <ul className="space-y-2 mb-5">
+                                  {program.achievements?.slice(0, 3).map((item: string, idx: number) => (
+                                    <li
+                                      key={idx}
+                                      className={`flex items-center gap-2.5 text-sm text-white/60 ${isRTL ? "flex-row-reverse" : ""}`}
+                                    >
+                                      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: pc.primary }} />
+                                      {item}
+                                    </li>
+                                  ))}
+                                </ul>
+
+                                {/* CTA */}
+                                <a
+                                  href="#get-involved"
+                                  className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg self-start transition-all duration-200 hover:opacity-80"
+                                  style={{ background: pc.tag, color: pc.primary, border: `1px solid ${pc.border}` }}
+                                  data-testid={`program-cta-${program.id}`}
+                                >
+                                  {language === "ar" ? "انضم إلينا" : "Join Us"}
+                                </a>
+                              </motion.div>
                             );
                           })}
                         </div>
@@ -223,152 +222,11 @@ export function TracksSection() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-
-                <AnimatePresence mode="popLayout">
-                  {isActive && (
-                    <motion.div
-                      key="expanded-content"
-                      initial={{ opacity: 0, x: shouldReduceMotion ? 0 : expandDirection * 30, y: shouldReduceMotion ? 0 : 10 }}
-                      animate={{ opacity: 1, x: 0, y: 0 }}
-                      exit={{ opacity: 0, x: shouldReduceMotion ? 0 : -expandDirection * 20, y: shouldReduceMotion ? 0 : 8, transition: { duration: 0.2, ease: EASE_OUT } }}
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0.01 }
-                          : { ...FAST_SPRING, delay: 0.08 }
-                      }
-                      className="mt-4"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <p className="text-white/70 text-base sm:text-lg leading-relaxed max-w-2xl mb-6">
-                        {track.description}
-                      </p>
-
-                      <div className="space-y-4">
-                        {trackPrograms.map((program: any, progIndex: number) => {
-                          const Icon = iconMap[program.icon] || Heart;
-                          const color = programColors[program.id] || "#D4A847";
-                          return (
-                            <motion.div
-                              key={program.id}
-                              initial={{ opacity: 0, y: 16 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={
-                                shouldReduceMotion
-                                  ? { duration: 0.01 }
-                                  : { ...FAST_SPRING, delay: 0.12 + progIndex * 0.08 }
-                              }
-                              whileHover={
-                                !shouldReduceMotion
-                                  ? { scale: 1.02, y: -2, transition: { type: "spring", stiffness: 300, damping: 20 } }
-                                  : undefined
-                              }
-                              whileTap={!shouldReduceMotion ? { scale: 0.98, y: 0 } : undefined}
-                              className="backdrop-blur-sm rounded-xl p-5"
-                              style={{
-                                background: `${color}0d`,
-                                border: `1px solid ${color}30`,
-                              }}
-                              data-testid={`program-card-${program.id}`}
-                            >
-                              {/* Top accent bar */}
-                              <div className="h-0.5 rounded-full mb-4 w-10" style={{ background: color }} />
-
-                              <div className={`flex items-start gap-4 mb-3 ${isRTL ? "flex-row-reverse" : ""}`}>
-                                <div
-                                  className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                                  style={{ background: `${color}20`, border: `1px solid ${color}50` }}
-                                >
-                                  <Icon className="w-4 h-4" style={{ color }} />
-                                </div>
-                                <div className="flex-1">
-                                  <span
-                                    className="uppercase tracking-[0.15em] font-medium block mb-0.5 text-xs"
-                                    style={{ color }}
-                                  >
-                                    {program.tagline}
-                                  </span>
-                                  <h4 className="text-xl sm:text-2xl font-light text-white leading-tight">
-                                    {program.name}
-                                  </h4>
-                                </div>
-                              </div>
-
-                              <p className="text-white/65 text-base sm:text-lg leading-relaxed mb-3">
-                                {program.description}
-                              </p>
-
-                              <div className="mb-4">
-                                <h5 className="text-white/40 uppercase tracking-[0.1em] mb-2 font-medium text-xs">
-                                  {language === "ar" ? "الإنجازات" : "Achievements"}
-                                </h5>
-                                <ul className="space-y-1.5">
-                                  {program.achievements?.slice(0, 3).map((achievement: string, idx: number) => (
-                                    <li key={idx} className={`flex items-center gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>
-                                      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: `${color}90` }} />
-                                      <span className="text-white/60 text-sm sm:text-base leading-snug">{achievement}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-
-                              <a href="#get-involved">
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  className="text-white bg-white/5 backdrop-blur-sm transition-colors"
-                                  style={{ borderColor: `${color}40` }}
-                                  data-testid={`program-cta-${program.id}`}
-                                >
-                                  <span className={`flex items-center gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>
-                                    {language === "ar" ? "انضم إلينا" : "Join Us"}
-                                    <ArrowIcon className="w-3.5 h-3.5" />
-                                  </span>
-                                </Button>
-                              </a>
-                            </motion.div>
-                          );
-                        })}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                <AnimatePresence mode="popLayout">
-                  {!isActive && (
-                    <motion.div
-                      key="arrow-indicator"
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.12, ease: EASE_OUT } }}
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0.01 }
-                          : { type: "spring", stiffness: 200, damping: 20 }
-                      }
-                      whileHover={
-                        !shouldReduceMotion
-                          ? { scale: 1.15, y: -3, transition: { type: "spring", stiffness: 400, damping: 18 } }
-                          : undefined
-                      }
-                      className={`absolute bottom-8 sm:bottom-12 lg:bottom-16 ${isRTL ? "left-8 sm:left-10 lg:left-16" : "right-8 sm:right-10 lg:right-16"}`}
-                      data-testid={`track-toggle-${track.id}`}
-                    >
-                      <motion.div className="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center bg-white/5 group-hover:border-[#D4A847]/50 group-hover:bg-[#D4A847]/10 transition-colors duration-300">
-                        <motion.div
-                          whileHover={!shouldReduceMotion ? { x: isRTL ? -2 : 2 } : undefined}
-                          transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                        >
-                          <ArrowIcon className="w-4 h-4 text-white/50 group-hover:text-[#D4A847]/80 transition-colors duration-300" />
-                        </motion.div>
-                      </motion.div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.div>
-          );
-        })}
-      </motion.div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }
