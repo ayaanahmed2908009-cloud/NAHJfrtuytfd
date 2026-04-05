@@ -80,8 +80,8 @@ export function TracksSection() {
                     isOpen ? "rounded-b-none" : ""
                   }`}
                   style={{
-                    background: isOpen ? tc.light : "rgba(255,255,255,0.03)",
-                    border: `1px solid ${isOpen ? tc.primary + "40" : "rgba(255,255,255,0.07)"}`,
+                    background: tc.light,
+                    border: `1px solid ${tc.primary}40`,
                     borderBottom: isOpen ? "none" : undefined,
                   }}
                 >
@@ -95,7 +95,7 @@ export function TracksSection() {
                       {/* Number */}
                       <span
                         className="text-5xl sm:text-6xl font-thin tabular-nums leading-none select-none transition-colors duration-300"
-                        style={{ color: isOpen ? tc.primary : "rgba(255,255,255,0.15)" }}
+                        style={{ color: tc.primary }}
                       >
                         {String(index + 1).padStart(2, "0")}
                       </span>
