@@ -97,32 +97,32 @@ export function Footer() {
             >
               {footer.contact.email}
             </a>
-
-            {/* Misk lockup — logo + big label */}
-            <div className={`mt-8 flex items-center gap-2 flex-nowrap whitespace-nowrap ${isRTL ? "flex-row-reverse" : ""}`}>
-              <div className="bg-white rounded-full shrink-0 w-24 h-24 flex items-center justify-center overflow-hidden">
-                <img
-                  src={miskLogo}
-                  alt="Misk Foundation"
-                  className="w-[90%] h-[90%] object-contain"
-                />
-              </div>
-              <p className="text-white font-black text-[25px] leading-none whitespace-nowrap">
-                {isRTL ? "مطلقة من مسك" : "Published by Misk"}
-              </p>
-            </div>
           </div>
         </motion.div>
 
-        {/* Copyright row */}
+        {/* Bottom bar — Misk badge + copyright */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="pt-6 border-t border-white/10"
+          className={`pt-6 border-t border-white/10 flex items-center justify-between gap-6 flex-wrap ${isRTL ? "flex-row-reverse" : ""}`}
         >
-          <p className={`text-sm text-white/40 ${isRTL ? "text-right" : "text-left"}`}>
+          {/* Misk badge — small & sleek */}
+          <div className={`flex items-center gap-3 ${isRTL ? "flex-row-reverse" : ""}`}>
+            <div className="bg-white rounded-full w-10 h-10 flex items-center justify-center overflow-hidden shrink-0">
+              <img
+                src={miskLogo}
+                alt="Misk Foundation"
+                className="w-[85%] h-[85%] object-contain"
+              />
+            </div>
+            <span className="text-white/70 text-sm font-semibold tracking-[0.12em] uppercase">
+              {isRTL ? "مطلقة من مسك" : "Published by Misk"}
+            </span>
+          </div>
+
+          <p className="text-sm text-white/40">
             &copy; {currentYear} {footer.copyright}
           </p>
         </motion.div>
