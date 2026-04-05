@@ -101,12 +101,13 @@ export function Footer() {
 
             {/* Misk lockup — logo + big label */}
             <div className={`mt-8 flex items-center gap-4 ${isRTL ? "flex-row-reverse" : ""}`}>
-              <img
-                src={miskLogo}
-                alt="Misk Foundation"
-                className="h-24 w-auto object-contain shrink-0"
-                style={{ mixBlendMode: "screen" }}
-              />
+              <div className="bg-white rounded-2xl p-3 shrink-0">
+                <img
+                  src={miskLogo}
+                  alt="Misk Foundation"
+                  className="h-40 w-auto object-contain"
+                />
+              </div>
               <p className={`text-white font-black leading-tight ${isRTL ? "text-right text-3xl" : "text-left text-2xl"}`}>
                 {footer.miskBadge}
               </p>
