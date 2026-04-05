@@ -110,11 +110,13 @@ export function Footer() {
         >
           {/* Misk badge — small & sleek */}
           <div className={`flex items-center gap-3 ${isRTL ? "flex-row-reverse" : ""}`}>
-            <img
-              src={miskLogo}
-              alt="Misk Foundation"
-              className="h-14 w-auto object-contain rounded-xl shrink-0"
-            />
+            <div className="w-16 h-16 rounded-full overflow-hidden shrink-0 bg-[#1a5c4a]">
+              <img
+                src={miskLogo}
+                alt="Misk Foundation"
+                className="w-full h-full object-cover"
+              />
+            </div>
             <span className="text-white/70 text-base font-semibold tracking-[0.12em] uppercase">
               {isRTL ? "مطلقة من مسك" : "Published by Misk"}
             </span>
