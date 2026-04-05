@@ -105,7 +105,7 @@ export function Footer() {
                 <img
                   src={miskLogo}
                   alt="Misk Foundation"
-                  className="w-full h-full object-contain"
+                  className="w-[85%] h-[85%] object-contain"
                 />
               </div>
               <p className="text-white font-black text-[25px] leading-none whitespace-nowrap">
