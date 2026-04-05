@@ -109,7 +109,7 @@ export function Footer() {
                 />
               </div>
               <p className="text-white font-black text-3xl leading-tight">
-                مطلقة من مسك
+                {isRTL ? "مطلقة من مسك" : "Published by Misk"}
               </p>
             </div>
           </div>
