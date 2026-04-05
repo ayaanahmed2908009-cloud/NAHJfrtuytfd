@@ -27,7 +27,7 @@ const boardMembers = [
 const generalMembers = [
   { nameAr: "ماجد إبراهيم محمد الدبيكل", nameEn: "Majed Ibrahim Al-Dubaikil", roleAr: "", roleEn: "", photo: photoMajed as string | undefined },
   { nameAr: "بدر صقر مسعود العتيبي", nameEn: "Badr Saqr Al-Otaibi", roleAr: "", roleEn: "", photo: photoBader as string | undefined },
-  { nameAr: "عبدالله عبدالرحمن صالح جبدل", nameEn: "Abdullah Abdulrahman Jabdal", roleAr: "", roleEn: "", photo: photoAbdullah as string | undefined },
+  { nameAr: "عبدالله عبدالرحمن صالح حبودل", nameEn: "Abdullah Abdulrahman Jabdal", roleAr: "", roleEn: "", photo: photoAbdullah as string | undefined },
   { nameAr: "رزان رفيق علي البنوي", nameEn: "Razan Rafiq Al-Banawi", roleAr: "", roleEn: "", photo: photoRazan as string | undefined },
   { nameAr: "نوف عبدالرحمن ناصر الربيعه", nameEn: "Nouf Abdulrahman Al-Rubaie", roleAr: "", roleEn: "", photo: undefined as string | undefined },
   { nameAr: "عبدالرحمن علي بن صالح الغامدي", nameEn: "Abdulrahman Ali Al-Ghamdi", roleAr: "", roleEn: "", photo: photoAbdulrahman as string | undefined },
