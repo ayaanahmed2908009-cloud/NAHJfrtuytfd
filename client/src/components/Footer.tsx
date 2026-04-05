@@ -98,6 +98,19 @@ export function Footer() {
             >
               {footer.contact.email}
             </a>
+
+            {/* Misk lockup — logo + big label */}
+            <div className={`mt-8 flex items-center gap-4 ${isRTL ? "flex-row-reverse" : ""}`}>
+              <img
+                src={miskLogo}
+                alt="Misk Foundation"
+                className="h-24 w-auto object-contain shrink-0"
+                style={{ mixBlendMode: "screen" }}
+              />
+              <p className={`text-white font-black leading-tight ${isRTL ? "text-right text-3xl" : "text-left text-2xl"}`}>
+                {footer.miskBadge}
+              </p>
+            </div>
           </div>
         </motion.div>
 
@@ -115,28 +128,6 @@ export function Footer() {
         </motion.div>
       </div>
 
-      {/* ── Misk lockup band ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        className="relative z-10 border-t border-white/[0.08] bg-black/20"
-        data-testid="footer-misk-band"
-      >
-        <div className={`max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-6 flex items-center gap-5 ${isRTL ? "flex-row-reverse" : ""}`}>
-          <p className="text-white/35 text-xs font-semibold tracking-[0.2em] uppercase shrink-0">
-            {footer.miskBadge}
-          </p>
-          {/* Misk logo — mix-blend-mode:screen removes the black background */}
-          <img
-            src={miskLogo}
-            alt="Misk Foundation — Mohammed Bin Salman Foundation"
-            className="h-14 sm:h-16 w-auto object-contain"
-            style={{ mixBlendMode: "screen" }}
-          />
-        </div>
-      </motion.div>
     </footer>
   );
 }
