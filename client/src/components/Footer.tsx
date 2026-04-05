@@ -108,7 +108,7 @@ export function Footer() {
                   className="w-full h-full object-contain"
                 />
               </div>
-              <p className="text-white font-black text-3xl leading-tight">
+              <p className="text-white font-black text-[25px] leading-tight">
                 {isRTL ? "مطلقة من مسك" : "Published by Misk"}
               </p>
             </div>
