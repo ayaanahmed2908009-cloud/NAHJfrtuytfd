@@ -15,6 +15,12 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   users: Users,
 };
 
+const programColors: Record<string, string> = {
+  nahjak:  "#6BBF8E",
+  resala:  "#D4A847",
+  badir:   "#2BB9D6",
+};
+
 const SPRING = { type: "spring" as const, stiffness: 80, damping: 20, mass: 0.9 };
 const FAST_SPRING = { type: "spring" as const, stiffness: 120, damping: 22, mass: 0.7 };
 const EASE = [0.32, 0.72, 0, 1] as const;
@@ -201,12 +207,14 @@ export function TracksSection() {
                         <div className={`flex gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>
                           {trackPrograms.map((prog: any) => {
                             const Icon = iconMap[prog.icon] || Heart;
+                            const color = programColors[prog.id] || "#D4A847";
                             return (
                               <div
                                 key={prog.id}
-                                className="w-8 h-8 rounded-full border border-[#D4A847]/30 flex items-center justify-center bg-white/5"
+                                className="w-8 h-8 rounded-full flex items-center justify-center bg-white/5"
+                                style={{ border: `1px solid ${color}50` }}
                               >
-                                <Icon className="w-4 h-4 text-[#D4A847]/70" />
+                                <Icon className="w-4 h-4" style={{ color: `${color}bb` }} />
                               </div>
                             );
                           })}
@@ -238,6 +246,7 @@ export function TracksSection() {
                       <div className="space-y-4">
                         {trackPrograms.map((program: any, progIndex: number) => {
                           const Icon = iconMap[program.icon] || Heart;
+                          const color = programColors[program.id] || "#D4A847";
                           return (
                             <motion.div
                               key={program.id}
@@ -246,30 +255,36 @@ export function TracksSection() {
                               transition={
                                 shouldReduceMotion
                                   ? { duration: 0.01 }
-                                  : {
-                                      ...FAST_SPRING,
-                                      delay: 0.12 + progIndex * 0.08,
-                                    }
+                                  : { ...FAST_SPRING, delay: 0.12 + progIndex * 0.08 }
                               }
                               whileHover={
                                 !shouldReduceMotion
-                                  ? {
-                                      scale: 1.02,
-                                      y: -2,
-                                      transition: { type: "spring", stiffness: 300, damping: 20 },
-                                    }
+                                  ? { scale: 1.02, y: -2, transition: { type: "spring", stiffness: 300, damping: 20 } }
                                   : undefined
                               }
                               whileTap={!shouldReduceMotion ? { scale: 0.98, y: 0 } : undefined}
-                              className="bg-white/5 backdrop-blur-sm rounded-xl p-5 border border-white/10"
+                              className="backdrop-blur-sm rounded-xl p-5"
+                              style={{
+                                background: `${color}0d`,
+                                border: `1px solid ${color}30`,
+                              }}
                               data-testid={`program-card-${program.id}`}
                             >
+                              {/* Top accent bar */}
+                              <div className="h-0.5 rounded-full mb-4 w-10" style={{ background: color }} />
+
                               <div className={`flex items-start gap-4 mb-3 ${isRTL ? "flex-row-reverse" : ""}`}>
-                                <div className="w-10 h-10 rounded-full border border-[#D4A847]/40 flex items-center justify-center bg-white/5 flex-shrink-0">
-                                  <Icon className="w-4 h-4 text-[#D4A847]" />
+                                <div
+                                  className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+                                  style={{ background: `${color}20`, border: `1px solid ${color}50` }}
+                                >
+                                  <Icon className="w-4 h-4" style={{ color }} />
                                 </div>
                                 <div className="flex-1">
-                                  <span className="text-[#D4A847] uppercase tracking-[0.15em] font-medium block mb-0.5 text-xs">
+                                  <span
+                                    className="uppercase tracking-[0.15em] font-medium block mb-0.5 text-xs"
+                                    style={{ color }}
+                                  >
                                     {program.tagline}
                                   </span>
                                   <h4 className="text-xl sm:text-2xl font-light text-white leading-tight">
@@ -288,14 +303,9 @@ export function TracksSection() {
                                 </h5>
                                 <ul className="space-y-1.5">
                                   {program.achievements?.slice(0, 3).map((achievement: string, idx: number) => (
-                                    <li
-                                      key={idx}
-                                      className={`flex items-center gap-2 ${isRTL ? "flex-row-reverse" : ""}`}
-                                    >
-                                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4A847]/60 flex-shrink-0" />
-                                      <span className="text-white/60 text-sm sm:text-base leading-snug">
-                                        {achievement}
-                                      </span>
+                                    <li key={idx} className={`flex items-center gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>
+                                      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: `${color}90` }} />
+                                      <span className="text-white/60 text-sm sm:text-base leading-snug">{achievement}</span>
                                     </li>
                                   ))}
                                 </ul>
@@ -305,7 +315,8 @@ export function TracksSection() {
                                 <Button
                                   variant="outline"
                                   size="sm"
-                                  className="border-white/20 text-white bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors"
+                                  className="text-white bg-white/5 backdrop-blur-sm transition-colors"
+                                  style={{ borderColor: `${color}40` }}
                                   data-testid={`program-cta-${program.id}`}
                                 >
                                   <span className={`flex items-center gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>

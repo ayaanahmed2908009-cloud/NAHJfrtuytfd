@@ -8,6 +8,7 @@ import { FounderSection } from "@/components/FounderSection";
 import { ReachSection } from "@/components/ReachSection";
 import { GetInvolvedSection } from "@/components/GetInvolvedSection";
 import { PartnersSection } from "@/components/PartnersSection";
+import { PublicationsPreview } from "@/components/PublicationsPreview";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/lib/language-context";
 
@@ -71,6 +72,8 @@ export default function Home() {
         
         <FounderSection />
         
+        <PublicationsPreview />
+
         <PartnersSection />
         
         <GetInvolvedSection />
