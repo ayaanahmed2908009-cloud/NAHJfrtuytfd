@@ -100,7 +100,7 @@ export function Footer() {
             </a>
 
             {/* Misk lockup — logo + big label */}
-            <div className={`mt-8 flex items-center gap-4 ${isRTL ? "flex-row-reverse" : ""}`}>
+            <div className={`mt-8 flex items-center gap-4 flex-nowrap ${isRTL ? "flex-row-reverse" : ""}`}>
               <div className="bg-white rounded-full p-3 shrink-0 w-40 h-40 flex items-center justify-center overflow-hidden">
                 <img
                   src={miskLogo}
