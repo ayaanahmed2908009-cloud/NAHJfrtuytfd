@@ -11,7 +11,7 @@ const programs = [
     nameEn: "Badir",
     taglineAr: "التطوع المجتمعي",
     taglineEn: "Community Volunteering",
-    color: "#2BB9D6",
+    color: "#8B5CF6",
     HeaderIcon: HandHeart,
     metrics: [
       { value: "15,000+", labelEn: "Hours of Volunteering",  labelAr: "ساعة تطوع",   Icon: Clock    },
@@ -25,7 +25,7 @@ const programs = [
     nameEn: "Resaleh",
     taglineAr: "الإلهام المهني",
     taglineEn: "Professional Inspiration",
-    color: "#D4A847",
+    color: "#2BB9D6",
     HeaderIcon: Mic,
     metrics: [
       { value: "400+",   labelEn: "Attendees",       labelAr: "حاضر",       Icon: Users    },
@@ -39,7 +39,7 @@ const programs = [
     nameEn: "Nommakin",
     taglineAr: "التمكين المهني",
     taglineEn: "Career Empowerment",
-    color: "#6BBF8E",
+    color: "#EAB308",
     HeaderIcon: Briefcase,
     metrics: [
       { value: "200+",    labelEn: "Internships",          labelAr: "تدريب",         Icon: Briefcase },

@@ -16,9 +16,9 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 const programColors: Record<string, string> = {
-  nahjak:  "#6BBF8E",
-  resala:  "#D4A847",
-  badir:   "#2BB9D6",
+  nahjak:  "#EAB308",
+  resala:  "#2BB9D6",
+  badir:   "#8B5CF6",
 };
 
 const SPRING = { type: "spring" as const, stiffness: 80, damping: 20, mass: 0.9 };

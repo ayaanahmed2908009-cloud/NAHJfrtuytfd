@@ -153,7 +153,7 @@ export const siteContent = {
         email: "info@nahj.org.sa",
       },
       copyright: "نهج. جميع الحقوق محفوظة.",
-      miskBadge: "بدعم من مؤسسة مسك",
+      miskBadge: "صادر بدعم من مؤسسة مسك",
     },
   },
 
@@ -311,7 +311,7 @@ export const siteContent = {
         email: "info@nahj.org.sa",
       },
       copyright: "Nahj. All rights reserved.",
-      miskBadge: "Supported by Misk Foundation",
+      miskBadge: "Published by Misk Foundation",
     },
   },
 };
