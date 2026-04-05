@@ -311,7 +311,7 @@ export const siteContent = {
         email: "info@nahj.org.sa",
       },
       copyright: "Nahj. All rights reserved.",
-      miskBadge: "Published by Misk Foundation",
+      miskBadge: "Published by Misk",
     },
   },
 };
