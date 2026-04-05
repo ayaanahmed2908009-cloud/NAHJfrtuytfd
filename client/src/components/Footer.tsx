@@ -22,7 +22,6 @@ export function Footer() {
         style={{ backgroundImage: `url(${sectionBg})` }}
       />
       <div className="absolute inset-0 bg-[#0a2a3a]/90" />
-
       {/* Main footer content */}
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-16 pb-10">
         <motion.div
@@ -101,7 +100,7 @@ export function Footer() {
 
             {/* Misk lockup — logo + big label */}
             <div className={`mt-8 flex items-center gap-2 flex-nowrap whitespace-nowrap ${isRTL ? "flex-row-reverse" : ""}`}>
-              <div className="bg-white rounded-full p-3 shrink-0 w-40 h-40 flex items-center justify-center overflow-hidden">
+              <div className="bg-white rounded-full p-3 shrink-0 w-40 h-40 flex items-center justify-center overflow-hidden pl-[10px] pr-[10px] pt-[10px] pb-[10px]">
                 <img
                   src={miskLogo}
                   alt="Misk Foundation"
@@ -128,7 +127,6 @@ export function Footer() {
           </p>
         </motion.div>
       </div>
-
     </footer>
   );
 }
