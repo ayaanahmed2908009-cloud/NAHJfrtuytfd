@@ -13,6 +13,7 @@ import photoSara from "@assets/62e9bca9-b599-4591-a249-2abd0b2f21bb_177512358624
 import photoLama from "@assets/08338603-0a4d-4e8f-9839-7755a7771cbb_1775123586245.jpeg";
 import photoOthman from "@assets/f5346d8f-a517-4db7-8a8c-ceb5a4d57d66_1775123586245.jpeg";
 import photoRakan from "@assets/B78A1104_copy_1775407948911.jpg";
+import photoAbdullah from "@assets/PHOTO-2026-03-31-15-00-11_1775408019139.jpg";
 
 const boardMembers = [
   { nameAr: "عثمان ناصر عبدالحميد المعمر", nameEn: "Othman Nasser Al-Muammar", roleAr: "رئيس المجلس", roleEn: "Board Chairman", photo: photoOthman as string | undefined },
@@ -26,7 +27,7 @@ const boardMembers = [
 const generalMembers = [
   { nameAr: "ماجد إبراهيم محمد الدبيكل", nameEn: "Majed Ibrahim Al-Dubaikil", roleAr: "", roleEn: "", photo: photoMajed as string | undefined },
   { nameAr: "بدر صقر مسعود العتيبي", nameEn: "Badr Saqr Al-Otaibi", roleAr: "", roleEn: "", photo: photoBader as string | undefined },
-  { nameAr: "عبدالله عبدالرحمن صالح جبدل", nameEn: "Abdullah Abdulrahman Jabdal", roleAr: "", roleEn: "", photo: undefined as string | undefined },
+  { nameAr: "عبدالله عبدالرحمن صالح جبدل", nameEn: "Abdullah Abdulrahman Jabdal", roleAr: "", roleEn: "", photo: photoAbdullah as string | undefined },
   { nameAr: "رزان رفيق علي البنوي", nameEn: "Razan Rafiq Al-Banawi", roleAr: "", roleEn: "", photo: photoRazan as string | undefined },
   { nameAr: "نوف عبدالرحمن ناصر الربيعه", nameEn: "Nouf Abdulrahman Al-Rubaie", roleAr: "", roleEn: "", photo: undefined as string | undefined },
   { nameAr: "عبدالرحمن علي بن صالح الغامدي", nameEn: "Abdulrahman Ali Al-Ghamdi", roleAr: "", roleEn: "", photo: photoAbdulrahman as string | undefined },
