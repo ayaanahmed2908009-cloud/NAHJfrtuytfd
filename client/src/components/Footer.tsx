@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { useLocation, Link } from "wouter";
 import nahjLogo from "@assets/NAHJ-removebg-preview_1768490166612.png";
-import miskLogo from "@assets/PHOTO-2026-04-05-20-21-07_1775409707032.jpg";
+import miskLogo from "@assets/Screenshot_2026-04-05_at_8.24.10_PM_1775409854248.png";
 
 import sectionBg from "@assets/PHOTO-2024-07-14-22-27-03_1768311299557.jpg";
 
