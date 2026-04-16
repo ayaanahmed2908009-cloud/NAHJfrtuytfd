@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useParams, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
@@ -105,6 +106,10 @@ export default function ProgramPage() {
   const Icon = meta.icon;
   const lang = language === "ar" ? "ar" : "en";
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [id]);
+
   if (!program) {
     navigate("/");
     return null;
@@ -126,14 +131,15 @@ export default function ProgramPage() {
         {/* Extra dark vignette at bottom */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
 
-        {/* Back button */}
-        <div className="absolute top-24 left-6 sm:left-10 lg:left-16 z-20">
+        {/* Back button — top right */}
+        <div className="absolute top-24 right-6 sm:right-10 lg:right-16 z-20">
           <button
             onClick={() => navigate("/")}
-            className={`flex items-center gap-2 text-white/60 hover:text-white transition-colors duration-200 text-sm font-medium ${isRTL ? "flex-row-reverse" : ""}`}
+            className={`flex items-center gap-2 text-white/70 hover:text-white transition-all duration-200 text-sm font-semibold px-4 py-2 rounded-full backdrop-blur-sm ${isRTL ? "flex-row-reverse" : ""}`}
+            style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}
           >
             <BackIcon className="w-4 h-4" />
-            {language === "ar" ? "العودة" : "Back"}
+            {language === "ar" ? "العودة للرئيسية" : "Back to Home"}
           </button>
         </div>
 
