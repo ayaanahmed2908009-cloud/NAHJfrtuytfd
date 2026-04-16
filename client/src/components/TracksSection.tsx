@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, Heart, Briefcase, Users } from "lucide-react";
 
@@ -25,6 +26,7 @@ export function TracksSection() {
   const { tracks } = content;
   const [activeProgram, setActiveProgram] = useState<string | null>(null);
   const [pendingProgram, setPendingProgram] = useState<string | null>(null);
+  const [, navigate] = useLocation();
   
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
@@ -274,6 +276,7 @@ export function TracksSection() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.35, ease: EASE, delay: 0.45 }}
+                        className={`flex items-center gap-4 flex-wrap ${isRTL ? 'flex-row-reverse' : ''}`}
                       >
                         <a href="#get-involved">
                           <Button
@@ -288,6 +291,18 @@ export function TracksSection() {
                             </span>
                           </Button>
                         </a>
+                        <Button
+                          size="lg"
+                          onClick={(e) => { e.stopPropagation(); navigate(`/programs/${program.id}`); }}
+                          className="text-base px-6 py-3 font-semibold transition-all duration-300 hover:brightness-110"
+                          style={{ background: "#D4A847", color: "#000" }}
+                          data-testid={`program-view-more-${program.id}`}
+                        >
+                          <span className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                            {language === 'ar' ? 'اعرف المزيد' : 'View More'}
+                            <ArrowIcon className="w-4 h-4" />
+                          </span>
+                        </Button>
                       </motion.div>
                     </motion.div>
                   )}

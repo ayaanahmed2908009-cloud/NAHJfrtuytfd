@@ -9,6 +9,7 @@ import Home from "@/pages/Home";
 import Members from "@/pages/Members";
 import Publications from "@/pages/Publications";
 import Admin from "@/pages/Admin";
+import ProgramPage from "@/pages/ProgramPage";
 
 function AnimatedRoutes() {
   const shouldReduceMotion = useReducedMotion();
@@ -51,6 +52,18 @@ function AnimatedRoutes() {
           </motion.div>
         </Route>
         <Route path="/admin" component={Admin} />
+        <Route path="/programs/:id">
+          {(params) => (
+            <motion.div
+              key={`program-${params.id}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={pageTransition}
+            >
+              <ProgramPage />
+            </motion.div>
+          )}
+        </Route>
         <Route path="/:rest*">
           <Redirect to="/" />
         </Route>
