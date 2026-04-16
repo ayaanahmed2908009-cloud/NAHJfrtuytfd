@@ -110,7 +110,7 @@ export function TracksSection() {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.55, delay: index * 0.1, ease: EASE }}
                 whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                className="group relative flex flex-col rounded-2xl overflow-hidden"
+                className="group relative flex flex-col rounded-2xl overflow-hidden aspect-square"
                 style={{
                   background: `linear-gradient(145deg, ${s.gradientFrom} 0%, ${s.gradientTo} 100%)`,
                   border: `1px solid ${s.border}`,
