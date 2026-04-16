@@ -376,20 +376,24 @@ export default function ProgramPage() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="/#get-involved">
-                <Button
-                  size="lg"
-                  className="text-base font-bold px-10 py-4 rounded-2xl transition-all duration-300 hover:scale-105 hover:shadow-2xl"
-                  style={{
-                    background: meta.color,
-                    color: "#000",
-                    boxShadow: `0 0 30px ${meta.colorMid}`,
-                  }}
-                  data-testid={`book-seat-${id}`}
-                >
-                  {language === "ar" ? "سجّل الآن" : "Register Now"}
-                </Button>
-              </a>
+              <Button
+                size="lg"
+                onClick={() => {
+                  navigate("/");
+                  setTimeout(() => {
+                    document.getElementById("get-involved")?.scrollIntoView({ behavior: "smooth" });
+                  }, 300);
+                }}
+                className="text-base font-bold px-10 py-4 rounded-2xl transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+                style={{
+                  background: meta.color,
+                  color: "#000",
+                  boxShadow: `0 0 30px ${meta.colorMid}`,
+                }}
+                data-testid={`book-seat-${id}`}
+              >
+                {language === "ar" ? "سجّل الآن" : "Register Now"}
+              </Button>
               <button
                 onClick={() => navigate("/")}
                 className="text-base font-medium px-8 py-4 rounded-2xl border transition-all duration-300 hover:bg-white/5"
