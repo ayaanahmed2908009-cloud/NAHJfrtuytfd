@@ -18,8 +18,8 @@ import photoAbdullah from "@assets/PHOTO-2026-03-31-15-00-11_1775408019139.jpg";
 const boardMembers = [
   { nameAr: "عثمان ناصر عبدالحميد المعمر", nameEn: "Othman Nasser Al-Muammar", roleAr: "رئيس المجلس", roleEn: "Board Chairman", photo: photoOthman as string | undefined },
   { nameAr: "راكان بدر صقر العتيبي", nameEn: "Rakan Badr Al-Otaibi", roleAr: "نائب رئيس مجلس الإدارة", roleEn: "Vice Chairman", photo: photoRakan as string | undefined },
-  { nameAr: "لولو طارق عبدالرحمن القرعاوي", nameEn: "Lulu Tariq Al-Qur'awi", roleAr: "", roleEn: "", photo: undefined as string | undefined },
-  { nameAr: "ساره فهد عيسى المشاري", nameEn: "Sara Fahad Al-Mashari", roleAr: "", roleEn: "", photo: photoSara as string | undefined },
+  { nameAr: "لولو طارق عبدالرحمن القرعاوي", nameEn: "Lolo Algarawi", roleAr: "", roleEn: "", photo: undefined as string | undefined },
+  { nameAr: "ساره فهد عيسى المشاري", nameEn: "Sara Almeshari", roleAr: "", roleEn: "", photo: photoSara as string | undefined },
   { nameAr: "سديم محمد بن حسن الهزاني", nameEn: "Sudaim Mohammed Al-Hazani", roleAr: "", roleEn: "", photo: undefined as string | undefined },
   { nameAr: "لمى نبيل محمد القاضي", nameEn: "Lama Nabil Al-Qadi", roleAr: "", roleEn: "", photo: photoLama as string | undefined },
 ];
