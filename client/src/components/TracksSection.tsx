@@ -17,6 +17,36 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   users: Users,
 };
 
+const programColors: Record<string, {
+  primary: string;
+  overlay: string;
+  overlayActive: string;
+  gradient: string;
+  border: string;
+}> = {
+  nahjak: {
+    primary: "#D4A847",
+    overlay: "rgba(212,140,10,0.38)",
+    overlayActive: "rgba(212,140,10,0.55)",
+    gradient: "linear-gradient(to top, rgba(100,60,0,0.92) 0%, rgba(60,35,0,0.5) 45%, transparent 100%)",
+    border: "rgba(212,168,71,0.6)",
+  },
+  resala: {
+    primary: "#2BB9D6",
+    overlay: "rgba(0,100,130,0.42)",
+    overlayActive: "rgba(0,100,130,0.58)",
+    gradient: "linear-gradient(to top, rgba(0,40,60,0.92) 0%, rgba(0,25,45,0.5) 45%, transparent 100%)",
+    border: "rgba(43,185,214,0.6)",
+  },
+  badir: {
+    primary: "#a78bfa",
+    overlay: "rgba(80,30,160,0.42)",
+    overlayActive: "rgba(80,30,160,0.58)",
+    gradient: "linear-gradient(to top, rgba(30,5,70,0.92) 0%, rgba(20,5,50,0.5) 45%, transparent 100%)",
+    border: "rgba(167,139,250,0.6)",
+  },
+};
+
 const TRANSITION_DURATION = 0.6;
 const EASE = [0.32, 0.72, 0, 1];
 const EASE_OUT = [0, 0, 0.2, 1];
@@ -108,6 +138,7 @@ export function TracksSection() {
           const Icon = iconMap[program.icon] || Heart;
           const isActive = activeProgram === program.id;
           const hasActive = activeProgram !== null;
+          const pc = programColors[program.id] || programColors.nahjak;
           
           return (
             <motion.div
@@ -125,41 +156,43 @@ export function TracksSection() {
               onAnimationComplete={handleAnimationComplete}
               className={`relative overflow-hidden cursor-pointer group min-h-[60vh] lg:min-h-screen ${
                 index < allPrograms.length - 1 ? 'border-b lg:border-b-0 lg:border-r' : ''
-              } ${isRTL && index < allPrograms.length - 1 ? 'lg:border-r-0 lg:border-l' : ''} border-white/10`}
+              } ${isRTL && index < allPrograms.length - 1 ? 'lg:border-r-0 lg:border-l' : ''}`}
+              style={{ borderColor: pc.border }}
               onClick={() => handleProgramClick(program.id)}
               data-testid={`program-card-${program.id}`}
             >
+              {/* Colored top accent bar */}
+              <div className="absolute top-0 left-0 right-0 h-1 z-20" style={{ background: pc.primary }} />
+
               <motion.div 
                 className="absolute inset-0"
-                animate={{
-                  scale: isActive ? 1.03 : 1,
-                }}
+                animate={{ scale: isActive ? 1.03 : 1 }}
                 transition={{ duration: TRANSITION_DURATION * 1.5, ease: EASE }}
               >
                 <motion.div 
                   className="absolute inset-0 bg-cover bg-center will-change-[filter,transform]"
                   style={{ backgroundImage: `url(${programImages[index % programImages.length]})` }}
-                  animate={{
-                    filter: isActive ? 'blur(4px)' : 'blur(0px)',
-                  }}
+                  animate={{ filter: isActive ? 'blur(4px)' : 'blur(0px)' }}
                   transition={{ duration: TRANSITION_DURATION * 0.8, ease: EASE }}
                 />
-                <motion.div 
-                  className="absolute inset-0 bg-[#0a2a3a]"
-                  animate={{
-                    opacity: isActive ? 0.55 : 0.45,
-                  }}
+                {/* Program-specific colored overlay */}
+                <motion.div
+                  className="absolute inset-0"
+                  style={{ background: isActive ? pc.overlayActive : pc.overlay }}
+                  animate={{ opacity: 1 }}
                   transition={{ duration: TRANSITION_DURATION, ease: EASE }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a2a3a] via-[#0a2a3a]/25 to-transparent" />
+                {/* Dark gradient from bottom */}
+                <div className="absolute inset-0" style={{ background: pc.gradient }} />
               </motion.div>
               
               <div className={`relative z-10 h-full flex flex-col justify-end p-6 sm:p-10 lg:p-16 pb-10 sm:pb-16 lg:pb-24 ${isRTL ? 'text-right' : 'text-left'}`}>
                 
                 <motion.span
-                  className="text-white/20 text-6xl sm:text-8xl lg:text-9xl font-thin absolute top-20 lg:top-8 right-8 select-none"
+                  className="text-6xl sm:text-8xl lg:text-9xl font-thin absolute top-20 lg:top-8 right-8 select-none"
+                  style={{ color: pc.primary }}
                   animate={{ 
-                    opacity: isActive ? 0 : 0.2,
+                    opacity: isActive ? 0 : 0.25,
                     scale: isActive ? 0.95 : 1,
                   }}
                   transition={{ duration: 0.4, ease: EASE }}
@@ -169,19 +202,18 @@ export function TracksSection() {
 
                 <div className={`flex items-end gap-4 sm:gap-5 mb-5 sm:mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <motion.div 
-                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-[#D4A847]/40 flex items-center justify-center backdrop-blur-sm bg-white/5 flex-shrink-0"
-                    animate={{ 
-                      scale: isActive ? 1.03 : 1,
-                      borderColor: isActive ? 'rgba(212, 168, 71, 0.6)' : 'rgba(212, 168, 71, 0.4)',
-                    }}
+                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center backdrop-blur-sm flex-shrink-0"
+                    style={{ background: `${pc.primary}20`, border: `1.5px solid ${pc.primary}60` }}
+                    animate={{ scale: isActive ? 1.08 : 1 }}
                     transition={{ duration: 0.45, ease: EASE }}
                   >
-                    <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-[#D4A847]" />
+                    <Icon className="w-6 h-6 sm:w-7 sm:h-7" style={{ color: pc.primary }} />
                   </motion.div>
                   
                   <div className="flex-1 min-w-0">
                     <motion.span 
-                      className="text-[#D4A847] text-sm sm:text-base uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium block mb-1 sm:mb-2"
+                      className="text-sm sm:text-base uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold block mb-1 sm:mb-2"
+                      style={{ color: pc.primary }}
                       animate={{ 
                         opacity: hasActive && !isActive ? 0 : 1,
                         y: hasActive && !isActive ? -4 : 0,
@@ -295,7 +327,7 @@ export function TracksSection() {
                           size="lg"
                           onClick={(e) => { e.stopPropagation(); navigate(`/programs/${program.id}`); }}
                           className="text-base px-6 py-3 font-semibold transition-all duration-300 hover:brightness-110"
-                          style={{ background: "#D4A847", color: "#000" }}
+                          style={{ background: pc.primary, color: "#000" }}
                           data-testid={`program-view-more-${program.id}`}
                         >
                           <span className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
