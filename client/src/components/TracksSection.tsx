@@ -25,25 +25,25 @@ const programColors: Record<string, {
   border: string;
 }> = {
   nahjak: {
-    primary: "#D4A847",
-    overlay: "rgba(212,140,10,0.38)",
-    overlayActive: "rgba(212,140,10,0.55)",
-    gradient: "linear-gradient(to top, rgba(100,60,0,0.92) 0%, rgba(60,35,0,0.5) 45%, transparent 100%)",
-    border: "rgba(212,168,71,0.6)",
+    primary: "#4B8BFF",
+    overlay: "rgba(30,80,200,0.38)",
+    overlayActive: "rgba(30,80,200,0.55)",
+    gradient: "linear-gradient(to top, rgba(5,15,60,0.92) 0%, rgba(10,20,70,0.5) 45%, transparent 100%)",
+    border: "rgba(75,139,255,0.6)",
   },
   resala: {
-    primary: "#2BB9D6",
-    overlay: "rgba(0,100,130,0.42)",
-    overlayActive: "rgba(0,100,130,0.58)",
-    gradient: "linear-gradient(to top, rgba(0,40,60,0.92) 0%, rgba(0,25,45,0.5) 45%, transparent 100%)",
-    border: "rgba(43,185,214,0.6)",
+    primary: "#F5C842",
+    overlay: "rgba(160,110,0,0.42)",
+    overlayActive: "rgba(160,110,0,0.58)",
+    gradient: "linear-gradient(to top, rgba(60,40,0,0.92) 0%, rgba(80,55,0,0.5) 45%, transparent 100%)",
+    border: "rgba(245,200,66,0.6)",
   },
   badir: {
-    primary: "#a78bfa",
-    overlay: "rgba(80,30,160,0.42)",
-    overlayActive: "rgba(80,30,160,0.58)",
-    gradient: "linear-gradient(to top, rgba(30,5,70,0.92) 0%, rgba(20,5,50,0.5) 45%, transparent 100%)",
-    border: "rgba(167,139,250,0.6)",
+    primary: "#22C55E",
+    overlay: "rgba(10,90,35,0.42)",
+    overlayActive: "rgba(10,90,35,0.58)",
+    gradient: "linear-gradient(to top, rgba(5,35,15,0.92) 0%, rgba(10,45,20,0.5) 45%, transparent 100%)",
+    border: "rgba(34,197,94,0.6)",
   },
 };
 

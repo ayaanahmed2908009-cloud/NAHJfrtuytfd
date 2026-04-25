@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/lib/language-context";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, ImageOff } from "lucide-react";
 import type { Publication } from "@shared/schema";
 
 const SPRING = { type: "spring" as const, stiffness: 85, damping: 18, mass: 0.9 };
@@ -133,54 +133,73 @@ export default function Publications() {
                       !shouldReduceMotion
                         ? {
                             y: -4,
-                            scale: 1.01,
                             boxShadow: "0 16px 40px -12px rgba(0,0,0,0.12)",
                             transition: { type: "spring", stiffness: 280, damping: 22 },
                           }
                         : undefined
                     }
-                    whileTap={!shouldReduceMotion ? { scale: 0.99, y: -1 } : undefined}
-                    className="group p-8 border border-black/10 rounded-lg hover:border-[#D4A847] transition-colors duration-300"
+                    className="group overflow-hidden border border-black/10 rounded-2xl hover:border-[#D4A847]/60 transition-all duration-300"
                     data-testid={`publication-card-${pub.id}`}
                   >
-                    <div className="flex items-start gap-6">
-                      <div className="flex-1">
-                        <h2
-                          className="text-2xl md:text-3xl font-bold text-black mb-3 group-hover:text-[#D4A847] transition-colors"
-                          data-testid={`publication-title-${pub.id}`}
-                        >
-                          {language === "ar" ? pub.titleAr : pub.titleEn}
-                        </h2>
-
-                        {(language === "ar" ? pub.descriptionAr : pub.descriptionEn) && (
-                          <p className="text-black/60 text-lg mb-4" data-testid={`publication-desc-${pub.id}`}>
-                            {language === "ar" ? pub.descriptionAr : pub.descriptionEn}
-                          </p>
-                        )}
-
-                        <p className="text-sm text-black/40 mb-6" data-testid={`publication-date-${pub.id}`}>
-                          {pub.date}
-                        </p>
-
-                        {pub.link && pub.link !== "#" ? (
-                          <a
-                            href={pub.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-6 py-3 bg-[#D4A847] text-white font-semibold rounded-lg hover:bg-[#c1941e] transition-colors duration-300"
-                            data-testid={`publication-link-${pub.id}`}
-                          >
-                            {language === "ar" ? "اقرأ المنشور" : "Read Publication"}
-                            <ExternalLink className="w-4 h-4" />
-                          </a>
+                    <div className={`flex flex-col sm:flex-row ${isRTL ? "sm:flex-row-reverse" : ""}`}>
+                      {/* Photo */}
+                      <div className="sm:w-56 lg:w-72 shrink-0">
+                        {pub.imageUrl ? (
+                          <div className="h-52 sm:h-full min-h-[200px] overflow-hidden">
+                            <img
+                              src={pub.imageUrl}
+                              alt={language === "ar" ? pub.titleAr : pub.titleEn}
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                          </div>
                         ) : (
-                          <span
-                            className="inline-flex items-center gap-2 px-6 py-3 bg-black/10 text-black/40 font-semibold rounded-lg cursor-default select-none"
-                            data-testid={`publication-link-${pub.id}`}
-                          >
-                            {language === "ar" ? "قريبًا" : "Coming Soon"}
-                          </span>
+                          <div className="h-52 sm:h-full min-h-[200px] bg-gradient-to-br from-[#0a2a3a]/5 to-[#D4A847]/5 flex items-center justify-center">
+                            <ImageOff className="w-10 h-10 text-[#0a2a3a]/15" />
+                          </div>
                         )}
+                      </div>
+
+                      {/* Content */}
+                      <div className={`flex-1 p-7 sm:p-8 flex flex-col justify-between ${isRTL ? "text-right" : "text-left"}`}>
+                        <div>
+                          <p className="text-xs font-bold tracking-widest uppercase text-[#D4A847] mb-3" data-testid={`publication-date-${pub.id}`}>
+                            {pub.date}
+                          </p>
+                          <h2
+                            className="text-2xl md:text-3xl font-bold text-black mb-3 group-hover:text-[#D4A847] transition-colors leading-snug"
+                            data-testid={`publication-title-${pub.id}`}
+                          >
+                            {language === "ar" ? pub.titleAr : pub.titleEn}
+                          </h2>
+
+                          {(language === "ar" ? pub.descriptionAr : pub.descriptionEn) && (
+                            <p className="text-black/60 text-base mb-6" data-testid={`publication-desc-${pub.id}`}>
+                              {language === "ar" ? pub.descriptionAr : pub.descriptionEn}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          {pub.link && pub.link !== "#" ? (
+                            <a
+                              href={pub.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 px-6 py-3 bg-[#D4A847] text-white font-semibold rounded-xl hover:bg-[#c1941e] transition-colors duration-300"
+                              data-testid={`publication-link-${pub.id}`}
+                            >
+                              {language === "ar" ? "اقرأ المنشور" : "Read Publication"}
+                              <ExternalLink className="w-4 h-4" />
+                            </a>
+                          ) : (
+                            <span
+                              className="inline-flex items-center gap-2 px-6 py-3 bg-black/10 text-black/40 font-semibold rounded-xl cursor-default select-none"
+                              data-testid={`publication-link-${pub.id}`}
+                            >
+                              {language === "ar" ? "قريبًا" : "Coming Soon"}
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </motion.article>

@@ -59,6 +59,13 @@ export const siteContent = {
                 "100+ شركة ومؤسسة شريكة",
                 "85% نسبة رضا المتدربين",
               ],
+              activities: [
+                { title: "التدريب الصيفي", description: "فرص تدريبية في كبرى الشركات السعودية والعالمية" },
+                { title: "ورش تطوير المهارات", description: "جلسات تدريبية متخصصة في مهارات القرن الحادي والعشرين" },
+                { title: "لقاءات مع المحترفين", description: "تواصل مباشر مع قيادات ومحترفين من مختلف القطاعات" },
+                { title: "الإرشاد المهني", description: "برنامج مرافق مهني يربطك بمتخصص في مجالك" },
+                { title: "المحاكاة الوظيفية", description: "تجربة يوم عمل حقيقي داخل بيئة مؤسسية متكاملة" },
+              ],
             },
             {
               id: "resala",
@@ -71,6 +78,13 @@ export const siteContent = {
                 "200+ جلسة تعريفية",
                 "150+ متحدث ملهم",
                 "آلاف الطلاب المستفيدين",
+              ],
+              activities: [
+                { title: "جلسات الخبراء", description: "حوارات مباشرة مع متخصصين من مختلف المجالات المهنية" },
+                { title: "محاضرات التعريف المهني", description: "تعرّف على متطلبات وتفاصيل كل مسار وظيفي" },
+                { title: "حلقات النقاش المفتوحة", description: "نقاشات جماعية حول توجهات سوق العمل ومستقبل المهن" },
+                { title: "قصص النجاح", description: "استمع إلى تجارب حقيقية ملهمة من شباب اليوم وقادة الغد" },
+                { title: "البودكاست المهني", description: "محتوى صوتي أسبوعي يناقش أحدث اتجاهات القطاعات المختلفة" },
               ],
             }
           ]
@@ -91,6 +105,13 @@ export const siteContent = {
                 "3,000+ متطوع نشط",
                 "15,000+ ساعة تطوعية",
                 "تأثير مباشر على المجتمع",
+              ],
+              activities: [
+                { title: "التطوع في المستشفيات", description: "مساعدة المرضى وذويهم في البيئات الطبية" },
+                { title: "المبادرات البيئية", description: "حملات تشجير وتنظيف وتوعية بيئية في المجتمعات المحلية" },
+                { title: "دعم ذوي الاحتياجات الخاصة", description: "برامج ترفيهية وتعليمية مصممة لمن يحتاجون إلى دعم إضافي" },
+                { title: "الفعاليات المجتمعية", description: "تنظيم وإدارة الأنشطة والفعاليات الخيرية في المنطقة" },
+                { title: "تعليم الأطفال", description: "جلسات دعم تعليمي ومحو أمية للأطفال في المناطق المحتاجة" },
               ],
             }
           ]
@@ -217,6 +238,13 @@ export const siteContent = {
                 "100+ Partner Companies",
                 "85% Satisfaction Rate",
               ],
+              activities: [
+                { title: "Summer Internships", description: "Placements at leading Saudi and global companies" },
+                { title: "Skills Development Workshops", description: "Hands-on training in 21st century professional skills" },
+                { title: "Professional Networking", description: "Direct access to industry leaders and executives" },
+                { title: "Career Mentorship", description: "One-on-one guidance from a mentor in your field" },
+                { title: "Job Simulation Days", description: "Experience a real workday inside a professional environment" },
+              ],
             },
             {
               id: "resala",
@@ -229,6 +257,13 @@ export const siteContent = {
                 "200+ Information Sessions",
                 "150+ Inspiring Speakers",
                 "Thousands of Students Benefited",
+              ],
+              activities: [
+                { title: "Expert Sessions", description: "Live conversations with specialists across industries" },
+                { title: "Career Path Lectures", description: "Deep dives into what each profession really looks like" },
+                { title: "Open Panels", description: "Group discussions on future job markets and emerging fields" },
+                { title: "Success Stories", description: "Inspiring first-hand accounts from young leaders and pioneers" },
+                { title: "Professional Podcast", description: "Weekly audio content covering the latest industry trends" },
               ],
             }
           ]
@@ -249,6 +284,13 @@ export const siteContent = {
                 "3,000+ Active Volunteers",
                 "15,000+ Volunteer Hours",
                 "Direct Community Impact",
+              ],
+              activities: [
+                { title: "Hospital Volunteering", description: "Supporting patients and families in medical facilities" },
+                { title: "Environmental Initiatives", description: "Tree planting, clean-up drives, and community eco-awareness" },
+                { title: "Special Needs Support", description: "Recreational and educational programs for those needing extra care" },
+                { title: "Community Events", description: "Organizing and managing local charity activities and fairs" },
+                { title: "Child Education", description: "Tutoring and literacy sessions for children in underserved areas" },
               ],
             }
           ]

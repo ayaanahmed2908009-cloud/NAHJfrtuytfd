@@ -22,6 +22,7 @@ const publicationSchema = z.object({
   descriptionEn: z.string().optional(),
   date: z.string().min(1, "Date required"),
   link: z.string().url("Must be a valid URL"),
+  imageUrl: z.string().url("Must be a valid URL").optional().or(z.literal("")),
 });
 
 type LoginData = z.infer<typeof loginSchema>;
@@ -41,7 +42,7 @@ export default function Admin() {
 
   const pubForm = useForm<PublicationData>({
     resolver: zodResolver(publicationSchema),
-    defaultValues: { titleAr: "", titleEn: "", descriptionAr: "", descriptionEn: "", date: "", link: "" },
+    defaultValues: { titleAr: "", titleEn: "", descriptionAr: "", descriptionEn: "", date: "", link: "", imageUrl: "" },
   });
 
   const { data: publications = [], isLoading: pubLoading } = useQuery<Publication[]>({
@@ -313,6 +314,20 @@ export default function Admin() {
                       )}
                     />
                   </div>
+
+                  <FormField
+                    control={pubForm.control}
+                    name="imageUrl"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Photo URL (optional)</FormLabel>
+                        <FormControl>
+                          <Input placeholder="https://... (image for the card)" {...field} data-testid="input-image-url" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
                   <Button
                     type="submit"

@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { ExternalLink, ArrowLeft, ArrowRight, Newspaper } from "lucide-react";
+import { ExternalLink, ArrowLeft, ArrowRight, Newspaper, ImageOff } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import type { Publication } from "@shared/schema";
 
@@ -67,7 +67,7 @@ export function PublicationsPreview() {
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-52 rounded-2xl bg-[#0a2a3a]/5 animate-pulse" />
+              <div key={i} className="h-72 rounded-2xl bg-[#0a2a3a]/5 animate-pulse" />
             ))}
           </div>
         ) : (
@@ -79,13 +79,31 @@ export function PublicationsPreview() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="group relative flex flex-col rounded-2xl border border-[#0a2a3a]/8 bg-[#0a2a3a]/[0.03] hover:bg-[#0a2a3a]/[0.06] hover:border-[#D4A847]/30 transition-all duration-300 overflow-hidden"
+                className="group relative flex flex-col rounded-2xl border border-[#0a2a3a]/8 overflow-hidden hover:shadow-lg hover:border-[#D4A847]/30 transition-all duration-300"
                 data-testid={`pub-preview-${pub.id}`}
               >
-                {/* Gold top accent */}
-                <div className="h-[3px] bg-gradient-to-r from-[#D4A847] to-[#D4A847]/30 w-0 group-hover:w-full transition-all duration-500" />
+                {/* Photo area */}
+                {pub.imageUrl ? (
+                  <div className="relative h-44 overflow-hidden bg-[#0a2a3a]/5 shrink-0">
+                    <img
+                      src={pub.imageUrl}
+                      alt={language === "ar" ? pub.titleAr : pub.titleEn}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    {/* Gradient overlay at bottom of image */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-white/60 via-transparent to-transparent" />
+                    {/* Gold top accent on hover */}
+                    <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#D4A847] to-[#D4A847]/30 w-0 group-hover:w-full transition-all duration-500" />
+                  </div>
+                ) : (
+                  <div className="relative h-44 bg-gradient-to-br from-[#0a2a3a]/5 to-[#0a2a3a]/10 flex items-center justify-center shrink-0">
+                    <ImageOff className="w-10 h-10 text-[#0a2a3a]/15" />
+                    {/* Gold top accent on hover */}
+                    <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#D4A847] to-[#D4A847]/30 w-0 group-hover:w-full transition-all duration-500" />
+                  </div>
+                )}
 
-                <div className={`flex flex-col flex-1 p-6 ${isRTL ? "text-right" : "text-left"}`}>
+                <div className={`flex flex-col flex-1 p-6 bg-white ${isRTL ? "text-right" : "text-left"}`}>
                   {/* Year badge */}
                   <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#D4A847] mb-3">
                     {pub.date}
@@ -98,7 +116,7 @@ export function PublicationsPreview() {
 
                   {/* Description */}
                   {(language === "ar" ? pub.descriptionAr : pub.descriptionEn) && (
-                    <p className="text-sm text-[#0a2a3a]/55 leading-relaxed line-clamp-3 flex-1 mb-5">
+                    <p className="text-sm text-[#0a2a3a]/55 leading-relaxed line-clamp-2 flex-1 mb-5">
                       {language === "ar" ? pub.descriptionAr : pub.descriptionEn}
                     </p>
                   )}

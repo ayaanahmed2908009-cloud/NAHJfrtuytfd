@@ -113,7 +113,8 @@ export function Footer() {
             <img
               src={miskLogo}
               alt="Misk Foundation"
-              className="h-12 w-auto object-contain shrink-0 rounded-lg"
+              className="h-12 w-auto object-contain shrink-0"
+              style={{ mixBlendMode: "screen" }}
             />
             <span className="text-white/70 text-base font-semibold tracking-[0.12em] uppercase">
               {isRTL ? "مطلقة من مسك" : "Published by Misk"}

@@ -17,6 +17,29 @@ Nahj is a premium landing page for a youth nonprofit organization. The site prov
   - `GET /api/admin/contacts` — view form submissions (admin)
 - Publications page (`/publications`) now loads dynamically from the database
 
+## Recent Changes (Apr 2026)
+
+### Program Color Correction & Activity Lists
+- Nahjak = Blue (#4B8BFF), Resala = Yellow (#F5C842), Badir = Green (#22C55E) across TracksSection and ProgramPage
+- Each program page now has a full "Activities" section (5 cards per program) showing bilingual activity titles and descriptions
+- Activities data lives in `client/src/lib/content.ts` under each program object in both AR and EN
+
+### Become a Member Section
+- New `BecomeMemberSection` component at `client/src/components/BecomeMemberSection.tsx`
+- Placed on home page between Hero and About sections
+- Dark teal background with 4 benefit cards (network, early access, representation, recognition)
+- Bilingual AR/EN, RTL-aware, CTA button pointing to Google Form (placeholder URL to be updated)
+- Google Form URL: `GOOGLE_FORM_URL` constant at top of `BecomeMemberSection.tsx`
+
+### Misk Logo Transparent in Footer
+- Footer Misk logo now uses `mix-blend-mode: screen` to remove the green background on the dark footer
+
+### Publications Photos
+- Added `imageUrl` (nullable text) column to `publications` table in schema and DB (via db:push)
+- Admin form now includes a "Photo URL" field so admins can add images to each publication
+- PublicationsPreview cards: 44px photo area at top of each card (or placeholder icon if no image)
+- Publications full page: side-by-side image + text layout (image left on desktop), graceful placeholder if no image
+
 ## Recent Changes (Mar 2026)
 
 ### Location Cards Reach Section

@@ -44,6 +44,7 @@ export const publications = pgTable("publications", {
   descriptionEn: text("description_en"),
   date: text("date").notNull(),
   link: text("link").notNull(),
+  imageUrl: text("image_url"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -54,6 +55,7 @@ export const insertPublicationSchema = createInsertSchema(publications).pick({
   descriptionEn: true,
   date: true,
   link: true,
+  imageUrl: true,
 });
 
 export type InsertPublication = z.infer<typeof insertPublicationSchema>;

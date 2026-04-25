@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { ArrowLeft, ArrowRight, Users, Briefcase, Heart, CheckCircle2, CalendarDays, MapPin, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Users, Briefcase, Heart, CheckCircle2, CalendarDays, MapPin, Star, ListChecks } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import programBg1 from "@assets/e4233973-f268-4750-a414-c16228f1d7d8_1768495991921.jpg";
@@ -29,13 +29,13 @@ const programMeta: Record<string, {
   location: { ar: string; en: string };
 }> = {
   nahjak: {
-    color: "#D4A847",
-    colorMid: "rgba(212,168,71,0.35)",
-    colorDim: "rgba(212,168,71,0.12)",
-    colorBorder: "rgba(212,168,71,0.3)",
-    gradient: "linear-gradient(135deg, rgba(212,168,71,0.22) 0%, rgba(212,168,71,0.04) 100%)",
-    heroGradient: "linear-gradient(to top, #0a1a08 0%, rgba(10,26,8,0.7) 40%, rgba(80,55,0,0.5) 100%)",
-    bg: "#0a1600",
+    color: "#4B8BFF",
+    colorMid: "rgba(75,139,255,0.35)",
+    colorDim: "rgba(75,139,255,0.12)",
+    colorBorder: "rgba(75,139,255,0.3)",
+    gradient: "linear-gradient(135deg, rgba(75,139,255,0.22) 0%, rgba(75,139,255,0.04) 100%)",
+    heroGradient: "linear-gradient(to top, #040f3c 0%, rgba(4,15,60,0.7) 40%, rgba(20,50,140,0.5) 100%)",
+    bg: "#03091e",
     image: programBg1,
     icon: Briefcase,
     stats: [
@@ -49,13 +49,13 @@ const programMeta: Record<string, {
     location: { ar: "الرياض · جدة · المنطقة الشرقية", en: "Riyadh · Jeddah · Eastern Province" },
   },
   resala: {
-    color: "#2BB9D6",
-    colorMid: "rgba(43,185,214,0.35)",
-    colorDim: "rgba(43,185,214,0.12)",
-    colorBorder: "rgba(43,185,214,0.3)",
-    gradient: "linear-gradient(135deg, rgba(43,185,214,0.22) 0%, rgba(43,185,214,0.04) 100%)",
-    heroGradient: "linear-gradient(to top, #001820 0%, rgba(0,24,32,0.7) 40%, rgba(0,60,80,0.5) 100%)",
-    bg: "#001420",
+    color: "#F5C842",
+    colorMid: "rgba(245,200,66,0.35)",
+    colorDim: "rgba(245,200,66,0.12)",
+    colorBorder: "rgba(245,200,66,0.3)",
+    gradient: "linear-gradient(135deg, rgba(245,200,66,0.22) 0%, rgba(245,200,66,0.04) 100%)",
+    heroGradient: "linear-gradient(to top, #3c2800 0%, rgba(60,40,0,0.7) 40%, rgba(140,100,0,0.5) 100%)",
+    bg: "#261800",
     image: programBg2,
     icon: Users,
     stats: [
@@ -69,13 +69,13 @@ const programMeta: Record<string, {
     location: { ar: "الرياض · الكويت · أبو ظبي", en: "Riyadh · Kuwait · Abu Dhabi" },
   },
   badir: {
-    color: "#a78bfa",
-    colorMid: "rgba(167,139,250,0.35)",
-    colorDim: "rgba(167,139,250,0.12)",
-    colorBorder: "rgba(167,139,250,0.3)",
-    gradient: "linear-gradient(135deg, rgba(167,139,250,0.22) 0%, rgba(167,139,250,0.04) 100%)",
-    heroGradient: "linear-gradient(to top, #0e0018 0%, rgba(14,0,24,0.7) 40%, rgba(50,0,80,0.5) 100%)",
-    bg: "#0a0016",
+    color: "#22C55E",
+    colorMid: "rgba(34,197,94,0.35)",
+    colorDim: "rgba(34,197,94,0.12)",
+    colorBorder: "rgba(34,197,94,0.3)",
+    gradient: "linear-gradient(135deg, rgba(34,197,94,0.22) 0%, rgba(34,197,94,0.04) 100%)",
+    heroGradient: "linear-gradient(to top, #051e0e 0%, rgba(5,30,14,0.7) 40%, rgba(10,80,35,0.5) 100%)",
+    bg: "#03120a",
     image: programBg3,
     icon: Heart,
     stats: [
@@ -344,6 +344,74 @@ export default function ProgramPage() {
           </div>
         </div>
       </section>
+
+      {/* ── ACTIVITIES ── */}
+      {program.activities && program.activities.length > 0 && (
+        <section className="py-20 sm:py-28" style={{ background: meta.bg }}>
+          <div
+            className="absolute inset-0 opacity-[0.02] pointer-events-none"
+            style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "24px 24px" }}
+          />
+          <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-20">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: EASE }}
+              className={`mb-14 ${isRTL ? "text-right" : "text-left"}`}
+            >
+              <span className="text-xs uppercase tracking-[0.3em] font-semibold block mb-3" style={{ color: meta.color }}>
+                {language === "ar" ? "الأنشطة" : "Activities"}
+              </span>
+              <div className={`flex items-center gap-3 mb-2 ${isRTL ? "flex-row-reverse" : ""}`}>
+                <ListChecks className="w-7 h-7 shrink-0" style={{ color: meta.color }} />
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white">
+                  {language === "ar" ? "ماذا ستفعل؟" : "What Will You Do?"}
+                </h2>
+              </div>
+              <p className="text-white/45 text-lg mt-3">
+                {language === "ar"
+                  ? "مجموعة من الأنشطة والفعاليات التي تنتظرك في البرنامج"
+                  : "A range of hands-on activities and events waiting for you"}
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {program.activities.map((activity: { title: string; description: string }, idx: number) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-30px" }}
+                  transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE }}
+                  className={`relative rounded-2xl p-6 sm:p-7 ${isRTL ? "text-right" : "text-left"}`}
+                  style={{
+                    background: `linear-gradient(145deg, ${meta.colorDim} 0%, transparent 100%)`,
+                    border: `1px solid ${meta.colorBorder}`,
+                  }}
+                >
+                  {/* Number badge */}
+                  <span
+                    className="absolute top-4 right-4 text-xs font-black tracking-widest opacity-40"
+                    style={{ color: meta.color }}
+                  >
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
+                    style={{ background: meta.colorMid, border: `1px solid ${meta.colorBorder}` }}
+                  >
+                    <CheckCircle2 className="w-5 h-5" style={{ color: meta.color }} />
+                  </div>
+                  <h3 className="text-white font-bold text-lg mb-2">{activity.title}</h3>
+                  <p className="text-white/50 text-sm leading-relaxed">{activity.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── BOOK YOUR SEAT ── */}
       <section className="relative py-24 sm:py-32 overflow-hidden">
