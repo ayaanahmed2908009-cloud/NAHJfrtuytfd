@@ -7,29 +7,54 @@ Nahj is a premium landing page for a youth nonprofit organization. The site prov
 ## Admin Dashboard (/admin)
 - Password-protected admin page at `/admin` route
 - Default password: `nahj-admin-2024` (override with `ADMIN_PASSWORD` environment variable)
-- Two tabs: Publications management and Form Registrations viewer
-- Publications tab: Add new publications (title AR/EN, description AR/EN, date, URL) and delete existing ones
-- Contacts tab: View all form registrations from the Get Involved section in a table
+- Four tabs: Publications, Activities, Member Applications, Form Registrations
+- Publications tab: Add new publications (title AR/EN, description AR/EN, date, URL, photo URL) and delete existing ones
+- Activities tab: Create activities per program (title AR/EN, description AR/EN, date, location AR/EN, spots), view registrations per activity
+- Member Applications tab: View all internal member application submissions
+- Form Registrations tab: View all contact form submissions from the Get Involved section
 - Admin API endpoints protected with `x-admin-password` header:
   - `GET /api/publications` — public, loads publications on the publications page
   - `POST /api/admin/publications` — create publication (admin)
   - `DELETE /api/admin/publications/:id` — delete publication (admin)
   - `GET /api/admin/contacts` — view form submissions (admin)
+  - `GET /api/admin/activities` — list all activities (admin)
+  - `POST /api/admin/activities` — create activity (admin)
+  - `DELETE /api/admin/activities/:id` — delete activity (admin)
+  - `GET /api/admin/activity-registrations` — view all activity registrations (admin)
+  - `GET /api/admin/member-applications` — view all member applications (admin)
+- Public API endpoints:
+  - `GET /api/activities?programId=X` — fetch activities for a program (used on program pages)
+  - `POST /api/activities/:id/register` — register for an activity (name, email, phone)
+  - `POST /api/member-applications` — submit a member application (internal form)
 - Publications page (`/publications`) now loads dynamically from the database
 
 ## Recent Changes (Apr 2026)
 
-### Program Color Correction & Activity Lists
+### Internal Member Application Form
+- `BecomeMemberSection.tsx` now opens an internal 10-question modal instead of redirecting to Google Forms
+- Form fields: full name, email, phone, city, age, education, interests (multi-select), motivation, experience, availability
+- Submissions stored in `memberApplications` DB table, viewable in admin "Member Applications" tab
+- API: `POST /api/member-applications` (public), `GET /api/admin/member-applications` (admin)
+
+### DB-Driven Activities System
+- New `activities` and `activityRegistrations` DB tables in `shared/schema.ts`
+- Admins create/delete activities per program from the admin Activities tab
+- Each activity has: title AR/EN, description AR/EN, event date/time, location AR/EN, spots total
+- Program pages (`/programs/:id`) show "Available Activities" section with DB activities
+- Empty state shown when no activities exist (section always renders)
+- Users can click "Register" to open a modal and submit name/email/phone
+- Registrations stored in `activityRegistrations`, viewable in admin per-activity
+
+### Program Color Correction & Static Activity Lists
 - Nahjak = Blue (#4B8BFF), Resala = Yellow (#F5C842), Badir = Green (#22C55E) across TracksSection and ProgramPage
-- Each program page now has a full "Activities" section (5 cards per program) showing bilingual activity titles and descriptions
-- Activities data lives in `client/src/lib/content.ts` under each program object in both AR and EN
+- Each program page has a static "Activities" section (from content.ts) showing bilingual activity cards
+- DB-driven "Available Activities" section appears below the static section
 
 ### Become a Member Section
 - New `BecomeMemberSection` component at `client/src/components/BecomeMemberSection.tsx`
 - Placed on home page between Hero and About sections
 - Dark teal background with 4 benefit cards (network, early access, representation, recognition)
-- Bilingual AR/EN, RTL-aware, CTA button pointing to Google Form (placeholder URL to be updated)
-- Google Form URL: `GOOGLE_FORM_URL` constant at top of `BecomeMemberSection.tsx`
+- Bilingual AR/EN, RTL-aware
 
 ### Misk Logo Transparent in Footer
 - Footer Misk logo now uses `mix-blend-mode: screen` to remove the green background on the dark footer
@@ -89,7 +114,7 @@ Preferred communication style: Simple, everyday language.
 ### Data Storage
 - **ORM**: Drizzle ORM with PostgreSQL dialect
 - **Schema Location**: `shared/schema.ts` contains all database tables
-- **Current Tables**: Users (authentication) and Contacts (form submissions)
+- **Current Tables**: Users (authentication), Contacts (form submissions), Publications (press/media), MemberApplications (membership form), Activities (program events), ActivityRegistrations (event sign-ups)
 - **Storage**: DatabaseStorage class uses PostgreSQL for persistent data storage
 
 ### Project Structure

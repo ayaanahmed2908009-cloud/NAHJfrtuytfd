@@ -414,26 +414,42 @@ export default function ProgramPage() {
         </section>
       )}
 
-      {/* ── UPCOMING EVENTS (DB-driven) ── */}
-      {dbActivities.length > 0 && (
-        <section className="py-20 sm:py-28" style={{ background: `${meta.bg}f0` }}>
-          <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-20">
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              transition={{ duration: 0.7, ease: EASE }} className={`mb-14 ${isRTL ? "text-right" : "text-left"}`}>
-              <span className="text-xs uppercase tracking-[0.3em] font-semibold block mb-3" style={{ color: meta.color }}>
-                {ar ? "الجدول الزمني" : "Timeline"}
-              </span>
-              <div className={`flex items-center gap-3 mb-2 ${isRTL ? "flex-row-reverse" : ""}`}>
-                <CalendarDays className="w-7 h-7 shrink-0" style={{ color: meta.color }} />
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white">
-                  {ar ? "الفعاليات القادمة" : "Upcoming Events"}
-                </h2>
+      {/* ── AVAILABLE ACTIVITIES (DB-driven) ── */}
+      <section className="py-20 sm:py-28" style={{ background: `${meta.bg}f0` }}>
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-20">
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: EASE }} className={`mb-14 ${isRTL ? "text-right" : "text-left"}`}>
+            <span className="text-xs uppercase tracking-[0.3em] font-semibold block mb-3" style={{ color: meta.color }}>
+              {ar ? "الفعاليات المتاحة" : "Available Activities"}
+            </span>
+            <div className={`flex items-center gap-3 mb-2 ${isRTL ? "flex-row-reverse" : ""}`}>
+              <CalendarDays className="w-7 h-7 shrink-0" style={{ color: meta.color }} />
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white">
+                {ar ? "الفعاليات القادمة" : "Upcoming Activities"}
+              </h2>
+            </div>
+            <p className="text-white/45 text-lg mt-3">
+              {ar ? "سجّل في الفعاليات المقبلة وكن جزءًا من التجربة" : "Register for upcoming activities and be part of the experience"}
+            </p>
+          </motion.div>
+
+          {dbActivities.length === 0 ? (
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: EASE }}
+              className="rounded-2xl py-20 flex flex-col items-center justify-center text-center gap-4"
+              style={{ border: `1px dashed ${meta.colorBorder}`, background: meta.colorDim }}>
+              <div className="w-16 h-16 rounded-2xl flex items-center justify-center"
+                style={{ background: meta.colorMid, border: `1px solid ${meta.colorBorder}` }}>
+                <CalendarDays className="w-8 h-8" style={{ color: meta.color }} />
               </div>
-              <p className="text-white/45 text-lg mt-3">
-                {ar ? "سجّل في الفعاليات المقبلة وكن جزءًا من التجربة" : "Register for upcoming events and be part of the experience"}
+              <h3 className="text-white/70 text-xl font-semibold">
+                {ar ? "لا توجد فعاليات متاحة حالياً" : "No activities available right now"}
+              </h3>
+              <p className="text-white/35 text-sm max-w-xs">
+                {ar ? "تابعنا لتكون أول من يعلم بالفعاليات القادمة" : "Follow us to be the first to know about upcoming activities"}
               </p>
             </motion.div>
-
+          ) : (
             <div className="space-y-4">
               {dbActivities.map((act, idx) => {
                 const actTitle = ar ? act.titleAr : act.titleEn;
@@ -497,9 +513,9 @@ export default function ProgramPage() {
                 );
               })}
             </div>
-          </div>
-        </section>
-      )}
+          )}
+        </div>
+      </section>
 
       {/* ── BOOK YOUR SEAT ── */}
       <section className="relative py-24 sm:py-32 overflow-hidden">
