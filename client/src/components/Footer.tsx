@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { useLocation, Link } from "wouter";
 import nahjLogo from "@assets/NAHJ-removebg-preview_1768490166612.png";
-import miskLogo from "@assets/Screenshot_2026-04-05_at_8.24.10_PM_1775409854248.png";
+import miskLogo from "@assets/IMG_1032_1777195694744.png";
 
 import sectionBg from "@assets/PHOTO-2024-07-14-22-27-03_1768311299557.jpg";
 
@@ -113,7 +113,7 @@ export function Footer() {
             <img
               src={miskLogo}
               alt="Misk Foundation"
-              className="h-12 w-auto object-contain shrink-0"
+              className="h-16 w-auto object-contain shrink-0"
               style={{ mixBlendMode: "screen" }}
             />
             <span className="text-white/70 text-base font-semibold tracking-[0.12em] uppercase">
