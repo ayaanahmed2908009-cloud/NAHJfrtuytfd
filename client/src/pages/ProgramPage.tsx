@@ -7,7 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import {
   ArrowLeft, ArrowRight, Users, Briefcase, Heart, CheckCircle2,
-  CalendarDays, MapPin, Star, ListChecks, X, Loader2, CalendarCheck,
+  CalendarDays, MapPin, Star, ListChecks, X, Loader2, CalendarCheck, Clock,
 } from "lucide-react";
 import type { Activity } from "@shared/schema";
 
@@ -413,104 +413,138 @@ export default function ProgramPage() {
         </section>
       )}
 
-      {/* ── AVAILABLE ACTIVITIES (DB-driven) ── */}
-      <section className="py-20 sm:py-28" style={{ background: `${meta.bg}f0` }}>
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-20">
+      {/* ── AVAILABLE ACTIVITIES (Timeline) ── */}
+      <section className="py-24 sm:py-32 relative overflow-hidden" style={{ background: `${meta.bg}f0` }}>
+        {/* Background glow */}
+        <div className="absolute top-0 w-[28rem] h-[28rem] rounded-full opacity-20 blur-3xl pointer-events-none"
+          style={{ backgroundColor: meta.color, ...(isRTL ? { right: 0, transform: "translate(30%, -30%)" } : { left: 0, transform: "translate(-30%, -30%)" }) }} />
+
+        <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-10 lg:px-20">
+          {/* Header */}
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: EASE }} className={`mb-14 ${isRTL ? "text-right" : "text-left"}`}>
-            <span className="text-xs uppercase tracking-[0.3em] font-semibold block mb-3" style={{ color: meta.color }}>
+            transition={{ duration: 0.7, ease: EASE }}
+            className={`mb-20 ${isRTL ? "text-right" : "text-left"}`}>
+            <span className="text-sm font-semibold tracking-wider uppercase px-3 py-1 rounded-full inline-block mb-5"
+              style={{ color: meta.color, background: meta.colorDim, border: `1px solid ${meta.colorBorder}` }}>
               {ar ? "الفعاليات المتاحة" : "Available Activities"}
             </span>
-            <div className={`flex items-center gap-3 mb-2 ${isRTL ? "flex-row-reverse" : ""}`}>
-              <CalendarDays className="w-7 h-7 shrink-0" style={{ color: meta.color }} />
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white">
-                {ar ? "الفعاليات القادمة" : "Upcoming Activities"}
-              </h2>
-            </div>
-            <p className="text-white/45 text-lg mt-3">
-              {ar ? "سجّل في الفعاليات المقبلة وكن جزءًا من التجربة" : "Register for upcoming activities and be part of the experience"}
+            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-5 leading-tight">
+              {ar ? "جدول الفعاليات" : "Activity Schedule"}
+            </h2>
+            <p className="text-white/50 text-lg max-w-2xl">
+              {ar
+                ? "اكتشف أحدث البرامج والأنشطة المصممة لتمكين الشباب وتطوير مهاراتهم."
+                : "Discover the latest programs and activities designed to empower youth and develop their skills."}
             </p>
           </motion.div>
 
+          {/* Empty state */}
           {dbActivities.length === 0 ? (
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ duration: 0.6, ease: EASE }}
-              className="rounded-2xl py-20 flex flex-col items-center justify-center text-center gap-4"
-              style={{ border: `1px dashed ${meta.colorBorder}`, background: meta.colorDim }}>
-              <div className="w-16 h-16 rounded-2xl flex items-center justify-center"
-                style={{ background: meta.colorMid, border: `1px solid ${meta.colorBorder}` }}>
+              className="flex flex-col items-center justify-center py-24 px-4 text-center border border-dashed rounded-3xl"
+              style={{ borderColor: meta.colorBorder, background: meta.colorDim }}>
+              <div className="w-20 h-20 rounded-full flex items-center justify-center mb-6"
+                style={{ background: meta.colorMid }}>
                 <CalendarDays className="w-8 h-8" style={{ color: meta.color }} />
               </div>
-              <h3 className="text-white/70 text-xl font-semibold">
-                {ar ? "لا توجد فعاليات متاحة حالياً" : "No activities available right now"}
+              <h3 className="text-2xl font-bold text-white mb-3">
+                {ar ? "لا توجد أنشطة حالياً" : "No activities yet"}
               </h3>
-              <p className="text-white/35 text-sm max-w-xs">
-                {ar ? "تابعنا لتكون أول من يعلم بالفعاليات القادمة" : "Follow us to be the first to know about upcoming activities"}
+              <p className="text-white/40 max-w-md">
+                {ar
+                  ? "سنقوم بإضافة أنشطة وفعاليات جديدة قريباً. يرجى التحقق مرة أخرى لاحقاً."
+                  : "New activities will be added soon. Please check back later."}
               </p>
             </motion.div>
           ) : (
-            <div className="space-y-4">
-              {dbActivities.map((act, idx) => {
-                const actTitle = ar ? act.titleAr : act.titleEn;
-                const actDesc = ar ? act.descriptionAr : act.descriptionEn;
-                const actLocation = ar ? act.locationAr : act.locationEn;
-                const eventDate = new Date(act.eventDate);
-                const isPast = eventDate < new Date();
+            <div className="relative">
+              {/* Vertical timeline line */}
+              <div className="absolute top-4 bottom-10 w-0.5 opacity-25 pointer-events-none"
+                style={{ backgroundColor: meta.color, ...(isRTL ? { right: "38px" } : { left: "38px" }) }} />
 
-                return (
-                  <motion.div key={act.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }} transition={{ duration: 0.5, delay: idx * 0.07, ease: EASE }}
-                    className={`rounded-2xl p-6 flex items-center justify-between gap-6 ${isRTL ? "flex-row-reverse" : ""}`}
-                    style={{ background: `linear-gradient(145deg, ${meta.colorDim} 0%, rgba(255,255,255,0.02) 100%)`, border: `1px solid ${meta.colorBorder}` }}
-                    data-testid={`activity-card-${act.id}`}>
-                    <div className={`flex gap-6 items-center flex-1 min-w-0 ${isRTL ? "flex-row-reverse" : ""}`}>
-                      {/* Date block */}
-                      <div className="shrink-0 rounded-xl p-3 text-center min-w-[60px]"
-                        style={{ background: meta.colorMid, border: `1px solid ${meta.colorBorder}` }}>
-                        <p className="text-xs font-bold text-white/60 uppercase">
-                          {eventDate.toLocaleDateString(ar ? "ar-SA" : "en-GB", { month: "short" })}
-                        </p>
-                        <p className="text-2xl font-black leading-none" style={{ color: meta.color }}>
-                          {eventDate.getDate()}
-                        </p>
-                        <p className="text-xs text-white/50">{eventDate.getFullYear()}</p>
-                      </div>
+              <div className="space-y-10">
+                {dbActivities.map((act, idx) => {
+                  const actTitle = ar ? act.titleAr : act.titleEn;
+                  const actTitleOther = ar ? act.titleEn : act.titleAr;
+                  const actLocation = ar ? act.locationAr : act.locationEn;
+                  const eventDate = new Date(act.eventDate);
+                  const isPast = eventDate < new Date();
+                  const day = eventDate.toLocaleDateString(ar ? "ar-SA" : "en-GB", { day: "numeric" });
+                  const month = eventDate.toLocaleDateString(ar ? "ar-SA" : "en-GB", { month: "short" });
+                  const time = eventDate.toLocaleTimeString(ar ? "ar-SA" : "en-GB", { hour: "2-digit", minute: "2-digit" });
 
-                      {/* Info */}
-                      <div className={`flex-1 min-w-0 ${isRTL ? "text-right" : "text-left"}`}>
-                        <h3 className="text-white font-bold text-lg leading-tight mb-1 truncate">{actTitle}</h3>
-                        {actDesc && <p className="text-white/50 text-sm mb-2 line-clamp-2">{actDesc}</p>}
-                        <div className={`flex flex-wrap gap-4 ${isRTL ? "flex-row-reverse" : ""}`}>
-                          <span className="text-xs text-white/40 flex items-center gap-1">
-                            <CalendarDays className="w-3 h-3" style={{ color: meta.color }} />
-                            {eventDate.toLocaleTimeString(ar ? "ar-SA" : "en-GB", { hour: "2-digit", minute: "2-digit" })}
-                          </span>
-                          {actLocation && (
-                            <span className="text-xs text-white/40 flex items-center gap-1">
-                              <MapPin className="w-3 h-3" style={{ color: meta.color }} />{actLocation}
-                            </span>
-                          )}
-                          {act.spotsTotal && (
-                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full"
-                              style={{ background: meta.colorDim, color: meta.color, border: `1px solid ${meta.colorBorder}` }}>
-                              {ar ? `${act.spotsTotal} مقعد` : `${act.spotsTotal} spots`}
-                            </span>
-                          )}
+                  return (
+                    <motion.div key={act.id}
+                      initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }} transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE }}
+                      className={`relative flex items-start group ${isRTL ? "flex-row-reverse" : ""}`}
+                      data-testid={`activity-card-${act.id}`}>
+
+                      {/* Date node */}
+                      <div className={`shrink-0 w-20 sm:w-24 flex ${isRTL ? "justify-end" : "justify-start"} z-10`}>
+                        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center border-2 transition-transform duration-300 group-hover:scale-110"
+                          style={{ background: meta.bg, borderColor: meta.color, boxShadow: `0 0 24px ${meta.colorDim}` }}>
+                          <span className="text-xl sm:text-2xl font-bold text-white leading-none">{day}</span>
+                          <span className="text-xs sm:text-sm mt-0.5 font-medium" style={{ color: meta.color }}>{month}</span>
                         </div>
                       </div>
-                    </div>
 
-                    <button
-                      onClick={() => !isPast && setRegisteringActivity(act)}
-                      disabled={isPast}
-                      className={`shrink-0 px-6 py-3 rounded-xl font-bold text-sm transition-all ${isPast ? "opacity-40 cursor-not-allowed" : "hover:brightness-105 hover:scale-105"}`}
-                      style={{ background: isPast ? "rgba(255,255,255,0.08)" : meta.color, color: isPast ? "white" : "#000" }}
-                      data-testid={`button-register-${act.id}`}>
-                      {isPast ? (ar ? "انتهت" : "Ended") : (ar ? "سجّل" : "Register")}
-                    </button>
-                  </motion.div>
-                );
-              })}
+                      {/* Activity card */}
+                      <div className={`flex-1 ${isRTL ? "mr-6 sm:mr-10" : "ml-6 sm:ml-10"}`}>
+                        <div className="rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:bg-white/10"
+                          style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}>
+                          <div className={`flex flex-col sm:flex-row sm:items-start justify-between gap-6 ${isRTL ? "sm:flex-row-reverse" : ""}`}>
+
+                            {/* Content */}
+                            <div className={`flex-1 ${isRTL ? "text-right" : "text-left"}`}>
+                              <h3 className="text-xl sm:text-2xl font-bold text-white mb-1">{actTitle}</h3>
+                              {actTitleOther && (
+                                <p className="text-white/35 text-sm mb-5 font-medium tracking-wide">{actTitleOther}</p>
+                              )}
+                              <div className={`flex flex-wrap gap-4 sm:gap-6 text-sm text-white/50 ${isRTL ? "flex-row-reverse" : ""}`}>
+                                <span className={`flex items-center gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>
+                                  <Clock className="w-4 h-4 shrink-0" style={{ color: meta.color }} />{time}
+                                </span>
+                                {actLocation && (
+                                  <span className={`flex items-center gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>
+                                    <MapPin className="w-4 h-4 shrink-0" style={{ color: meta.color }} />{actLocation}
+                                  </span>
+                                )}
+                                {act.spotsTotal && (
+                                  <span className={`flex items-center gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>
+                                    <Users className="w-4 h-4 shrink-0" style={{ color: meta.color }} />
+                                    {ar ? `${act.spotsTotal} مقعد` : `${act.spotsTotal} spots`}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* CTA */}
+                            <div className={`flex flex-col gap-3 min-w-[140px] ${isRTL ? "items-start" : "items-end"}`}>
+                              <span className="text-xs font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap"
+                                style={isPast
+                                  ? { background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.3)" }
+                                  : { background: meta.colorDim, color: meta.color, border: `1px solid ${meta.colorBorder}` }}>
+                                {isPast ? (ar ? "انتهت" : "Ended") : (ar ? "متاح للتسجيل" : "Open")}
+                              </span>
+                              <button
+                                onClick={() => !isPast && setRegisteringActivity(act)}
+                                disabled={isPast}
+                                className="px-6 py-2.5 rounded-xl font-bold text-sm transition-all hover:brightness-110 hover:scale-105 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
+                                style={{ background: isPast ? "rgba(255,255,255,0.08)" : meta.color, color: isPast ? "white" : "#000" }}
+                                data-testid={`button-register-${act.id}`}>
+                                {isPast ? (ar ? "أُغلق" : "Closed") : (ar ? "سجّل الآن" : "Register")}
+                              </button>
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
             </div>
           )}
         </div>
