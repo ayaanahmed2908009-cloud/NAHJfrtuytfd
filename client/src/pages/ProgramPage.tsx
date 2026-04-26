@@ -9,7 +9,6 @@ import {
   ArrowLeft, ArrowRight, Users, Briefcase, Heart, CheckCircle2,
   CalendarDays, MapPin, Star, ListChecks, X, Loader2, CalendarCheck,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import type { Activity } from "@shared/schema";
 
 import programBg1 from "@assets/e4233973-f268-4750-a414-c16228f1d7d8_1768495991921.jpg";
@@ -514,36 +513,6 @@ export default function ProgramPage() {
               })}
             </div>
           )}
-        </div>
-      </section>
-
-      {/* ── BOOK YOUR SEAT ── */}
-      <section className="relative py-24 sm:py-32 overflow-hidden">
-        <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse at center, ${meta.colorMid} 0%, transparent 70%)` }} />
-        <div className="absolute inset-0" style={{ background: `${meta.bg}bb` }} />
-        <div className="relative max-w-3xl mx-auto px-6 sm:px-10 text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: EASE }}>
-            <div className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-8"
-              style={{ background: meta.colorDim, border: `1px solid ${meta.colorBorder}` }}>
-              <Icon className="w-9 h-9" style={{ color: meta.color }} />
-            </div>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-4 leading-tight">{meta.seats[lang]}</h2>
-            <p className="text-white/50 text-lg sm:text-xl mb-10">{meta.nextDate[lang]} · {meta.location[lang]}</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" onClick={() => { navigate("/"); setTimeout(() => { document.getElementById("get-involved")?.scrollIntoView({ behavior: "smooth" }); }, 300); }}
-                className="text-base font-bold px-10 py-4 rounded-2xl transition-all duration-300 hover:scale-105 hover:shadow-2xl"
-                style={{ background: meta.color, color: "#000", boxShadow: `0 0 30px ${meta.colorMid}` }}
-                data-testid={`book-seat-${id}`}>
-                {ar ? "سجّل الآن" : "Register Now"}
-              </Button>
-              <button onClick={() => navigate("/")}
-                className="text-base font-medium px-8 py-4 rounded-2xl border transition-all duration-300 hover:bg-white/5"
-                style={{ color: "white", borderColor: "rgba(255,255,255,0.15)" }}>
-                {ar ? "اكتشف برامجنا" : "Explore All Programs"}
-              </button>
-            </div>
-          </motion.div>
         </div>
       </section>
 
