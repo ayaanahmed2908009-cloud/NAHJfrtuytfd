@@ -21,7 +21,7 @@ const boardMembers = [
   { nameAr: "لولو طارق عبدالرحمن القرعاوي", nameEn: "Lolo Algarawi", roleAr: "", roleEn: "", photo: undefined as string | undefined },
   { nameAr: "سارة المشاري", nameEn: "Sara Almeshari", roleAr: "", roleEn: "", photo: photoSara as string | undefined },
   { nameAr: "سديم محمد بن حسن الهزاني", nameEn: "Sadeem Alhazzani", roleAr: "", roleEn: "", photo: undefined as string | undefined },
-  { nameAr: "لمى نبيل محمد القاضي", nameEn: "Lama Nabil Al-Qadi", roleAr: "", roleEn: "", photo: photoLama as string | undefined },
+  { nameAr: "لمى نبيل محمد الكادي", nameEn: "Lama Nabil Al-Kadi", roleAr: "", roleEn: "", photo: photoLama as string | undefined },
 ];
 
 const generalMembers = [

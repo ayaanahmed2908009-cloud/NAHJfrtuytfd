@@ -44,7 +44,7 @@ export const siteContent = {
       items: [
         {
           id: "track-1",
-          name: "اكتشف مسارك",
+          name: "اكتشف نهجك",
           description: "مسار يهدف إلى مساعدة الشباب في تحديد توجهاتهم المهنية من خلال برامج متخصصة.",
           programs: [
             {

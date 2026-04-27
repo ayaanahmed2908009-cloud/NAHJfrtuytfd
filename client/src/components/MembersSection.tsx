@@ -7,7 +7,7 @@ const boardMembers = [
   { name: "لولو طارق عبدالرحمن القرعاوي", role: "" },
   { name: "ساره فهد عيسى المشاري", role: "" },
   { name: "سديم محمد بن حسن الهزاني", role: "" },
-  { name: "لمى نبيل محمد القاضي", role: "" },
+  { name: "لمى نبيل محمد الكادي", role: "" },
 ];
 
 const generalMembers = [
