@@ -35,7 +35,7 @@ const programMeta: Record<string, {
       { value: "85%", label: { ar: "نسبة الرضا", en: "Satisfaction Rate" } },
       { value: "2+", label: { ar: "سنوات خبرة", en: "Years Running" } },
     ],
-    seats: { ar: "احجز مقعدك في نهجك", en: "Book Your Seat in Nahjak" },
+    seats: { ar: "احجز مقعدك في اكتشفت نهجك", en: "Book Your Seat in Discover Your Path" },
     nextDate: { ar: "الدفعة القادمة: صيف ٢٠٢٥", en: "Next Cohort: Summer 2025" },
     location: { ar: "الرياض · جدة · المنطقة الشرقية", en: "Riyadh · Jeddah · Eastern Province" },
   },

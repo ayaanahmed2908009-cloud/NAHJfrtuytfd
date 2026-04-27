@@ -42,13 +42,13 @@ const teamDescriptions = {
 const benefits = {
   ar: [
     { num: "01", title: "شبكة علاقات حصرية", description: "تواصل مع شباب طموح ومحترفين من مختلف القطاعات" },
-    { num: "02", title: "وصول مبكر للبرامج", description: "كن من أوائل المستفيدين من برامج نهجك ورسالة وبادر" },
+    { num: "02", title: "وصول مبكر للبرامج", description: "كن من أوائل المستفيدين من برامج اكتشفت نهجك ورسالة وبادر" },
     { num: "03", title: "تمثيل محلي وعالمي", description: "مثّل نهج في الفعاليات الإقليمية والدولية" },
     { num: "04", title: "شهادات وتكريم", description: "احصل على شهادات عضوية وتكريم من الجمعية والشركاء" },
   ],
   en: [
     { num: "01", title: "Exclusive Network", description: "Connect with ambitious youth and professionals across all sectors" },
-    { num: "02", title: "Early Program Access", description: "Be among the first to benefit from Nahjak, Resala, and Badir" },
+    { num: "02", title: "Early Program Access", description: "Be among the first to benefit from Discover Your Path, Resala, and Badir" },
     { num: "03", title: "Local & Global Representation", description: "Represent Nahj at regional and international events" },
     { num: "04", title: "Certifications & Recognition", description: "Receive membership certificates and recognition from Nahj and partners" },
   ],

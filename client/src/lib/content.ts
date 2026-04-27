@@ -49,7 +49,7 @@ export const siteContent = {
           programs: [
             {
               id: "nahjak",
-              name: "نهجك",
+              name: "اكتشفت نهجك",
               tagline: "برنامج التمكين المهني",
               description: "برنامج يُمكّن الشباب من اكتساب المهارات العملية والخبرات المهنية من خلال فرص تدريبية حقيقية.",
               icon: "briefcase",
@@ -228,11 +228,11 @@ export const siteContent = {
           programs: [
             {
               id: "nahjak",
-              name: "Nahjak",
+              name: "Discover Your Path",
               tagline: "Career Empowerment Program",
               description: "A program that empowers youth to gain practical skills through real opportunities.",
               icon: "briefcase",
-              details: "Nahjak is our flagship training program, providing youth with opportunities at top companies.",
+              details: "Discover Your Path is our flagship training program, providing youth with opportunities at top companies.",
               achievements: [
                 "500+ Training Opportunities",
                 "100+ Partner Companies",
