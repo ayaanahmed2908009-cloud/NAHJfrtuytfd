@@ -359,7 +359,7 @@ export default function ProgramPage() {
               viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1, ease: EASE }} className="relative">
               <div className="absolute -inset-4 rounded-3xl opacity-20 blur-3xl" style={{ background: meta.color }} />
               <div className="relative rounded-2xl overflow-hidden aspect-[4/3]" style={{ border: `1px solid ${meta.colorBorder}` }}>
-                <img src={meta.image} alt={program.name} className="w-full h-full object-cover" />
+                <img src={meta.image} alt={program.name} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                 <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${meta.bg}cc 0%, transparent 50%)` }} />
                 <div className="absolute bottom-5 left-5 right-5 rounded-xl px-5 py-4 backdrop-blur-md"
                   style={{ background: "rgba(0,0,0,0.5)", border: `1px solid ${meta.colorBorder}` }}>

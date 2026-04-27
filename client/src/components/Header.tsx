@@ -76,6 +76,8 @@ export function Header({ activeSection }: HeaderProps) {
                 src={nahjLogo} 
                 alt={header.logo} 
                 className="h-32 w-auto"
+                decoding="async"
+                {...({ fetchpriority: "high" } as Record<string, string>)}
               />
             </a>
 

@@ -221,6 +221,8 @@ export default function Members() {
                               src={(member as typeof boardMembers[0]).photo}
                               alt={language === "ar" ? member.nameAr : member.nameEn}
                               className="w-full h-full object-cover"
+                              loading="lazy"
+                              decoding="async"
                             />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center bg-[#0a2a3a]/5 group-hover:bg-[#D4A847]/10 transition-colors duration-300">

@@ -49,6 +49,8 @@ export function AboutSection() {
                     alt={about.imageCaption}
                     className="w-full h-full object-cover"
                     data-testid="about-image"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="p-4 sm:p-5 bg-gray-50 border-t border-gray-100">
@@ -114,7 +116,7 @@ export function AboutSection() {
               transition={{ ...(shouldReduceMotion ? { duration: 0.01 } : fastSpring), delay: shouldReduceMotion ? 0 : 0.1 }}
               className={`inline-flex items-center gap-3 px-4 py-2 bg-white rounded-full shadow-md border border-gray-100 mb-6 ${isRTL ? "flex-row-reverse" : ""}`}
             >
-              <img src={miskLogo} alt="Misk Foundation" className="h-8 w-auto" />
+              <img src={miskLogo} alt="Misk Foundation" className="h-8 w-auto" loading="lazy" decoding="async" />
               <span className="text-[#0a2a3a] text-sm font-medium">
                 {isRTL ? "مطلقة من مؤسسة مسك" : "Launched by Misk Foundation"}
               </span>

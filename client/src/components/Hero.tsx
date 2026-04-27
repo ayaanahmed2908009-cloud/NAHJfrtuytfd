@@ -44,6 +44,7 @@ export function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
           muted
           loop
           playsInline
+          preload="metadata"
           className="absolute inset-0 w-full h-full object-cover"
           data-testid="hero-background-video"
         >

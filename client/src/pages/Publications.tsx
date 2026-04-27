@@ -150,6 +150,8 @@ export default function Publications() {
                               src={pub.imageUrl}
                               alt={language === "ar" ? pub.titleAr : pub.titleEn}
                               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              loading="lazy"
+                              decoding="async"
                             />
                           </div>
                         ) : (
