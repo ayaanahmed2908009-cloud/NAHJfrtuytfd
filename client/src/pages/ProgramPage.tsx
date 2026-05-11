@@ -45,9 +45,9 @@ const programMeta: Record<string, {
     heroGradient: "linear-gradient(to top, #3c2800 0%, rgba(60,40,0,0.7) 40%, rgba(140,100,0,0.5) 100%)",
     bg: "#261800", image: programBg2, icon: Users,
     stats: [
-      { value: "200+", label: { ar: "جلسة تعريفية", en: "Info Sessions" } },
-      { value: "150+", label: { ar: "متحدث ملهم", en: "Inspiring Speakers" } },
-      { value: "10K+", label: { ar: "مستفيد", en: "Beneficiaries" } },
+      { value: "20+", label: { ar: "جلسة تعريفية", en: "Info Sessions" } },
+      { value: "15+", label: { ar: "متحدث ملهم", en: "Inspiring Speakers" } },
+      { value: "3K+", label: { ar: "مستفيد", en: "Beneficiaries" } },
       { value: "12+", label: { ar: "مجالاً مهنياً", en: "Career Fields" } },
     ],
     seats: { ar: "سجّل في الجلسة القادمة", en: "Register for Next Session" },
