@@ -60,10 +60,10 @@ const programMeta: Record<string, {
     heroGradient: "linear-gradient(to top, #051e0e 0%, rgba(5,30,14,0.7) 40%, rgba(10,80,35,0.5) 100%)",
     bg: "#03120a", image: programBg3, icon: Heart,
     stats: [
-      { value: "3K+", label: { ar: "متطوع نشط", en: "Active Volunteers" } },
+      { value: "750+", label: { ar: "متطوع", en: "Volunteers" } },
       { value: "15K+", label: { ar: "ساعة تطوعية", en: "Volunteer Hours" } },
       { value: "20+", label: { ar: "مبادرة مجتمعية", en: "Community Initiatives" } },
-      { value: "6", label: { ar: "مدن", en: "Cities" } },
+      { value: "2", label: { ar: "مدن", en: "Cities" } },
     ],
     seats: { ar: "انضم كمتطوع", en: "Join as a Volunteer" },
     nextDate: { ar: "التسجيل مفتوح الآن", en: "Registration Open Now" },
