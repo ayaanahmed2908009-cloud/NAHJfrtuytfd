@@ -93,7 +93,7 @@ export function BecomeMemberSection() {
         {/* Decorative giant Arabic number */}
         <div
           aria-hidden="true"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[#D4A847] font-serif leading-none select-none pointer-events-none whitespace-nowrap mix-blend-screen"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[#D4A847] leading-none select-none pointer-events-none whitespace-nowrap mix-blend-screen"
           style={{ fontSize: "clamp(10rem, 45vw, 45rem)", opacity: 0.03 }}
         >
           ١٢٠٠+
@@ -124,7 +124,7 @@ export function BecomeMemberSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.65, delay: 0.06 }}
-              className="text-white leading-tight mb-5 font-serif"
+              className="text-white leading-tight mb-5"
               style={{ fontSize: "clamp(2.8rem, 8vw, 5.5rem)" }}
               dir="rtl"
             >
@@ -187,9 +187,9 @@ export function BecomeMemberSection() {
                 className="p-8 lg:p-10 group hover:bg-white/[0.025] transition-colors duration-500 flex flex-col justify-between min-h-[200px]"
                 dir={ar ? "rtl" : "ltr"}
               >
-                <div className="flex items-end justify-between pb-6 mb-4 border-b border-white/10 text-[#D4A847] text-xs font-mono tracking-widest opacity-70 group-hover:opacity-100 transition-opacity">
+                <div className="flex items-end justify-between pb-6 mb-4 border-b border-white/10 text-[#D4A847] text-xs tracking-widest opacity-70 group-hover:opacity-100 transition-opacity">
                   <span>BENEFIT</span>
-                  <span className="text-3xl font-serif leading-none">{benefit.num}</span>
+                  <span className="text-3xl leading-none">{benefit.num}</span>
                 </div>
                 <div>
                   <h3 className="text-white/90 font-medium text-base mb-2">{benefit.title}</h3>

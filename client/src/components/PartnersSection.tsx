@@ -7,7 +7,6 @@ import logo4 from "@assets/IMG_6280_1774885670130.JPG";
 import logo5 from "@assets/IMG_6281_1774885689414.JPG";
 import logo6 from "@assets/IMG_6282_1774885707772.PNG";
 import logo7 from "@assets/IMG_6283_1774885721175.PNG";
-import logo8 from "@assets/IMG_6284_1774885735879.WEBP";
 
 const partnerLogos = [
   { src: logo1, alt: "Partner 1" },
@@ -17,7 +16,6 @@ const partnerLogos = [
   { src: logo5, alt: "Partner 5" },
   { src: logo6, alt: "Partner 6" },
   { src: logo7, alt: "Partner 7" },
-  { src: logo8, alt: "Partner 8" },
 ];
 
 const GAP = 48;
