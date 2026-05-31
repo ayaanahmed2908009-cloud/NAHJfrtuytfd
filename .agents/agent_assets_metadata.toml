@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "1YvXmy-3fWIX7wse9ning"
+uri = "file://exports/partners-carousel.zip"
+type = "unspecified"
+title = "Partners Carousel — self-contained"
