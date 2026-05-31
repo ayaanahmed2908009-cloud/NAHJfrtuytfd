@@ -7,15 +7,19 @@ import logo4 from "@assets/IMG_6280_1774885670130.JPG";
 import logo5 from "@assets/IMG_6281_1774885689414.JPG";
 import logo6 from "@assets/IMG_6282_1774885707772.PNG";
 import logo7 from "@assets/IMG_6283_1774885721175.PNG";
+import logo8 from "@assets/misk_1780259423254.png";
+import logo9 from "@assets/nahj-نهج_1780259429747.png";
 
 const partnerLogos = [
-  { src: logo1, alt: "Partner 1" },
-  { src: logo2, alt: "Partner 2" },
-  { src: logo3, alt: "Partner 3" },
-  { src: logo4, alt: "Partner 4" },
-  { src: logo5, alt: "Partner 5" },
-  { src: logo6, alt: "Partner 6" },
-  { src: logo7, alt: "Partner 7" },
+  { src: logo1, alt: "King Faisal Foundation" },
+  { src: logo2, alt: "Maarif" },
+  { src: logo3, alt: "Prince Sultan University" },
+  { src: logo4, alt: "Mrsool" },
+  { src: logo5, alt: "Care Medical" },
+  { src: logo6, alt: "Najm" },
+  { src: logo7, alt: "Public Investment Fund" },
+  { src: logo8, alt: "Misk Foundation" },
+  { src: logo9, alt: "Nahj" },
 ];
 
 const GAP = 48;
