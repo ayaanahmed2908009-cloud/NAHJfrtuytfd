@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, timestamp, integer } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, timestamp, integer, boolean, customType, uniqueIndex } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -137,3 +137,89 @@ export const insertActivityRegistrationSchema = createInsertSchema(activityRegis
 
 export type InsertActivityRegistration = z.infer<typeof insertActivityRegistrationSchema>;
 export type ActivityRegistration = typeof activityRegistrations.$inferSelect;
+
+// ── Sessions (talks / events) ─────────────────────────────────
+export const sessions = pgTable("sessions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  programId: text("program_id").notNull().default("resala"),
+  titleAr: text("title_ar").notNull(),
+  titleEn: text("title_en").notNull(),
+  speakerNameAr: text("speaker_name_ar"),
+  speakerNameEn: text("speaker_name_en"),
+  speakerTitleAr: text("speaker_title_ar"),
+  speakerTitleEn: text("speaker_title_en"),
+  descriptionAr: text("description_ar"),
+  descriptionEn: text("description_en"),
+  // YYYY-MM-DD and HH:MM, Riyadh local time
+  sessionDate: text("session_date").notNull(),
+  startTime: text("start_time").notNull(),
+  endTime: text("end_time").notNull(),
+  locationAr: text("location_ar"),
+  locationEn: text("location_en"),
+  capacity: integer("capacity"),
+  registrationOpen: boolean("registration_open").notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+const timeRe = /^\d{2}:\d{2}$/;
+export const insertSessionSchema = createInsertSchema(sessions, {
+  titleAr: (s) => s.min(1),
+  titleEn: (s) => s.min(1),
+  sessionDate: (s) => s.regex(/^\d{4}-\d{2}-\d{2}$/),
+  startTime: (s) => s.regex(timeRe),
+  endTime: (s) => s.regex(timeRe),
+}).omit({ id: true, createdAt: true });
+
+export type InsertSession = z.infer<typeof insertSessionSchema>;
+export type Session = typeof sessions.$inferSelect;
+export type PublicSession = Session & {
+  registeredCount: number;
+  spotsLeft: number | null;
+  isPast: boolean;
+  mediaCount: number;
+};
+
+export const sessionRegistrations = pgTable("session_registrations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  sessionId: varchar("session_id").notNull(),
+  fullName: text("full_name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+}, (t) => [uniqueIndex("session_registrations_session_email_idx").on(t.sessionId, t.email)]);
+
+export const insertSessionRegistrationSchema = z.object({
+  fullName: z.string().trim().min(2).max(120),
+  email: z.string().trim().toLowerCase().email().max(200),
+  phone: z.string().trim().min(7).max(30),
+});
+
+export type InsertSessionRegistration = z.infer<typeof insertSessionRegistrationSchema>;
+export type SessionRegistration = typeof sessionRegistrations.$inferSelect;
+
+const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
+
+// Photos for the media gallery. Uploaded images are stored in the database so
+// they survive redeploys; `externalUrl` is used for photos/videos hosted elsewhere.
+export const sessionMedia = pgTable("session_media", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  sessionId: varchar("session_id").notNull(),
+  kind: text("kind").notNull().default("image"), // "image" | "video"
+  mimeType: text("mime_type"),
+  data: bytea("data"),
+  externalUrl: text("external_url"),
+  captionAr: text("caption_ar"),
+  captionEn: text("caption_en"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type SessionMediaRow = typeof sessionMedia.$inferSelect;
+export type SessionMediaItem = {
+  id: string;
+  sessionId: string;
+  kind: string;
+  url: string;
+  captionAr: string | null;
+  captionEn: string | null;
+  createdAt: Date | null;
+};
