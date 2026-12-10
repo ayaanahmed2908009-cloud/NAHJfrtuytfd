@@ -9,6 +9,7 @@ import Home from "@/pages/Home";
 import Members from "@/pages/Members";
 import Publications from "@/pages/Publications";
 import Admin from "@/pages/Admin";
+import Sessions from "@/pages/Sessions";
 import ProgramPage from "@/pages/ProgramPage";
 
 function AnimatedRoutes() {
@@ -49,6 +50,16 @@ function AnimatedRoutes() {
             transition={pageTransition}
           >
             <Publications />
+          </motion.div>
+        </Route>
+        <Route path="/sessions">
+          <motion.div
+            key="sessions"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={pageTransition}
+          >
+            <Sessions />
           </motion.div>
         </Route>
         <Route path="/admin" component={Admin} />

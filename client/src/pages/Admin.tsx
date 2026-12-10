@@ -5,8 +5,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
   Trash2, Plus, Eye, EyeOff, LogIn, BookOpen, Users, ExternalLink,
-  CalendarDays, MapPin, ClipboardList, UserCheck,
+  CalendarDays, MapPin, ClipboardList, UserCheck, Mic,
 } from "lucide-react";
+import { SessionsAdmin } from "@/components/admin/SessionsAdmin";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,7 +44,7 @@ type LoginData = z.infer<typeof loginSchema>;
 type PublicationData = z.infer<typeof publicationSchema>;
 type ActivityData = z.infer<typeof activitySchema>;
 
-type AdminTab = "publications" | "activities" | "members" | "contacts";
+type AdminTab = "sessions" | "publications" | "activities" | "members" | "contacts";
 
 const PROGRAM_LABELS: Record<string, { name: string; color: string }> = {
   nahjak: { name: "Nahjak", color: "#4B8BFF" },
@@ -69,7 +70,7 @@ export default function Admin() {
   const [adminPassword, setAdminPassword] = useState<string | null>(null);
   const [authError, setAuthError] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [activeTab, setActiveTab] = useState<AdminTab>("publications");
+  const [activeTab, setActiveTab] = useState<AdminTab>("sessions");
   const [selectedActivityId, setSelectedActivityId] = useState<string | null>(null);
   const queryClient = useQueryClient();
 
@@ -155,7 +156,7 @@ export default function Admin() {
   });
 
   const handleLogin = async (data: LoginData) => {
-    const res = await fetch("/api/admin/contacts", { headers: { "x-admin-password": data.password } });
+    const res = await fetch("/api/admin/check", { headers: { "x-admin-password": data.password } });
     if (res.ok) { setAdminPassword(data.password); setAuthError(false); }
     else setAuthError(true);
   };
@@ -208,6 +209,7 @@ export default function Admin() {
   }
 
   const tabs: { id: AdminTab; label: string; icon: React.ReactNode; count?: number }[] = [
+    { id: "sessions", label: "Sessions", icon: <Mic className="w-4 h-4" /> },
     { id: "publications", label: "Publications", icon: <BookOpen className="w-4 h-4" /> },
     { id: "activities", label: "Activities", icon: <CalendarDays className="w-4 h-4" />, count: allActivities.length || undefined },
     { id: "members", label: "Member Applications", icon: <UserCheck className="w-4 h-4" />, count: memberApps.length || undefined },
@@ -245,6 +247,8 @@ export default function Admin() {
             </button>
           ))}
         </div>
+
+        {activeTab === "sessions" && <SessionsAdmin password={adminPassword} />}
 
         {/* ── Publications Tab ── */}
         {activeTab === "publications" && (

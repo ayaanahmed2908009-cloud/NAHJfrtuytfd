@@ -4,10 +4,18 @@
 
 Nahj is a premium landing page for a youth nonprofit organization. The site provides information about structured youth programs across three programs: Volunteer Programs (community service), Experience Programs (professional opportunities), and Content Programs (inspiration through industry talks). The application follows an institutional, calm, modern design philosophy with a dark teal (#0a2a3a) background with muted gold (#D4A847) accents.
 
+## Sessions: Registration & Media Gallery (Dec 2026)
+- Public page `/sessions` (nav link "Sessions / الجلسات"): upcoming sessions with a registration form (name, email, phone), and a media gallery of past sessions with a lightbox
+- Home page shows a "Next Session" banner under the hero linking to `/sessions` (hidden when nothing is upcoming)
+- Admin → **Sessions** tab: create/edit/delete sessions, open/close registration, view/remove registrants, export registrants to CSV, upload photos (resized in the browser, stored in Postgres) or add YouTube/image links
+- A session moves from "upcoming" to "past" automatically once its end time (Riyadh time) has passed; registration closes at the same moment
+- One registration per email per session; optional capacity limit
+- Tables: `sessions`, `session_registrations`, `session_media` (in `shared/schema.ts`). `server/bootstrap.ts` creates them on startup if missing and seeds the first session (Culture: Shaping Identity and Creating Opportunities — Albara AlAuhali, Sat 12 Dec 2026, 6–8 PM, Misk, Resala)
+
 ## Admin Dashboard (/admin)
 - Password-protected admin page at `/admin` route
 - Default password: `nahj-admin-2024` (override with `ADMIN_PASSWORD` environment variable)
-- Four tabs: Publications, Activities, Member Applications, Form Registrations
+- Five tabs: Sessions, Publications, Activities, Member Applications, Form Registrations
 - Publications tab: Add new publications (title AR/EN, description AR/EN, date, URL, photo URL) and delete existing ones
 - Activities tab: Create activities per program (title AR/EN, description AR/EN, date, location AR/EN, spots), view registrations per activity
 - Member Applications tab: View all internal member application submissions

@@ -11,6 +11,7 @@ import { PartnersSection } from "@/components/PartnersSection";
 import { PublicationsPreview } from "@/components/PublicationsPreview";
 import { BecomeMemberSection } from "@/components/BecomeMemberSection";
 import { Footer } from "@/components/Footer";
+import { NextSessionBanner } from "@/components/NextSessionBanner";
 import { useLanguage } from "@/lib/language-context";
 
 export default function Home() {
@@ -62,6 +63,8 @@ export default function Home() {
           onExploreClick={scrollToTracks} 
           onPartnerClick={scrollToAbout}
         />
+
+        <NextSessionBanner />
 
         <BecomeMemberSection />
         
