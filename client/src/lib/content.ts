@@ -171,9 +171,6 @@ export const siteContent = {
         { label: "تواصل معنا", href: "#get-involved" },
         { label: "الترخيص", href: "/license.pdf" },
       ],
-      contact: {
-        email: "info@nahj.org.sa",
-      },
       copyright: "نهج. جميع الحقوق محفوظة.",
       miskBadge: "صادر بدعم من مؤسسة مسك",
     },
@@ -351,9 +348,6 @@ export const siteContent = {
         { label: "Contact", href: "#get-involved" },
         { label: "License", href: "/license.pdf" },
       ],
-      contact: {
-        email: "info@nahj.org.sa",
-      },
       copyright: "Nahj. All rights reserved.",
       miskBadge: "Published by Misk",
     },

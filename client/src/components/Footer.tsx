@@ -29,7 +29,7 @@ export function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className={`grid md:grid-cols-3 gap-12 mb-10 ${isRTL ? "text-right" : "text-left"}`}
+          className={`grid md:grid-cols-2 gap-12 mb-10 ${isRTL ? "text-right" : "text-left"}`}
         >
           <div>
             <img
@@ -86,18 +86,6 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-semibold text-white mb-4">
-              {isRTL ? "تواصل معنا" : "Contact"}
-            </h4>
-            <a
-              href={`mailto:${footer.contact.email}`}
-              className="text-white/70 hover:text-white transition-colors"
-              data-testid="footer-email"
-            >
-              {footer.contact.email}
-            </a>
-          </div>
         </motion.div>
 
         {/* Bottom bar — Misk badge + copyright */}
